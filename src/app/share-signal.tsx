@@ -8,6 +8,7 @@ import { Card } from '@/components/card';
 import { Screen } from '@/components/screen';
 import type { TranslationKey } from '@/i18n';
 import { useT } from '@/i18n/use-t';
+import { scopedKeyForActive } from '@/lib/active-profile';
 import { formatDateRange, toISODate } from '@/lib/dates';
 import {
   SIGNAL_KEY,
@@ -35,13 +36,14 @@ export default function ShareSignalScreen() {
   const [status, setStatus] = useState<string | null>(null);
 
   const todayISO = toISODate(new Date());
+  const signalKey = scopedKeyForActive(SIGNAL_KEY);
   const latest = Object.values(entries).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))[0] ?? null;
   const current = signalFor(latest);
 
   useEffect(() => {
     let alive = true;
     storage
-      .getItem(SIGNAL_KEY)
+      .getItem(signalKey)
       .then((raw) => {
         if (alive) setGrants(parseGrants(raw));
       })
@@ -52,11 +54,11 @@ export default function ShareSignalScreen() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [signalKey]);
 
   const saveGrants = (next: SignalGrant[]) => {
     setGrants(next);
-    storage.setItem(SIGNAL_KEY, JSON.stringify(next)).catch(() => setError(t('common.somethingWrong')));
+    storage.setItem(signalKey, JSON.stringify(next)).catch(() => setError(t('common.somethingWrong')));
   };
 
   const messageFor = (grant: SignalGrant) =>

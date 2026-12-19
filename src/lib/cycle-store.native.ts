@@ -1,8 +1,11 @@
 // Cycle and check-in storage for iOS and Android: SQLite (expo-sqlite).
+// Each shared-phone profile has its own database file.
 
 import * as SQLite from 'expo-sqlite';
 
+import { getActiveProfileId } from './active-profile';
 import type { CycleRecord, DayEntry } from './cycles';
+import { profileDbFile } from './profiles';
 
 type CycleRow = { id: string; start_date: string; end_date: string | null };
 type EntryRow = {
@@ -16,26 +19,36 @@ type EntryRow = {
   updated_at: string;
 };
 
-const db = SQLite.openDatabaseSync('ovisphere.db');
+type DbHandle = ReturnType<typeof SQLite.openDatabaseSync>;
 
-db.execSync(`
-  PRAGMA journal_mode = WAL;
-  CREATE TABLE IF NOT EXISTS cycles (
-    id TEXT PRIMARY KEY NOT NULL,
-    start_date TEXT NOT NULL,
-    end_date TEXT
-  );
-  CREATE TABLE IF NOT EXISTS entries (
-    date TEXT PRIMARY KEY NOT NULL,
-    flow INTEGER NOT NULL,
-    cramps INTEGER NOT NULL,
-    mood INTEGER NOT NULL,
-    energy INTEGER NOT NULL,
-    sleep INTEGER NOT NULL,
-    note TEXT NOT NULL,
-    updated_at TEXT NOT NULL
-  );
-`);
+const handles = new Map<string, DbHandle>();
+
+function openProfileDb(): DbHandle {
+  const file = profileDbFile(getActiveProfileId());
+  const existing = handles.get(file);
+  if (existing) return existing;
+  const db = SQLite.openDatabaseSync(file);
+  db.execSync(`
+    PRAGMA journal_mode = WAL;
+    CREATE TABLE IF NOT EXISTS cycles (
+      id TEXT PRIMARY KEY NOT NULL,
+      start_date TEXT NOT NULL,
+      end_date TEXT
+    );
+    CREATE TABLE IF NOT EXISTS entries (
+      date TEXT PRIMARY KEY NOT NULL,
+      flow INTEGER NOT NULL,
+      cramps INTEGER NOT NULL,
+      mood INTEGER NOT NULL,
+      energy INTEGER NOT NULL,
+      sleep INTEGER NOT NULL,
+      note TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+  `);
+  handles.set(file, db);
+  return db;
+}
 
 const UPSERT_CYCLE = `
   INSERT INTO cycles (id, start_date, end_date) VALUES (?, ?, ?)
@@ -56,20 +69,20 @@ const UPSERT_ENTRY = `
 `;
 
 export async function getAllCycles(): Promise<CycleRecord[]> {
-  const rows = await db.getAllAsync<CycleRow>('SELECT id, start_date, end_date FROM cycles ORDER BY start_date ASC');
+  const rows = await openProfileDb().getAllAsync<CycleRow>('SELECT id, start_date, end_date FROM cycles ORDER BY start_date ASC');
   return rows.map((row) => ({ id: row.id, startDate: row.start_date, endDate: row.end_date }));
 }
 
 export async function putCycle(cycle: CycleRecord): Promise<void> {
-  await db.runAsync(UPSERT_CYCLE, cycle.id, cycle.startDate, cycle.endDate);
+  await openProfileDb().runAsync(UPSERT_CYCLE, cycle.id, cycle.startDate, cycle.endDate);
 }
 
 export async function deleteCycle(id: string): Promise<void> {
-  await db.runAsync('DELETE FROM cycles WHERE id = ?', id);
+  await openProfileDb().runAsync('DELETE FROM cycles WHERE id = ?', id);
 }
 
 export async function getAllEntries(): Promise<DayEntry[]> {
-  const rows = await db.getAllAsync<EntryRow>('SELECT * FROM entries ORDER BY date ASC');
+  const rows = await openProfileDb().getAllAsync<EntryRow>('SELECT * FROM entries ORDER BY date ASC');
   return rows.map((row) => ({
     date: row.date,
     flow: row.flow,
@@ -83,7 +96,7 @@ export async function getAllEntries(): Promise<DayEntry[]> {
 }
 
 export async function putEntry(entry: DayEntry): Promise<void> {
-  await db.runAsync(
+  await openProfileDb().runAsync(
     UPSERT_ENTRY,
     entry.date,
     entry.flow,
@@ -98,6 +111,7 @@ export async function putEntry(entry: DayEntry): Promise<void> {
 
 /** Replaces all cycles and entries in one transaction. Used by backup restore. */
 export async function replaceAllData(data: { cycles: CycleRecord[]; entries: DayEntry[] }): Promise<void> {
+  const db = openProfileDb();
   await db.withTransactionAsync(async () => {
     await db.execAsync('DELETE FROM cycles; DELETE FROM entries;');
     for (const cycle of data.cycles) await putCycle(cycle);

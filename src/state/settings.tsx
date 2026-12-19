@@ -2,11 +2,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 import i18n from '@/i18n';
 import { pickUnlockMode } from '@/features/disguise/disguise';
+import { getActiveProfileId } from '@/lib/active-profile';
 import { createSalt, hashPin, isValidPin, verifyPin } from '@/lib/pin';
+import { DEFAULT_PROFILE_ID, scopedKey } from '@/lib/profiles';
 import {
   createDefaultSettings,
   parseStoredSettings,
   sanitizeSettings,
+  seedProfileSettings,
   SETTINGS_KEY,
   type LifeStage,
   type SettingsState,
@@ -42,13 +45,27 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [unlocked, setUnlocked] = useState(false);
   const [decoy, setDecoy] = useState(false);
 
+  // The profile provider remounts this tree on a profile switch, so the key is stable here.
+  const [storageKey] = useState(() => {
+    const profileId = getActiveProfileId();
+    return { own: scopedKey(SETTINGS_KEY, profileId), profileId };
+  });
+
   useEffect(() => {
     let alive = true;
-    storage
-      .getItem(SETTINGS_KEY)
-      .then((raw) => {
+    const load = async () => {
+      const raw = await storage.getItem(storageKey.own);
+      if (raw) {
         if (alive) setSettings(parseStoredSettings(raw));
-      })
+        return;
+      }
+      if (storageKey.profileId !== DEFAULT_PROFILE_ID) {
+        // A new profile starts fresh, but keeps the app language and family recovery code.
+        const baseRaw = await storage.getItem(SETTINGS_KEY);
+        if (alive && baseRaw) setSettings(seedProfileSettings(parseStoredSettings(baseRaw)));
+      }
+    };
+    load()
       .catch(() => {})
       .finally(() => {
         if (alive) setHydrated(true);
@@ -56,12 +73,12 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [storageKey]);
 
   useEffect(() => {
     if (!hydrated) return;
-    storage.setItem(SETTINGS_KEY, JSON.stringify(settings)).catch(() => {});
-  }, [settings, hydrated]);
+    storage.setItem(storageKey.own, JSON.stringify(settings)).catch(() => {});
+  }, [settings, hydrated, storageKey]);
 
   useEffect(() => {
     if (i18n.language !== settings.language) {

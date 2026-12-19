@@ -53,7 +53,8 @@ const CARE_ITEMS: {
     | '/planner'
     | '/tools'
     | '/office'
-    | '/community';
+    | '/community'
+    | '/profiles';
   Icon: typeof TrendingUp;
   testID: string;
 }[] = [
@@ -64,6 +65,7 @@ const CARE_ITEMS: {
   { key: 'tools.open', href: '/tools', Icon: HeartPulse, testID: 'open-tools' },
   { key: 'office.open', href: '/office', Icon: FileText, testID: 'open-office' },
   { key: 'community.open', href: '/community', Icon: HeartPulse, testID: 'open-community' },
+  { key: 'profiles.open', href: '/profiles', Icon: Users, testID: 'open-profiles' },
   { key: 'more.reminders', href: '/reminders', Icon: Bell, testID: 'open-reminders' },
   { key: 'more.doctorReport', href: '/report', Icon: FileText, testID: 'open-report' },
   { key: 'more.warningSigns', href: '/warning-signs', Icon: TriangleAlert, testID: 'open-warning-signs' },

@@ -29,6 +29,7 @@ import { DecoyHome } from '@/components/decoy-home';
 import { PinLock } from '@/components/pin-lock';
 import { CycleDataProvider } from '@/state/cycle-data';
 import { GardenProvider } from '@/state/garden';
+import { ProfilesProvider } from '@/state/profiles';
 import { SettingsProvider, useSettings } from '@/state/settings';
 import { layout } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
@@ -76,6 +77,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
           <Stack.Screen name="tool/[section]" />
           <Stack.Screen name="office" />
           <Stack.Screen name="community" />
+          <Stack.Screen name="profiles" />
           <Stack.Screen name="backup" />
           <Stack.Screen name="sync" />
           <Stack.Screen name="reminders" />
@@ -113,13 +115,15 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <SettingsProvider>
-        <CycleDataProvider>
-          <GardenProvider>
-            <RootNavigator fontsReady={fontsLoaded || Boolean(fontError)} />
-          </GardenProvider>
-        </CycleDataProvider>
-      </SettingsProvider>
+      <ProfilesProvider>
+        <SettingsProvider>
+          <CycleDataProvider>
+            <GardenProvider>
+              <RootNavigator fontsReady={fontsLoaded || Boolean(fontError)} />
+            </GardenProvider>
+          </CycleDataProvider>
+        </SettingsProvider>
+      </ProfilesProvider>
     </SafeAreaProvider>
   );
 }

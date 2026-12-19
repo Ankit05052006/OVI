@@ -126,6 +126,16 @@ export function sanitizeSettings(input: unknown): SettingsState {
   };
 }
 
+/** Settings for a new profile on a shared phone. Keeps the app language and the
+ * family recovery code, but starts with fresh personal choices. */
+export function seedProfileSettings(base: SettingsState): SettingsState {
+  return {
+    ...createDefaultSettings(),
+    language: base.language,
+    syncCode: base.syncCode,
+  };
+}
+
 export function parseStoredSettings(raw: string | null): SettingsState {
   if (!raw) return createDefaultSettings();
   try {

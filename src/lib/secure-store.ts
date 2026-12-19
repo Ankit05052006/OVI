@@ -3,6 +3,7 @@
 // if the storage file is copied, but it does not replace the PIN lock.
 import * as Crypto from 'expo-crypto';
 
+import { scopedKeyForActive } from './active-profile';
 import { keyFromBase64, decryptLocal, encryptLocal, keyToBase64 } from './secure-codec';
 import * as storage from './storage';
 
@@ -19,9 +20,10 @@ async function getDeviceKey(): Promise<Uint8Array> {
   return key;
 }
 
+// Every profile gets its own encrypted entries; the device key is shared.
 export async function secureGetJson<T>(name: string): Promise<T | null> {
   try {
-    const raw = await storage.getItem(name);
+    const raw = await storage.getItem(scopedKeyForActive(name));
     if (!raw) return null;
     const key = await getDeviceKey();
     const plain = decryptLocal(raw, key);
@@ -35,5 +37,5 @@ export async function secureSetJson(name: string, value: unknown): Promise<void>
   const key = await getDeviceKey();
   const iv = Crypto.getRandomBytes(12);
   const encrypted = encryptLocal(JSON.stringify(value), key, iv);
-  await storage.setItem(name, encrypted);
+  await storage.setItem(scopedKeyForActive(name), encrypted);
 }

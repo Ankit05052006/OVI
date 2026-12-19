@@ -1,9 +1,18 @@
 import * as Crypto from 'expo-crypto';
 
+import { getActiveProfileId } from './active-profile';
 import { createEncryptedFile, openEncryptedFile } from './backup-crypto';
 import { createBackupPayload, sanitizeBackupPayload, type BackupPayload } from './backup-format';
 import type { CycleRecord, DayEntry } from './cycles';
+import { profileRecoveryCode } from './profiles';
 import { deriveAuthToken, normalizeRecoveryCode } from './sync-code';
+
+// Each shared-phone profile uses its own cloud space under the same recovery code.
+function codeForActiveProfile(code: string): string {
+  const effective = profileRecoveryCode(code, getActiveProfileId());
+  if (!effective) throw new SyncError('INVALID_CODE');
+  return effective;
+}
 
 // Cloud sync keeps the phone as the source of truth.
 // The phone encrypts the snapshot with the recovery code before upload.
@@ -141,7 +150,7 @@ export async function syncToCloud(
   entries: DayEntry[],
   baseUrl: string = apiBaseUrl(),
 ): Promise<number> {
-  const canonical = requireCode(code);
+  const canonical = requireCode(codeForActiveProfile(code));
   const ciphertext = encryptSnapshot(cycles, entries, canonical);
   let revision = await register(canonical, baseUrl);
   for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -162,7 +171,7 @@ export async function restoreFromCloud(
   code: string,
   baseUrl: string = apiBaseUrl(),
 ): Promise<BackupPayload> {
-  const canonical = requireCode(code);
+  const canonical = requireCode(codeForActiveProfile(code));
   const response = await request(baseUrl, '/v1/sync/vault', 'GET', authFor(canonical));
   if (response.status === 404) throw new SyncError('NO_CLOUD_COPY');
   if (!response.ok) throw new SyncError('SERVER');
@@ -175,7 +184,7 @@ export async function deleteCloudCopy(
   code: string,
   baseUrl: string = apiBaseUrl(),
 ): Promise<void> {
-  const response = await request(baseUrl, '/v1/sync/vault', 'DELETE', authFor(code));
+  const response = await request(baseUrl, '/v1/sync/vault', 'DELETE', authFor(codeForActiveProfile(code)));
   if (!response.ok && response.status !== 404) throw new SyncError('SERVER');
 }
 
@@ -185,7 +194,7 @@ export async function registerPushToken(
   platform: 'android' | 'ios',
   baseUrl: string = apiBaseUrl(),
 ): Promise<void> {
-  const response = await request(baseUrl, '/v1/sync/push-tokens', 'PUT', authFor(code), {
+  const response = await request(baseUrl, '/v1/sync/push-tokens', 'PUT', authFor(codeForActiveProfile(code)), {
     token,
     platform,
   });

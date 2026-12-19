@@ -5,13 +5,13 @@ export type StoreName = 'kv' | 'cycles' | 'entries';
 const DB_NAME = 'ovisphere';
 const DB_VERSION = 2;
 
-export function openDb(): Promise<IDBDatabase> {
+export function openDb(dbName: string = DB_NAME): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     if (typeof indexedDB === 'undefined') {
       reject(new Error('IndexedDB is not available'));
       return;
     }
-    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    const request = indexedDB.open(dbName, DB_VERSION);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
