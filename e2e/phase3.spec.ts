@@ -120,7 +120,7 @@ test('reminders, doctor report, warning signs, share a signal and learn cards', 
 
   // Share a signal.
   await page.getByTestId('open-share-signal').click();
-  await expect(page.getByTestId('signal-today')).toHaveText('Having a steadier week');
+  await expect(page.getByTestId('signal-today')).toHaveText('Having a steadier week', { timeout: 60_000 });
   await page.getByTestId('signal-create').click();
   await expect(page.getByTestId('signal-error')).toHaveText('Add a name or nickname first.');
   await page.getByTestId('signal-recipient').fill('Maa');

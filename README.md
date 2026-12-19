@@ -132,18 +132,49 @@ The Android project is generated with `npx expo prebuild` and is gitignored. To 
 - **M4 Trackers**: PCOS/PCOD and midlife pattern logs with gentle flags, medicine reminders with "taken" tick, five screening reminder types, emergency card; stored encrypted locally. Verified: Vitest logic tests; the screen was not run in a browser test.
 - **M5 Disguise mode (partial)**: decoy PIN opens a recipe-only view, quick exit, neutral discreet notification text, low-literacy mode (large buttons/text), seniors get Easy mode by default. Verified: Vitest and Playwright (`e2e/disguise.spec.ts`). Shared-phone profiles are not done yet.
 
-### Not done yet (M6 to M10)
+### M6 Weekly rhythms, Recipe Vault, journeys and widgets
 
-Weekly planner and shopping list, Recipe Vault, 30-day journeys, widget, remaining games, N2-N16 features, world cuisine packs beyond the 3 seeded cuisines, Office phase and k-anonymity backend, Community phase, final accessibility/performance pass. Their feature flags stay off.
+- More → Weekly planner and vault: a 7-day meal plan that avoids repeats, a combined shopping list, a small quiet plate add-on for period days, the encrypted Grandmother's Recipe Vault (typing only), seven 30-day journeys with no punishment for missed days, and a preview of three home-screen widgets.
+- Vitest covers planning, shopping totals, vault escaping, journey progress and widget data. Playwright `e2e/planner.spec.ts` passes.
+
+### M7 Remaining helper tools, extra games, learn audio
+
+- More → More tools: remedy checker with honest evidence labels, seasonal bazaar list, cheap-basket budget helper, five scheme cards with a verify note, Sakhi Savings group tracker (encrypted on phone), health passport summary, period product guide with a gentle suggestion, micro routines, festival/fasting tips, and a gift-a-month message (no payments).
+- Two more quiz-style games (Word Play, Proverb Completion) and a Listen button on each Learn card using browser speech.
+- Vitest and Playwright `e2e/tools.spec.ts` pass.
+
+### M8 Office phase
+
+- More → Work and wellbeing (adults only): desk moves, burnout hint, rights checklist, leave note helper, career tips, and an anonymous workplace pulse.
+- Backend: `POST /v1/office/checkins` stores only org code, mood and stress (no token, IP or text). `GET /v1/office/{org}/aggregate` returns averages only when at least `k` (default 5, `OFFICE_K_ANONYMITY`) check-ins exist. Smaller groups are suppressed.
+- 4 new Pytest tests (27 total), Vitest and Playwright `e2e/office.spec.ts` pass.
+
+### M9 Community phase
+
+- More → Community (adults only, blocked for the girl life stage): anonymous circles, sample directory with women-only and village-friendly filters, Pad Bank basics with a local stock counter, ASHA cards and encrypted home-visit notes.
+- Backend: `POST /v1/community/posts` (all posts start `pending` and wait for a human moderator; phone numbers, links, abuse and medicine selling are blocked), `GET /v1/community/{circle}/posts` (approved only), `POST /v1/community/posts/{id}/report` (auto-hides after 3 reports), `POST /v1/community/moderate/{id}` with `X-Moderator-Token` (set `MODERATOR_TOKEN`; closed with 503 when unset). No author id is stored. Age gate is checked on the server and client.
+- 4 new Pytest tests (27 total, includes moderation flow), Vitest and Playwright `e2e/community.spec.ts` pass (both the adult flow and the minor block).
+
+### M10 Polish and honest limits
+
+- Final checked on 19 Dec 2026: `tsc --noEmit` clean, 160 Vitest tests pass, 27 Pytest tests pass, 13 Playwright flows pass. Fixed a nested-button issue on Learn cards found by the full browser run.
+- Accessibility: most controls already use roles, labels, test IDs, large tap targets and Easy/Low-literacy enlargement. Not audited with a screen reader. Not tested on a physical phone.
+- Performance: content packs are small JSON (all under 2 MB); recipe list shows 30 at a time; no benchmark was measured.
+- Removed the old unverified phase leftovers: none. Shared-phone profiles (N10) and a native home-screen widget are still not built.
 
 ### Honest notes on these milestones
 
-- Recipe step text is built from method templates (curry, dal, rice and so on), not hand-written for each dish. All recipe and game text is community draft and needs a food/health reviewer and native Bengali/Hindi speakers.
-- The local device key for encrypted Garden/Tracker storage sits in the same local storage. It protects a copied storage file, not a person who can run code on the phone. The PIN hash is still salted SHA-256.
+- Recipe step text is built from method templates (curry, dal, rice and so on), not hand-written for each dish. All recipe, game and tool text is community draft and needs a food/health reviewer and native Bengali/Hindi speakers.
+- The local device key for encrypted personal data sits in the same local storage. It protects a copied storage file, not a person who can run code on the phone. Backup and cloud sync do not yet include the new encrypted files (garden, trackers, vault, journeys, pad bank, ASHA notes, savings).
 - Read-aloud uses the browser speech API on web; it was not tested on Android or iOS.
 - Medicine and screening reminders are in-app records only; they do not schedule native notifications or alarms yet.
 - The emergency card is inside the app, not on the lock screen.
-- Low-literacy mode only enlarges text and buttons and hides nothing; icon-first screens and voice setup are not built.
+- Low-literacy mode only enlarges text and buttons; icon-first screens and voice setup are not built.
+- Widgets are an in-app preview, not a native Android/iOS home-screen widget.
+- Recipe Vault accepts typing only (no voice or photo input). Gift a month is a copied message, not a payment. Health passport export is HTML without a QR code.
+- Community circles need the backend (`EXPO_PUBLIC_API_URL`) to store and show posts. Without it, the screen explains that the server is not set. The directory is sample text, not live verified listings; helpline numbers (112, 181, 14416) are displayed with a local-verify note and were not re-verified today.
+- The Moderation screen is an API endpoint only; there is no moderator UI.
+- Backend schema changes for Office/Community are in `backend/prisma/schema.prisma`; run Prisma migrations before deploying the API. Existing Prisma migration SQL was not regenerated here.
 - M4 tracker screen has unit tests but no Playwright flow yet.
 
 ## Layout

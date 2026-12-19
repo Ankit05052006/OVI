@@ -59,45 +59,44 @@ export default function LearnScreen() {
       {CARDS.map((card) => {
         const open = openId === card.id;
         return (
-          <Pressable
+          <View
             key={card.id}
-            accessibilityRole="button"
-            accessibilityLabel={t(card.titleKey)}
-            accessibilityState={{ expanded: open }}
-            testID={`learn-card-${card.id}`}
-            onPress={() => setOpenId(open ? null : card.id)}
-            style={({ pressed }) => [
-              styles.card,
-              { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.85 : 1 },
-            ]}>
-            <AppText variant="heading">{t(card.titleKey)}</AppText>
-            {open ? (
-              <>
+            style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t(card.titleKey)}
+              accessibilityState={{ expanded: open }}
+              testID={`learn-card-${card.id}`}
+              onPress={() => setOpenId(open ? null : card.id)}
+              style={({ pressed }) => [{ opacity: pressed ? 0.85 : 1, gap: spacing.sm }]}>
+              <AppText variant="heading">{t(card.titleKey)}</AppText>
+              {open ? (
                 <AppText variant="body" color="textMuted" testID={`learn-body-${card.id}`}>
                   {t(card.bodyKey)}
                 </AppText>
-                <View style={styles.listenRow}>
-                  <Pressable
-                    testID={`learn-listen-${card.id}`}
-                    accessibilityRole="button"
-                    accessibilityLabel={t('learn.listen')}
-                    onPress={(event) => {
-                      event.stopPropagation?.();
-                      if (speaking === card.id) stop();
-                      else speak(card);
-                    }}
-                    style={[styles.listen, { backgroundColor: colors.accentSoft, minHeight: minTap }]}>
-                    <AppText variant="smallStrong" color="primary">
-                      {speaking === card.id ? t('learn.stop') : t('learn.listen')}
-                    </AppText>
-                  </Pressable>
-                </View>
-              </>
+              ) : null}
+              <AppText variant="smallStrong" color="primary">
+                {open ? t('learn.close') : t('learn.read')}
+              </AppText>
+            </Pressable>
+            {open ? (
+              <View style={styles.listenRow}>
+                <Pressable
+                  testID={`learn-listen-${card.id}`}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('learn.listen')}
+                  onPress={() => {
+                    if (speaking === card.id) stop();
+                    else speak(card);
+                  }}
+                  style={[styles.listen, { backgroundColor: colors.accentSoft, minHeight: minTap }]}>
+                  <AppText variant="smallStrong" color="primary">
+                    {speaking === card.id ? t('learn.stop') : t('learn.listen')}
+                  </AppText>
+                </Pressable>
+              </View>
             ) : null}
-            <AppText variant="smallStrong" color="primary">
-              {open ? t('learn.close') : t('learn.read')}
-            </AppText>
-          </Pressable>
+          </View>
         );
       })}
     </Screen>
