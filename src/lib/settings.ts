@@ -20,11 +20,15 @@ export type SettingsState = {
   language: Language;
   easyMode: boolean;
   oviQuiet: boolean;
+  lowLiteracy: boolean;
+  disguiseMode: boolean;
   onboarded: boolean;
   lastPeriod: string | null;
   lifeStage: ReadonlyArray<LifeStage>;
   pinHash: string | null;
   pinSalt: string | null;
+  decoyPinHash: string | null;
+  decoyPinSalt: string | null;
   remindersEnabled: boolean;
   reminderTime: string;
   periodReminderEnabled: boolean;
@@ -38,11 +42,15 @@ export const DEFAULT_SETTINGS: SettingsState = {
   language: 'en',
   easyMode: false,
   oviQuiet: false,
+  lowLiteracy: false,
+  disguiseMode: false,
   onboarded: false,
   lastPeriod: null,
   lifeStage: [],
   pinHash: null,
   pinSalt: null,
+  decoyPinHash: null,
+  decoyPinSalt: null,
   remindersEnabled: false,
   reminderTime: DEFAULT_REMINDER_TIME,
   periodReminderEnabled: false,
@@ -90,6 +98,7 @@ export function sanitizeSettings(input: unknown): SettingsState {
   const raw = (typeof input === 'object' && input !== null ? input : {}) as Record<string, unknown>;
   const defaults = createDefaultSettings();
   const hasPin = isNonEmptyString(raw.pinHash) && isNonEmptyString(raw.pinSalt);
+  const hasDecoy = hasPin && isNonEmptyString(raw.decoyPinHash) && isNonEmptyString(raw.decoyPinSalt);
   const syncCode =
     typeof raw.syncCode === 'string' ? normalizeRecoveryCode(raw.syncCode) : null;
   return {
@@ -97,11 +106,15 @@ export function sanitizeSettings(input: unknown): SettingsState {
     language: isLanguage(raw.language) ? raw.language : defaults.language,
     easyMode: typeof raw.easyMode === 'boolean' ? raw.easyMode : defaults.easyMode,
     oviQuiet: typeof raw.oviQuiet === 'boolean' ? raw.oviQuiet : defaults.oviQuiet,
+    lowLiteracy: typeof raw.lowLiteracy === 'boolean' ? raw.lowLiteracy : defaults.lowLiteracy,
+    disguiseMode: hasDecoy && raw.disguiseMode === true,
     onboarded: typeof raw.onboarded === 'boolean' ? raw.onboarded : defaults.onboarded,
     lastPeriod: cleanLastPeriod(raw.lastPeriod),
     lifeStage: cleanLifeStage(raw.lifeStage),
     pinHash: hasPin ? (raw.pinHash as string) : null,
     pinSalt: hasPin ? (raw.pinSalt as string) : null,
+    decoyPinHash: hasDecoy ? (raw.decoyPinHash as string) : null,
+    decoyPinSalt: hasDecoy ? (raw.decoyPinSalt as string) : null,
     remindersEnabled:
       typeof raw.remindersEnabled === 'boolean' ? raw.remindersEnabled : defaults.remindersEnabled,
     reminderTime: isReminderTime(raw.reminderTime) ? raw.reminderTime : defaults.reminderTime,

@@ -485,5 +485,16 @@
   "trackers.card.allergies": "एलर्जी",
   "trackers.card.medicines": "दवाएँ",
   "trackers.card.contact": "परिवार का संपर्क",
-  "trackers.card.note": "सिर्फ़ इस फ़ोन पर। आपात स्थिति में स्थानीय इमरजेंसी सेवा को कॉल करें (जैसे भारत में 112)।"
+  "trackers.card.note": "सिर्फ़ इस फ़ोन पर। आपात स्थिति में स्थानीय इमरजेंसी सेवा को कॉल करें (जैसे भारत में 112)।",
+  "more.lowLiteracy": "कम पढ़ने-लिखने वाला मोड",
+  "more.lowLiteracyBody": "बड़े बटन और आसान स्क्रीन।",
+  "more.disguise": "भेस मोड",
+  "more.disguiseBody": "गुप्त पिन सिर्फ़ रेसिपी की सूची खोलता है।",
+  "more.quickExit": "झटपट बाहर",
+  "more.quickExitBody": "ऐप को तुरंत लॉक करें।",
+  "decoy.title": "रेसिपी",
+  "decoy.subtitle": "आसान खाने के सुझाव।",
+  "decoy.exit": "लॉक करें",
+  "pin.decoyTitle": "एक नकली पिन बनाएँ",
+  "pin.decoySubtitle": "यह पिन सेहत की जानकारी नहीं, सिर्फ़ रेसिपी की सूची खोलता है।"
 }

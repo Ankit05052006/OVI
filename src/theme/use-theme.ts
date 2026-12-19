@@ -43,8 +43,8 @@ export function useTheme(): AppTheme {
     colors: palettes[isDark ? 'dark' : 'light'],
     isDark,
     language,
-    easyMode: settings.easyMode,
-    minTap: settings.easyMode ? layout.easyMinTap : layout.minTap,
+    easyMode: settings.easyMode || settings.lowLiteracy,
+    minTap: settings.easyMode || settings.lowLiteracy ? layout.easyMinTap : layout.minTap,
     fontFor: (weight) => FONT_MAPS[language][weight],
   };
 }

@@ -485,5 +485,16 @@
   "trackers.card.allergies": "অ্যালার্জি",
   "trackers.card.medicines": "ওষুধ",
   "trackers.card.contact": "পরিবারের যোগাযোগ",
-  "trackers.card.note": "শুধু এই ফোনে রাখা। বিপদের সময় স্থানীয় জরুরি নম্বরে ফোন করুন (যেমন ভারতে ১১২)।"
+  "trackers.card.note": "শুধু এই ফোনে রাখা। বিপদের সময় স্থানীয় জরুরি নম্বরে ফোন করুন (যেমন ভারতে ১১২)।",
+  "more.lowLiteracy": "কম-সাক্ষর মোড",
+  "more.lowLiteracyBody": "বড় বোতাম ও সহজ পর্দা।",
+  "more.disguise": "ছদ্মবেশ মোড",
+  "more.disguiseBody": "গোপন পিনে শুধু রেসিপির তালিকা খোলে।",
+  "more.quickExit": "দ্রুত প্রস্থান",
+  "more.quickExitBody": "সঙ্গে সঙ্গে অ্যাপ লক করুন।",
+  "decoy.title": "রেসিপি",
+  "decoy.subtitle": "সহজ খাবারের আইডিয়া।",
+  "decoy.exit": "লক করুন",
+  "pin.decoyTitle": "একটি ছদ্ম পিন তৈরি করুন",
+  "pin.decoySubtitle": "এই পিন স্বাস্থ্যের তথ্য নয়, শুধু রেসিপির তালিকা খোলে।"
 }

@@ -14,11 +14,15 @@ describe('settings', () => {
       language: 'en',
       easyMode: false,
       oviQuiet: false,
+      lowLiteracy: false,
+      disguiseMode: false,
       onboarded: false,
       lastPeriod: null,
       lifeStage: [],
       pinHash: null,
       pinSalt: null,
+      decoyPinHash: null,
+      decoyPinSalt: null,
       remindersEnabled: false,
       reminderTime: '09:00',
       periodReminderEnabled: false,
@@ -65,6 +69,28 @@ describe('settings', () => {
     const cleaned = sanitizeSettings({ pinHash: 'hash', pinSalt: 'salt' });
     expect(cleaned.pinHash).toBe('hash');
     expect(cleaned.pinSalt).toBe('salt');
+  });
+
+  it('needs a real PIN before a decoy PIN or disguise mode can stay on', () => {
+    const withoutPin = sanitizeSettings({ decoyPinHash: 'd', decoyPinSalt: 's', disguiseMode: true });
+    expect(withoutPin.disguiseMode).toBe(false);
+    expect(withoutPin.decoyPinHash).toBeNull();
+    const withPin = sanitizeSettings({
+      pinHash: 'h',
+      pinSalt: 's',
+      decoyPinHash: 'd',
+      decoyPinSalt: 'ds',
+      disguiseMode: true,
+    });
+    expect(withPin.disguiseMode).toBe(true);
+    expect(withPin.decoyPinHash).toBe('d');
+    const halfDecoy = sanitizeSettings({ pinHash: 'h', pinSalt: 's', decoyPinHash: 'd' });
+    expect(halfDecoy.decoyPinHash).toBeNull();
+    expect(halfDecoy.disguiseMode).toBe(false);
+  });
+
+  it('turns on easy mode for seniors during onboarding', () => {
+    expect(sanitizeSettings({ lowLiteracy: true }).lowLiteracy).toBe(true);
   });
 
   it('cleans the sync recovery code', () => {

@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import i18n from '@/i18n';
+import { pickUnlockMode } from '@/features/disguise/disguise';
 import { createSalt, hashPin, isValidPin, verifyPin } from '@/lib/pin';
 import {
   createDefaultSettings,
@@ -22,10 +23,13 @@ type SettingsContextValue = {
   settings: SettingsState;
   hydrated: boolean;
   isLocked: boolean;
+  isDecoy: boolean;
   update: (patch: Partial<SettingsState>) => void;
   finishOnboarding: (input: FinishInput) => Promise<void>;
   enablePin: (pin: string) => Promise<void>;
   disablePin: () => void;
+  enableDecoyPin: (pin: string) => Promise<void>;
+  disableDecoyPin: () => void;
   unlock: (pin: string) => Promise<boolean>;
   lock: () => void;
 };
@@ -36,6 +40,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<SettingsState>(createDefaultSettings);
   const [hydrated, setHydrated] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
+  const [decoy, setDecoy] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -76,7 +81,15 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       pinHash = await hashPin(pin, pinSalt);
     }
     setSettings((prev) =>
-      sanitizeSettings({ ...prev, onboarded: true, lastPeriod, lifeStage, pinHash, pinSalt }),
+      sanitizeSettings({
+        ...prev,
+        onboarded: true,
+        lastPeriod,
+        lifeStage,
+        pinHash,
+        pinSalt,
+        easyMode: prev.easyMode || lifeStage.includes('senior'),
+      }),
     );
     setUnlocked(true);
   }, []);
@@ -90,8 +103,27 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const disablePin = useCallback(() => {
-    setSettings((prev) => sanitizeSettings({ ...prev, pinHash: null, pinSalt: null }));
+    setSettings((prev) =>
+      sanitizeSettings({ ...prev, pinHash: null, pinSalt: null, disguiseMode: false }),
+    );
+    setDecoy(false);
     setUnlocked(true);
+  }, []);
+
+  const enableDecoyPin = useCallback(async (pin: string) => {
+    if (!isValidPin(pin)) return;
+    const salt = await createSalt();
+    const hash = await hashPin(pin, salt);
+    setSettings((prev) =>
+      sanitizeSettings({ ...prev, decoyPinSalt: salt, decoyPinHash: hash, disguiseMode: true }),
+    );
+  }, []);
+
+  const disableDecoyPin = useCallback(() => {
+    setSettings((prev) =>
+      sanitizeSettings({ ...prev, decoyPinHash: null, decoyPinSalt: null, disguiseMode: false }),
+    );
+    setDecoy(false);
   }, []);
 
   const unlock = useCallback(
@@ -100,15 +132,31 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         setUnlocked(true);
         return true;
       }
-      const ok = await verifyPin(pin, settings.pinSalt, settings.pinHash);
-      if (ok) setUnlocked(true);
-      return ok;
+      const realOk = await verifyPin(pin, settings.pinSalt, settings.pinHash);
+      let decoyOk = false;
+      if (!realOk && settings.disguiseMode && settings.decoyPinHash && settings.decoyPinSalt) {
+        decoyOk = await verifyPin(pin, settings.decoyPinSalt, settings.decoyPinHash);
+      }
+      const mode = pickUnlockMode({ realOk, decoyOk, disguiseMode: settings.disguiseMode });
+      if (mode === 'none') return false;
+      setDecoy(mode === 'decoy');
+      setUnlocked(true);
+      return true;
     },
-    [settings.pinHash, settings.pinSalt],
+    [
+      settings.pinHash,
+      settings.pinSalt,
+      settings.disguiseMode,
+      settings.decoyPinHash,
+      settings.decoyPinSalt,
+    ],
   );
 
   const lock = useCallback(() => {
-    if (settings.pinHash) setUnlocked(false);
+    if (settings.pinHash) {
+      setUnlocked(false);
+      setDecoy(false);
+    }
   }, [settings.pinHash]);
 
   const isLocked = Boolean(settings.pinHash) && hydrated && !unlocked;
@@ -118,14 +166,30 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       settings,
       hydrated,
       isLocked,
+      isDecoy: decoy && Boolean(settings.pinHash),
       update,
       finishOnboarding,
       enablePin,
       disablePin,
+      enableDecoyPin,
+      disableDecoyPin,
       unlock,
       lock,
     }),
-    [settings, hydrated, isLocked, update, finishOnboarding, enablePin, disablePin, unlock, lock],
+    [
+      settings,
+      hydrated,
+      isLocked,
+      decoy,
+      update,
+      finishOnboarding,
+      enablePin,
+      disablePin,
+      enableDecoyPin,
+      disableDecoyPin,
+      unlock,
+      lock,
+    ],
   );
 
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;

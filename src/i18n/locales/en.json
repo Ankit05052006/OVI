@@ -485,5 +485,16 @@
   "trackers.card.allergies": "Allergies",
   "trackers.card.medicines": "Medicines",
   "trackers.card.contact": "Family contact",
-  "trackers.card.note": "Kept on this phone only. In an emergency, call local emergency services (for example 112 in India)."
+  "trackers.card.note": "Kept on this phone only. In an emergency, call local emergency services (for example 112 in India).",
+  "more.lowLiteracy": "Low-literacy mode",
+  "more.lowLiteracyBody": "Bigger buttons and simpler screens.",
+  "more.disguise": "Disguise mode",
+  "more.disguiseBody": "A secret PIN opens a simple recipe list.",
+  "more.quickExit": "Quick exit",
+  "more.quickExitBody": "Lock the app at once.",
+  "decoy.title": "Recipes",
+  "decoy.subtitle": "Simple food ideas.",
+  "decoy.exit": "Lock",
+  "pin.decoyTitle": "Create a decoy PIN",
+  "pin.decoySubtitle": "This PIN opens a simple recipe list, not your health data."
 }

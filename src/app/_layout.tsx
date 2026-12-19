@@ -25,6 +25,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import '@/i18n';
 import { AppNav, CHROME_ROUTES } from '@/components/app-nav';
+import { DecoyHome } from '@/components/decoy-home';
 import { PinLock } from '@/components/pin-lock';
 import { CycleDataProvider } from '@/state/cycle-data';
 import { GardenProvider } from '@/state/garden';
@@ -35,7 +36,7 @@ import { useTheme } from '@/theme/use-theme';
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
-  const { settings, hydrated, isLocked } = useSettings();
+  const { settings, hydrated, isLocked, isDecoy } = useSettings();
   const { colors, isDark } = useTheme();
   const { width } = useWindowDimensions();
   const pathname = usePathname();
@@ -46,6 +47,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   }, []);
 
   if (!ready) return null;
+  if (isDecoy && settings.onboarded) return <DecoyHome />;
 
   const wide = width >= layout.railBreakpoint;
   const showChrome = settings.onboarded && CHROME_ROUTES.includes(pathname);

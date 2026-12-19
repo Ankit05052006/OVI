@@ -123,6 +123,29 @@ The Android project is generated with `npx expo prebuild` and is gitignored. To 
 3. Start the API: `.venv/Scripts/python.exe -m uvicorn app.main:app --env-file .env --host 127.0.0.1 --port 8000`.
 4. Start the app on web with the API address: `EXPO_PUBLIC_API_URL=http://127.0.0.1:8000 pnpm web`.
 
+## Companion milestones (M0 to M5)
+
+- **M0 Life-stage onboarding, flags, i18n review metadata, content loader**: life-stage step in onboarding and in More; feature flag registry (`src/features/flags.ts`); `needs_review` metadata helper; content pack loader with SHA-256 integrity check and offline cache; recipe schema validator. Verified: Vitest tests for flags, loader, schema and string metadata.
+- **M1 Recipe Kitchen**: 120 seeded recipes (50 West Bengal, 10 each for Odisha, Assam, Kerala, Maharashtra, Mediterranean, Japanese and Middle Eastern), all marked `needs_review: true` and `reviewed_by: null` (shown as "Community draft"). Ingredient catalog with aliases; Indian kitchen units with metric conversion; filters, pantry matching ("What's in my kitchen?"), daily "What to cook today?" card on Today, recipe screen and cooking mode (large steps, timers, read-aloud via browser speech). Verified: Vitest (schema, hashes, filters, pantry, daily pick, units) and Playwright (`e2e/kitchen.spec.ts`, including cooking mode).
+- **M2 Wellness Garden, Ovi, daily loop**: Garden points, plants unlock through use, rest blooms, water glasses; encrypted local storage for new personal data (device-key AES-256-GCM); Ovi text guide with read-aloud and quiet mode; Today water/stretch/rest/quiz actions; daily notification budget helper. Verified: Vitest and Playwright flows (Today renders Ovi and Garden).
+- **M3 Games**: games framework (age/life-stage fit, kind scoring, daily quiz rotation, memory deck); Daily Quiz, Myth Buster Swipe, Focus Sprint, Alpona Designer and Memory Match; Garden reward on play. Verified: Vitest and Playwright (`e2e/games.spec.ts`).
+- **M4 Trackers**: PCOS/PCOD and midlife pattern logs with gentle flags, medicine reminders with "taken" tick, five screening reminder types, emergency card; stored encrypted locally. Verified: Vitest logic tests; the screen was not run in a browser test.
+- **M5 Disguise mode (partial)**: decoy PIN opens a recipe-only view, quick exit, neutral discreet notification text, low-literacy mode (large buttons/text), seniors get Easy mode by default. Verified: Vitest and Playwright (`e2e/disguise.spec.ts`). Shared-phone profiles are not done yet.
+
+### Not done yet (M6 to M10)
+
+Weekly planner and shopping list, Recipe Vault, 30-day journeys, widget, remaining games, N2-N16 features, world cuisine packs beyond the 3 seeded cuisines, Office phase and k-anonymity backend, Community phase, final accessibility/performance pass. Their feature flags stay off.
+
+### Honest notes on these milestones
+
+- Recipe step text is built from method templates (curry, dal, rice and so on), not hand-written for each dish. All recipe and game text is community draft and needs a food/health reviewer and native Bengali/Hindi speakers.
+- The local device key for encrypted Garden/Tracker storage sits in the same local storage. It protects a copied storage file, not a person who can run code on the phone. The PIN hash is still salted SHA-256.
+- Read-aloud uses the browser speech API on web; it was not tested on Android or iOS.
+- Medicine and screening reminders are in-app records only; they do not schedule native notifications or alarms yet.
+- The emergency card is inside the app, not on the lock screen.
+- Low-literacy mode only enlarges text and buttons and hides nothing; icon-first screens and voice setup are not built.
+- M4 tracker screen has unit tests but no Playwright flow yet.
+
 ## Layout
 
 ```

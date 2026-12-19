@@ -11,6 +11,7 @@ import {
   Gamepad2,
   HeartPulse,
   Info,
+  LogOut,
   Languages,
   Lock,
   Send,
@@ -67,10 +68,11 @@ type PinSetup = { first: string | null; pin: string; error: string | null };
 export default function MoreScreen() {
   const t = useT();
   const { colors, minTap } = useTheme();
-  const { settings, update, enablePin, disablePin, lock } = useSettings();
+  const { settings, update, enablePin, disablePin, lock, enableDecoyPin, disableDecoyPin } = useSettings();
   const [languageOpen, setLanguageOpen] = useState(false);
   const [lifeStageOpen, setLifeStageOpen] = useState(false);
   const [pinSetup, setPinSetup] = useState<PinSetup | null>(null);
+  const [decoySetup, setDecoySetup] = useState<PinSetup | null>(null);
 
   const currentLanguage = LANGUAGES.find((lang) => lang.code === settings.language) ?? LANGUAGES[0];
 
@@ -86,6 +88,20 @@ export default function MoreScreen() {
     }
     await enablePin(entered);
     setPinSetup(null);
+  };
+
+  const onDecoyComplete = async (entered: string) => {
+    if (!decoySetup) return;
+    if (decoySetup.first === null) {
+      setDecoySetup({ first: entered, pin: '', error: null });
+      return;
+    }
+    if (decoySetup.first !== entered) {
+      setDecoySetup({ first: null, pin: '', error: t('onboarding.pinMismatch') });
+      return;
+    }
+    await enableDecoyPin(entered);
+    setDecoySetup(null);
   };
 
   const separator = <View style={[styles.separator, { backgroundColor: colors.border }]} />;
@@ -111,6 +127,22 @@ export default function MoreScreen() {
               testID="easy-mode-switch"
               value={settings.easyMode}
               onValueChange={(value) => update({ easyMode: value })}
+              trackColor={{ false: colors.border, true: colors.primary }}
+              thumbColor={colors.surface}
+            />
+          }
+        />
+        {separator}
+        <ListRow
+          icon={<Type size={20} color={colors.accent} />}
+          title={t('more.lowLiteracy')}
+          body={t('more.lowLiteracyBody')}
+          right={
+            <Switch
+              accessibilityLabel={t('more.lowLiteracy')}
+              testID="low-literacy-switch"
+              value={settings.lowLiteracy}
+              onValueChange={(value) => update({ lowLiteracy: value })}
               trackColor={{ false: colors.border, true: colors.primary }}
               thumbColor={colors.surface}
             />
@@ -184,6 +216,35 @@ export default function MoreScreen() {
               right={<ChevronRight size={20} color={colors.textMuted} />}
               onPress={lock}
               testID="lock-now"
+            />
+            {separator}
+            <ListRow
+              icon={<Lock size={20} color={colors.accent} />}
+              title={t('more.disguise')}
+              body={t('more.disguiseBody')}
+              right={
+                <Switch
+                  accessibilityLabel={t('more.disguise')}
+                  testID="disguise-switch"
+                  value={settings.disguiseMode}
+                  onValueChange={(value) => {
+                    if (!value) disableDecoyPin();
+                    else if (settings.decoyPinHash) update({ disguiseMode: true });
+                    else setDecoySetup({ first: null, pin: '', error: null });
+                  }}
+                  trackColor={{ false: colors.border, true: colors.primary }}
+                  thumbColor={colors.surface}
+                />
+              }
+            />
+            {separator}
+            <ListRow
+              icon={<LogOut size={20} color={colors.accent} />}
+              title={t('more.quickExit')}
+              body={t('more.quickExitBody')}
+              right={<ChevronRight size={20} color={colors.textMuted} />}
+              onPress={lock}
+              testID="quick-exit"
             />
           </>
         ) : null}
@@ -302,6 +363,41 @@ export default function MoreScreen() {
               style={styles.modalButton}
               testID="life-stage-done"
             />
+          </View>
+        </View>
+      </Modal>
+
+      <Modal visible={decoySetup !== null} transparent animationType="fade" onRequestClose={() => setDecoySetup(null)}>
+        <View style={styles.backdrop}>
+          <View style={[styles.modalCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <AppText variant="heading" center>
+              {decoySetup?.first === null ? t('pin.decoyTitle') : t('onboarding.pinConfirmTitle')}
+            </AppText>
+            <AppText variant="body" color="textMuted" center>
+              {t('pin.decoySubtitle')}
+            </AppText>
+            {decoySetup ? (
+              <PinPad
+                value={decoySetup.pin}
+                onChange={(next) => setDecoySetup({ ...decoySetup, pin: next, error: null })}
+                onComplete={onDecoyComplete}
+              />
+            ) : null}
+            {decoySetup?.error ? (
+              <AppText variant="smallStrong" color="danger" center testID="decoy-setup-error">
+                {decoySetup.error}
+              </AppText>
+            ) : null}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('common.cancel')}
+              testID="decoy-setup-cancel"
+              onPress={() => setDecoySetup(null)}
+              style={({ pressed }) => [styles.cancel, { minHeight: minTap, opacity: pressed ? 0.7 : 1 }]}>
+              <AppText variant="button" color="primary">
+                {t('common.cancel')}
+              </AppText>
+            </Pressable>
           </View>
         </View>
       </Modal>
