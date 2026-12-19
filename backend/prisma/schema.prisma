@@ -1,0 +1,34 @@
+generator client {
+  provider  = "prisma-client-py"
+  interface = "asyncio"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// One private sync space per recovery code. The server stores only:
+// - a SHA-256 hash of the token derived from the recovery code (never the code itself)
+// - the encrypted snapshot text (the phone encrypts before upload; the server cannot read it)
+model SyncSpace {
+  id         String   @id @default(cuid())
+  authHash   String   @unique
+  revision   Int      @default(0)
+  ciphertext String?  @db.Text
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  devices    PushDevice[]
+}
+
+// Push tokens (FCM device tokens) for devices that want a heads-up when the snapshot changes.
+model PushDevice {
+  id        String    @id @default(cuid())
+  spaceId   String
+  space     SyncSpace @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  token     String    @unique
+  platform  String
+  createdAt DateTime  @default(now())
+
+  @@index([spaceId])
+}

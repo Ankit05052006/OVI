@@ -1,0 +1,165 @@
+import asyncio
+import os
+import uuid
+from dataclasses import dataclass, replace
+from datetime import datetime, timezone
+from typing import Protocol
+
+
+@dataclass
+class Space:
+    id: str
+    auth_hash: str
+    revision: int
+    ciphertext: str | None
+    updated_at: datetime
+
+
+class VaultStore(Protocol):
+    async def create_or_get_space(self, auth_hash: str) -> tuple[Space, bool]: ...
+    async def get_space(self, auth_hash: str) -> Space | None: ...
+    async def update_vault(self, auth_hash: str, base_revision: int, ciphertext: str) -> Space | None: ...
+    async def delete_space(self, auth_hash: str) -> None: ...
+    async def put_device(self, auth_hash: str, token: str, platform: str) -> bool: ...
+    async def list_devices(self, auth_hash: str) -> list[str]: ...
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+class InMemoryStore:
+    """Small store for tests and local runs without a database."""
+
+    def __init__(self) -> None:
+        self._spaces: dict[str, Space] = {}
+        self._devices: dict[str, dict[str, str]] = {}
+        self._lock = asyncio.Lock()
+
+    async def create_or_get_space(self, auth_hash: str) -> tuple[Space, bool]:
+        async with self._lock:
+            existing = self._spaces.get(auth_hash)
+            if existing is not None:
+                return existing, False
+            space = Space(
+                id=uuid.uuid4().hex,
+                auth_hash=auth_hash,
+                revision=0,
+                ciphertext=None,
+                updated_at=_now(),
+            )
+            self._spaces[auth_hash] = space
+            self._devices[auth_hash] = {}
+            return space, True
+
+    async def get_space(self, auth_hash: str) -> Space | None:
+        return self._spaces.get(auth_hash)
+
+    async def update_vault(self, auth_hash: str, base_revision: int, ciphertext: str) -> Space | None:
+        async with self._lock:
+            space = self._spaces.get(auth_hash)
+            if space is None or space.revision != base_revision:
+                return None
+            updated = replace(space, revision=base_revision + 1, ciphertext=ciphertext, updated_at=_now())
+            self._spaces[auth_hash] = updated
+            return updated
+
+    async def delete_space(self, auth_hash: str) -> None:
+        async with self._lock:
+            self._devices.pop(auth_hash, None)
+            self._spaces.pop(auth_hash, None)
+
+    async def put_device(self, auth_hash: str, token: str, platform: str) -> bool:
+        async with self._lock:
+            if auth_hash not in self._spaces:
+                return False
+            for other_hash, tokens in self._devices.items():
+                if other_hash != auth_hash:
+                    tokens.pop(token, None)
+            self._devices.setdefault(auth_hash, {})[token] = platform
+            return True
+
+    async def list_devices(self, auth_hash: str) -> list[str]:
+        return list(self._devices.get(auth_hash, {}).keys())
+
+
+class PrismaStore:
+    """PostgreSQL store through Prisma. Used with Supabase in production."""
+
+    def __init__(self, database_url: str = "") -> None:
+        self._database_url = database_url or os.environ.get("DATABASE_URL", "")
+        self._db = None
+
+    async def connect(self) -> None:
+        if not self._database_url:
+            raise RuntimeError("DATABASE_URL is not set")
+        os.environ.setdefault("DATABASE_URL", self._database_url)
+        from prisma import Prisma
+
+        self._db = Prisma()
+        await self._db.connect()
+
+    async def disconnect(self) -> None:
+        if self._db is not None:
+            await self._db.disconnect()
+            self._db = None
+
+    @staticmethod
+    def _to_space(row) -> Space:
+        return Space(
+            id=row.id,
+            auth_hash=row.authHash,
+            revision=row.revision,
+            ciphertext=row.ciphertext,
+            updated_at=row.updatedAt,
+        )
+
+    async def create_or_get_space(self, auth_hash: str) -> tuple[Space, bool]:
+        existing = await self._db.syncspace.find_unique(where={"authHash": auth_hash})
+        if existing is not None:
+            return self._to_space(existing), False
+        try:
+            row = await self._db.syncspace.create(data={"authHash": auth_hash, "revision": 0})
+            return self._to_space(row), True
+        except Exception:
+            # Another request created the same space at the same time.
+            existing = await self._db.syncspace.find_unique(where={"authHash": auth_hash})
+            if existing is None:
+                raise
+            return self._to_space(existing), False
+
+    async def get_space(self, auth_hash: str) -> Space | None:
+        row = await self._db.syncspace.find_unique(where={"authHash": auth_hash})
+        return self._to_space(row) if row is not None else None
+
+    async def update_vault(self, auth_hash: str, base_revision: int, ciphertext: str) -> Space | None:
+        count = await self._db.syncspace.update_many(
+            where={"authHash": auth_hash, "revision": base_revision},
+            data={"ciphertext": ciphertext, "revision": base_revision + 1},
+        )
+        if count == 0:
+            return None
+        return await self.get_space(auth_hash)
+
+    async def delete_space(self, auth_hash: str) -> None:
+        await self._db.syncspace.delete_many(where={"authHash": auth_hash})
+
+    async def put_device(self, auth_hash: str, token: str, platform: str) -> bool:
+        space = await self._db.syncspace.find_unique(where={"authHash": auth_hash})
+        if space is None:
+            return False
+        await self._db.pushdevice.upsert(
+            where={"token": token},
+            data={
+                "create": {"spaceId": space.id, "token": token, "platform": platform},
+                "update": {"spaceId": space.id, "platform": platform},
+            },
+        )
+        return True
+
+    async def list_devices(self, auth_hash: str) -> list[str]:
+        space = await self._db.syncspace.find_unique(where={"authHash": auth_hash})
+        if space is None:
+            return []
+        rows = await self._db.pushdevice.find_many(where={"spaceId": space.id})
+        return [row.token for row in rows]

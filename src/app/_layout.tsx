@@ -1,18 +1,117 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import {
+  Inter_400Regular,
+  Inter_500Medium,
+  Inter_600SemiBold,
+  Inter_700Bold,
+  useFonts,
+} from '@expo-google-fonts/inter';
+import {
+  NotoSansBengali_400Regular,
+  NotoSansBengali_600SemiBold,
+  NotoSansBengali_700Bold,
+} from '@expo-google-fonts/noto-sans-bengali';
+import {
+  NotoSansDevanagari_400Regular,
+  NotoSansDevanagari_600SemiBold,
+  NotoSansDevanagari_700Bold,
+} from '@expo-google-fonts/noto-sans-devanagari';
+import { Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { Linking } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import '@/i18n';
+import { AppNav, CHROME_ROUTES } from '@/components/app-nav';
+import { PinLock } from '@/components/pin-lock';
+import { CycleDataProvider } from '@/state/cycle-data';
+import { SettingsProvider, useSettings } from '@/state/settings';
+import { layout } from '@/theme/tokens';
+import { useTheme } from '@/theme/use-theme';
 
-SplashScreen.preventAutoHideAsync();
+void SplashScreen.preventAutoHideAsync().catch(() => {});
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
+  const { settings, hydrated, isLocked } = useSettings();
+  const { colors, isDark } = useTheme();
+  const { width } = useWindowDimensions();
+  const pathname = usePathname();
+  const ready = fontsReady && hydrated;
+
+  useEffect(() => {
+    if (ready) void SplashScreen.hideAsync().catch(() => {});
+  }, []);
+
+  if (!ready) return null;
+
+  const wide = width >= layout.railBreakpoint;
+  const showChrome = settings.onboarded && CHROME_ROUTES.includes(pathname);
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <View style={[styles.root, { flexDirection: wide ? 'row' : 'column', backgroundColor: colors.bg }]}>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
+      {showChrome && wide ? <AppNav /> : null}
+      <View style={styles.content}>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.bg },
+          }}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="onboarding" options={{ animation: 'fade' }} />
+          <Stack.Screen name="today" options={{ animation: 'fade' }} />
+          <Stack.Screen name="calendar" options={{ animation: 'fade' }} />
+          <Stack.Screen name="more" options={{ animation: 'fade' }} />
+          <Stack.Screen name="backup" />
+          <Stack.Screen name="sync" />
+          <Stack.Screen name="reminders" />
+          <Stack.Screen name="report" />
+          <Stack.Screen name="warning-signs" />
+          <Stack.Screen name="share-signal" />
+          <Stack.Screen name="learn" />
+          <Stack.Screen name="privacy" />
+          <Stack.Screen name="about" />
+        </Stack>
+      </View>
+      {showChrome && !wide ? <AppNav /> : null}
+      {isLocked ? (
+        <View style={[styles.lockOverlay, { backgroundColor: colors.bg }]}>
+          <PinLock />
+        </View>
+      ) : null}
+    </View>
   );
 }
+
+export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+    Inter_700Bold,
+    NotoSansBengali_400Regular,
+    NotoSansBengali_600SemiBold,
+    NotoSansBengali_700Bold,
+    NotoSansDevanagari_400Regular,
+    NotoSansDevanagari_600SemiBold,
+    NotoSansDevanagari_700Bold,
+  });
+
+  return (
+    <SafeAreaProvider>
+      <SettingsProvider>
+        <CycleDataProvider>
+          <RootNavigator fontsReady={fontsLoaded || Boolean(fontError)} />
+        </CycleDataProvider>
+      </SettingsProvider>
+    </SafeAreaProvider>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+  content: { flex: 1 },
+  lockOverlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, zIndex: 20, elevation: 20 },
+});

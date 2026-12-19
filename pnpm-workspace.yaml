@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - expo-sqlite@59.0.3

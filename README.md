@@ -1,56 +1,151 @@
-# Welcome to your Expo app 👋
+# Ovisphere
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Your cycle. Your space.
 
-## Get started
+A free, private period and wellbeing app for Android, iOS and web. Built from scratch with the stack in `docs/STACK.md`.
 
-1. Install dependencies
+## Stack (from the project reference image)
 
-   ```bash
-   npm install
-   ```
+- **App:** React Native + Expo SDK 59, React 19.3, Expo Router, TypeScript
+- **Website:** the same React + TypeScript code on web (static export)
+- **Languages:** i18next (English, Bengali, Hindi)
+- **Offline storage:** IndexedDB on web, SQLite (expo-sqlite) on iOS and Android
+- **Testing:** Vitest (logic), Playwright (web flows), Pytest (FastAPI)
+- **Backend:** FastAPI, PostgreSQL via Supabase, Prisma ORM, on Render + Docker
+- **Planned AI:** PyTorch + Scikit-learn + XGBoost, SHAP, LlamaIndex + ChromaDB, PaddleOCR
+- **Notifications:** local reminders on the phone, plus Firebase Cloud Messaging push from the backend (Android)
+- **Healthcare interoperability:** FHIR + HAPI FHIR (later)
+- **Deployment:** Cloudflare Pages (GitHub Actions workflow in `.github/workflows/ci.yml`), Docker, GitHub Actions
 
-2. Start the app
+See `docs/STACK.md` for the full map and phase plan.
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+pnpm install
+pnpm web          # http://localhost:8081
+pnpm android      # Expo Go or emulator
+pnpm ios          # Expo Go on iPhone, or macOS simulator
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Checks
 
-### Other setup steps
+```bash
+pnpm typecheck
+pnpm test                               # Vitest logic tests
+pnpm export:web                         # static site in dist/
+pnpm exec playwright test               # starts the web dev server on 127.0.0.1:8081 by itself
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+# Backend tests (Python 3.11, in backend/)
+cd backend
+.venv/Scripts/python.exe -m pytest -q   # Windows; use .venv/bin/python on macOS and Linux
+```
 
-## Learn more
+## Automatic checks and deploy
 
-To learn more about developing your project with Expo, look at the following resources:
+`.github/workflows/ci.yml` runs on every pull request and on every push to `main`:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. `pnpm typecheck`, `pnpm test` and `pnpm export:web`
+2. `pnpm exec playwright test` in headless Chromium
+3. `pytest` for the FastAPI backend in `backend/`
+4. On a push to `main` only: upload `dist/` to Cloudflare Pages with project name `ovisphere`
 
-## Join the community
+To turn on the deploy:
 
-Join our community of developers creating universal apps.
+1. Create a free Cloudflare account and a Pages project named `ovisphere` (Direct Upload). One way: `pnpm dlx wrangler pages project create ovisphere --production-branch=main`. `pnpm dlx wrangler login` first to open the browser login. You can also create it in the Cloudflare dashboard under Workers & Pages.
+2. Add two GitHub repository secrets: `CLOUDFLARE_API_TOKEN` (a token with the Cloudflare Pages: Edit permission) and `CLOUDFLARE_ACCOUNT_ID` (shown in the Cloudflare dashboard URL and overview).
+3. Push to `main`. The site is served at `https://ovisphere.pages.dev`.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+If the two secrets are missing, the checks still pass and the deploy step is skipped with a notice.
+
+`public/_headers` adds security headers (no framing, no referrer, no camera, microphone or location) and long caching for build files. Expo copies it into `dist/`.
+
+## Phase 1 (done)
+
+- Design tokens, light and dark colours, Inter and Noto fonts
+- Three-tab shell: Today, Calendar, More (bottom bar on phones, side rail on wide screens)
+- Onboarding: language, last period, privacy choice, optional 4-digit PIN
+- Live language switch in onboarding and in More (English, Bengali, Hindi)
+- Easy mode: larger text and larger tap targets
+- PIN lock overlay, wrong-PIN message, lock now, auto lock on reload
+- Privacy and About pages
+- Settings saved offline in IndexedDB (web) or SQLite (iOS, Android)
+- 15 Vitest tests and 1 Playwright flow with screenshots in `docs/screenshots/`
+
+## Phase 2 (done)
+
+- Cycle and check-in storage: IndexedDB stores `cycles` and `entries` on web; SQLite tables `cycles` and `entries` on iOS and Android (`src/lib/cycle-store.ts`, `src/lib/cycle-store.native.ts`)
+- Calendar: tap a day, log "Period started" or "Period ended", see period marks, remove a period with a two-tap confirm, and see your period history
+- Today check-in: flow, cramps, mood, energy, sleep and a note (up to 500 characters), saved per day
+- Next-period prediction: a date range from the median of your last up to 6 cycles. It shows "Still learning your cycle" until you log 2 periods, and widens the range when cycles vary a lot
+- Encrypted backup and restore (More → Backup and restore): AES-256-GCM with a key from PBKDF2-SHA256 (100,000 rounds), random salt and IV. Wrong passphrase and bad files are rejected. Restore replaces all data in one transaction
+- 44 Vitest tests and 2 Playwright flows with screenshots in `docs/screenshots/`
+
+## Phase 3 (done)
+
+- **Local reminders** (More → Reminders): a daily check-in reminder at a chosen time, and a period heads-up 2 days before the predicted start. On iOS and Android they use expo-notifications and work when the app is closed. On the web they use browser notifications and show only while the app is open in the browser
+- **Doctor report** (More → Doctor report): a plain-text summary of periods, cycle length and check-ins. Share or save it as a text file
+- **Warning signs** (More → Warning signs): a list of signs that need a doctor, emergency signs, and gentle flags from your own logs (a period longer than 7 days, or 3 heavy-flow days in the last 30 days). It never diagnoses
+- **Share a signal** (More → Share a signal): send a trusted person one sentence built from your latest check-in numbers only. No dates, symptoms or notes. Each signal lasts 3 days and can be revoked. Signals are stored on this device and copied or shared by hand
+- **Learn cards** (More → Learn): six short cards about cycles, period products, cramps, iron, sleep and when to see a doctor
+- 63 Vitest tests and 3 Playwright flows with screenshots in `docs/screenshots/`
+
+## Phase 4 (done)
+
+- **Sync API** (`backend/`): FastAPI with Prisma and Supabase PostgreSQL. Two tables: `SyncSpace` (one encrypted copy per recovery code) and `PushDevice` (device tokens for push). A version number stops one phone from overwriting a newer upload
+- **Cloud sync** (More → Sync): create a 16-character recovery code (`XXXX-XXXX-XXXX-XXXX`), or enter one from another phone. The phone is the source of truth: each sync uploads the phone's data. Restore is a separate, explicit button that replaces the data on the phone. The code is saved on the phone, so sync works again after a reload. You can delete the cloud copy with two taps, or forget the code on this phone
+- **Encrypted before upload**: the app encrypts the data with the same AES-256-GCM + PBKDF2-SHA256 format as the backup file, using the recovery code as the passphrase. A new random salt and IV go with each upload. The server stores only the encrypted text and a SHA-256 hash of the access token. The access token comes from the recovery code with PBKDF2-SHA256, so the raw code is never sent
+- **Push**: when the cloud copy changes, the API sends a Firebase Cloud Messaging (FCM) push with no health data. Android can register its device token from the Sync screen. Without FCM keys, sync still works and push sends are skipped
+- 77 Vitest tests, 4 Playwright flows and 18 Pytest tests
+
+### Turn on the backend (free)
+
+1. Create a free Supabase project and copy the PostgreSQL connection string (direct port 5432 for migrations).
+2. Create the tables. Run `backend/prisma/migrations/20261217000000_init/migration.sql` in the Supabase SQL editor, or run `pnpm dlx prisma migrate deploy` with `DATABASE_URL` set and `backend/prisma/schema.prisma`.
+3. Deploy to Render free: create a Blueprint from `render.yaml`, or a Docker web service with `backend/Dockerfile`, context `.`, health path `/health`. Set `DATABASE_URL`, `CORS_ORIGINS` (your web origin, for example `https://ovisphere.pages.dev`) and, for push, `FCM_PROJECT_ID` and `FCM_SERVICE_ACCOUNT_JSON` (or `FCM_SERVICE_ACCOUNT_FILE`).
+4. Build the web or mobile app with `EXPO_PUBLIC_API_URL=https://your-service.onrender.com`. Without this variable, the Sync screen shows a notice and its buttons are off.
+5. For Android push, create a free Firebase project (Spark plan is enough), register an Android app with package name `com.ovisphere.app`, and download `google-services.json` into the project root (it is gitignored). Create a service account with the Firebase Cloud Messaging API role and save its JSON as `backend/firebase-service-account.json` (gitignored). Set `FCM_PROJECT_ID` and `FCM_SERVICE_ACCOUNT_FILE=firebase-service-account.json` in `backend/.env`. Push is Android-only for now.
+
+### Build the Android release APK
+
+The Android project is generated with `npx expo prebuild` and is gitignored. To build a release APK locally on Windows:
+
+1. Set `JAVA_HOME` to the Android Studio JBR and `ANDROID_HOME`/`ANDROID_SDK_ROOT` to the Android SDK.
+2. Install the Python package `requests==2.32.5` in `backend/.venv` (used by the backend for FCM calls).
+3. Run `cd android && EXPO_PUBLIC_API_URL=http://10.0.2.2:8000 ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=x86_64` for an emulator build, or without the architecture flag for a universal APK.
+4. The release build blocks cleartext HTTP by default. For a local emulator test against `http://10.0.2.2:8000`, add `android:usesCleartextTraffic="true"` to `android/app/src/main/AndroidManifest.xml` only. Do not commit this change and do not ship it.
+5. If Gradle fails with `ninja: error: manifest 'build.ninja' still dirty after 100 tries`, the SDK's bundled ninja 1.0.2 cannot handle the long prefab paths on Windows (MAX_PATH). Replace `$ANDROID_SDK_ROOT/cmake/3.22.1/bin/ninja.exe` with ninja 1.12.1 (keep a backup of the original). This is a local SDK change, not a project change.
+
+### Run the backend on this computer
+
+1. In `backend/`, copy `.env.example` to `.env` and set `DATABASE_URL` to your Supabase connection string. Set `CORS_ORIGINS=http://127.0.0.1:8081,https://ovisphere.pages.dev`.
+2. Install the Python packages in `requirements-dev.txt`, then run `prisma generate --schema prisma/schema.prisma` and `prisma migrate deploy --schema prisma/schema.prisma`.
+3. Start the API: `.venv/Scripts/python.exe -m uvicorn app.main:app --env-file .env --host 127.0.0.1 --port 8000`.
+4. Start the app on web with the API address: `EXPO_PUBLIC_API_URL=http://127.0.0.1:8000 pnpm web`.
+
+## Layout
+
+```
+src/app/          routes: onboarding, today, calendar, more, backup, reminders, report, warning-signs, share-signal, sync, learn, privacy, about
+src/components/   shared UI: text, button, card, option card, list row, PIN pad, choice chip, nav
+src/i18n/         i18next setup and locale JSON files
+src/lib/          dates, cycles, prediction, reports, signals, warning signs, reminders, backup crypto and format, settings, PIN hashing, storage (IndexedDB / SQLite)
+src/state/        settings provider, cycle data provider
+src/theme/        colour tokens, spacing, type scale, theme hook
+tests/            Vitest unit tests
+e2e/              Playwright browser tests
+backend/          FastAPI sync API, Prisma schema and migration, Pytest tests, Dockerfile
+docs/             stack map, screenshots
+```
+
+## Honest notes
+
+- PIN hashing uses salted SHA-256 with expo-crypto. PBKDF2 for the PIN is not done yet; backups already use PBKDF2-SHA256.
+- SQLite and expo-notifications code for Android was run on an emulator for this Firebase test (push token registration and FCM delivery). It has still not been run on a physical device or on iOS. Web is tested with Playwright.
+- The backend has 18 Pytest tests against an in-memory store and a fake push sender. It has also run against a real Supabase database: the migration ran, and the live API and web app passed create, upload, restore on another phone, conflict retry, push token save and delete.
+- The Sync flow in the Playwright checks uses a fake sync server inside the test, so the checks need no database. The live test was a one-time manual run and is not in the check suite.
+- Real Firebase push delivery was tested on 2026-12-18 against a free Firebase project (`ovisphere-40ba6`, Spark plan). An Android emulator (x86_64 release APK) registered its FCM token through the Sync screen, and a second device's cloud update sent a push that arrived on the emulator. The notification showed title `Ovisphere` and body `Your private backup was updated on another device.` with data `{"type": "sync"}`. The push text contains no health data. Token registration and push delivery were run on an emulator, not a physical phone. Local reminders do not need the backend.
+- The backend container in `backend/Dockerfile` has not been built here, because Docker is not installed on this computer.
+- If two phones upload the same recovery code at the same time, the upload with an old version number gets a conflict and retries with the new number. It does not merge changes.
+- Cycle insights, FHIR and AI features are later phases. More shows a "Soon" label on Cycle insights.
+- Bengali and Hindi text, including the health and warning text, is machine translated and not yet checked by a native speaker or a doctor.

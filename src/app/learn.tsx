@@ -1,0 +1,76 @@
+import { useState } from 'react';
+import { Pressable, StyleSheet } from 'react-native';
+
+import { AppText } from '@/components/app-text';
+import { BackRow } from '@/components/back-row';
+import { Screen } from '@/components/screen';
+import type { TranslationKey } from '@/i18n';
+import { useT } from '@/i18n/use-t';
+import { radius, spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/use-theme';
+
+const CARDS: { id: string; titleKey: TranslationKey; bodyKey: TranslationKey }[] = [
+  { id: 'cycle', titleKey: 'learn.cycle.title', bodyKey: 'learn.cycle.body' },
+  { id: 'products', titleKey: 'learn.products.title', bodyKey: 'learn.products.body' },
+  { id: 'cramps', titleKey: 'learn.cramps.title', bodyKey: 'learn.cramps.body' },
+  { id: 'iron', titleKey: 'learn.iron.title', bodyKey: 'learn.iron.body' },
+  { id: 'sleep', titleKey: 'learn.sleep.title', bodyKey: 'learn.sleep.body' },
+  { id: 'doctor', titleKey: 'learn.doctor.title', bodyKey: 'learn.doctor.body' },
+];
+
+export default function LearnScreen() {
+  const t = useT();
+  const { colors } = useTheme();
+  const [openId, setOpenId] = useState<string | null>(null);
+
+  return (
+    <Screen>
+      <BackRow />
+      <AppText variant="title" style={styles.title}>
+        {t('learn.title')}
+      </AppText>
+      <AppText variant="body" color="textMuted" style={styles.intro}>
+        {t('learn.intro')}
+      </AppText>
+
+      {CARDS.map((card) => {
+        const open = openId === card.id;
+        return (
+          <Pressable
+            key={card.id}
+            accessibilityRole="button"
+            accessibilityLabel={t(card.titleKey)}
+            accessibilityState={{ expanded: open }}
+            testID={`learn-card-${card.id}`}
+            onPress={() => setOpenId(open ? null : card.id)}
+            style={({ pressed }) => [
+              styles.card,
+              { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.85 : 1 },
+            ]}>
+            <AppText variant="heading">{t(card.titleKey)}</AppText>
+            {open ? (
+              <AppText variant="body" color="textMuted" testID={`learn-body-${card.id}`}>
+                {t(card.bodyKey)}
+              </AppText>
+            ) : null}
+            <AppText variant="smallStrong" color="primary">
+              {open ? t('learn.close') : t('learn.read')}
+            </AppText>
+          </Pressable>
+        );
+      })}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  title: { marginTop: spacing.lg },
+  intro: { marginTop: spacing.sm, marginBottom: spacing.lg },
+  card: {
+    borderWidth: 1,
+    borderRadius: radius.lg,
+    padding: spacing.xl,
+    gap: spacing.sm,
+    marginBottom: spacing.lg,
+  },
+});

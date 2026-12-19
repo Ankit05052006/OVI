@@ -9,6 +9,19 @@ dist/
 web-build/
 expo-env.d.ts
 
+# backend
+backend/.venv/
+backend/.env
+# Firebase secrets: never commit these
+/google-services.json
+backend/firebase-service-account*.json
+__pycache__/
+.pytest_cache/
+
+# tests
+test-results/
+playwright-report/
+
 # Native
 .kotlin/
 *.orig.*

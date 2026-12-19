@@ -1,0 +1,49 @@
+import { router } from 'expo-router';
+import { StyleSheet } from 'react-native';
+
+import { AppButton } from '@/components/app-button';
+import { AppText } from '@/components/app-text';
+import { BackRow } from '@/components/back-row';
+import { Card } from '@/components/card';
+import { Screen } from '@/components/screen';
+import type { TranslationKey } from '@/i18n';
+import { useT } from '@/i18n/use-t';
+import { spacing } from '@/theme/tokens';
+
+const POINTS: TranslationKey[] = ['privacy.point1', 'privacy.point2', 'privacy.point3', 'privacy.point4'];
+
+export default function PrivacyScreen() {
+  const t = useT();
+  return (
+    <Screen>
+      <BackRow />
+      <AppText variant="title" style={styles.title}>
+        {t('privacy.title')}
+      </AppText>
+      <AppText variant="body" color="textMuted" style={styles.intro}>
+        {t('privacy.intro')}
+      </AppText>
+      {POINTS.map((key) => (
+        <Card key={key} style={styles.card}>
+          <AppText variant="body">{t(key)}</AppText>
+        </Card>
+      ))}
+      <AppButton
+        variant="secondary"
+        label={t('privacy.back')}
+        onPress={() => {
+          if (router.canGoBack()) router.back();
+          else router.replace('/more');
+        }}
+        style={styles.backButton}
+      />
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  title: { marginTop: spacing.lg },
+  intro: { marginTop: spacing.sm, marginBottom: spacing.xl },
+  card: { marginBottom: spacing.md },
+  backButton: { marginTop: spacing.sm },
+});
