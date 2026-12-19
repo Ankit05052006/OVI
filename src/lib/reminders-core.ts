@@ -2,6 +2,13 @@ import { addDays, fromISODate, toISODate } from './dates';
 import type { Prediction } from './prediction';
 
 export const DEFAULT_REMINDER_TIME = '09:00';
+export const MAX_DAILY_NOTIFICATIONS = 3;
+
+/** Keep at most 3 gentle notifications a day at user-chosen times. */
+export function clampDailyTimes(times: ReadonlyArray<string>): string[] {
+  const unique = [...new Set(times.filter((time) => isReminderTime(time)))].sort();
+  return unique.slice(0, MAX_DAILY_NOTIFICATIONS);
+}
 export const REMINDER_TIMES = ['08:00', '09:00', '12:00', '18:00', '20:00', '21:00'] as const;
 export const PERIOD_HEADS_UP_DAYS = 2;
 

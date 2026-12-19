@@ -13,6 +13,7 @@ describe('settings', () => {
       version: 1,
       language: 'en',
       easyMode: false,
+      oviQuiet: false,
       onboarded: false,
       lastPeriod: null,
       lifeStage: [],

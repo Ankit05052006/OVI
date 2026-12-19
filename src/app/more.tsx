@@ -6,6 +6,7 @@ import {
   ChevronRight,
   CloudUpload,
   Download,
+  EyeOff,
   FileText,
   Info,
   Languages,
@@ -98,6 +99,22 @@ export default function MoreScreen() {
               testID="easy-mode-switch"
               value={settings.easyMode}
               onValueChange={(value) => update({ easyMode: value })}
+              trackColor={{ false: colors.border, true: colors.primary }}
+              thumbColor={colors.surface}
+            />
+          }
+        />
+        {separator}
+        <ListRow
+          icon={<EyeOff size={20} color={colors.accent} />}
+          title={t('more.oviQuiet')}
+          body={t('more.oviQuietBody')}
+          right={
+            <Switch
+              accessibilityLabel={t('more.oviQuiet')}
+              testID="ovi-quiet-switch"
+              value={settings.oviQuiet}
+              onValueChange={(value) => update({ oviQuiet: value })}
               trackColor={{ false: colors.border, true: colors.primary }}
               thumbColor={colors.surface}
             />

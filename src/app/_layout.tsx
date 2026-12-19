@@ -27,6 +27,7 @@ import '@/i18n';
 import { AppNav, CHROME_ROUTES } from '@/components/app-nav';
 import { PinLock } from '@/components/pin-lock';
 import { CycleDataProvider } from '@/state/cycle-data';
+import { GardenProvider } from '@/state/garden';
 import { SettingsProvider, useSettings } from '@/state/settings';
 import { layout } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
@@ -105,7 +106,9 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <SettingsProvider>
         <CycleDataProvider>
-          <RootNavigator fontsReady={fontsLoaded || Boolean(fontError)} />
+          <GardenProvider>
+            <RootNavigator fontsReady={fontsLoaded || Boolean(fontError)} />
+          </GardenProvider>
         </CycleDataProvider>
       </SettingsProvider>
     </SafeAreaProvider>

@@ -7,12 +7,15 @@ import { AppButton } from '@/components/app-button';
 import { AppText } from '@/components/app-text';
 import { Card } from '@/components/card';
 import { ChoiceChip } from '@/components/choice-chip';
+import { OviGuide } from '@/components/ovi-guide';
 import { Screen } from '@/components/screen';
 import { OviMark } from '@/components/wordmark';
 import type { TranslationKey } from '@/i18n';
 import { useT } from '@/i18n/use-t';
+import { hasCollected, nextPlant, PLANTS } from '@/features/garden/garden';
 import { ALL_RECIPES } from '@/features/kitchen/data';
 import { localize, pickDailyRecipe } from '@/features/kitchen/filters';
+import { useGarden } from '@/state/garden';
 import { formatDateRange, formatFullDate, formatLongDate, fromISODate, toISODate } from '@/lib/dates';
 import { predictNextPeriod } from '@/lib/prediction';
 import { useCycleData } from '@/state/cycle-data';
@@ -92,6 +95,7 @@ export default function TodayScreen() {
   const t = useT();
   const { settings } = useSettings();
   const { cycles, entries, hydrated, saveEntry, error } = useCycleData();
+  const { garden, addAction, addWater } = useGarden();
   const { colors, language, fontFor, easyMode } = useTheme();
   const today = new Date();
   const todayISO = toISODate(today);
@@ -110,6 +114,7 @@ export default function TodayScreen() {
   const [dirty, setDirty] = useState(false);
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [gardenMessage, setGardenMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -133,8 +138,21 @@ export default function TodayScreen() {
     if (busy) return;
     setBusy(true);
     await saveEntry({ date: todayISO, flow, cramps, mood, energy, sleep, note });
+    addAction('checkin', todayISO);
     setBusy(false);
   };
+
+  const showGardenReward = (awarded: number) => {
+    setGardenMessage(awarded > 0 ? t('garden.reward', { count: awarded }) : t('garden.done'));
+  };
+  const handleWater = () => showGardenReward(addWater(todayISO).awarded);
+  const handleStretch = () => showGardenReward(addAction('stretch', todayISO).awarded);
+  const handleRest = () => showGardenReward(addAction('rest', todayISO).awarded);
+  const gardenNext = nextPlant(garden);
+  const waterToday = garden.water[todayISO] ?? 0;
+  const oviKey: TranslationKey = hasCollected(garden, 'checkin', todayISO)
+    ? 'ovi.checkinDone'
+    : 'ovi.greeting';
 
   const lastPeriodLine = settings.lastPeriod ? (
     <AppText variant="small" color="textMuted">
@@ -162,6 +180,8 @@ export default function TodayScreen() {
           {t('today.privateBadge')}
         </AppText>
       </View>
+
+      <OviGuide messageKey={oviKey} quiet={settings.oviQuiet} />
 
       {error ? (
         <Card style={[styles.card, { backgroundColor: colors.dangerSoft, borderColor: 'transparent' }]}>
@@ -240,6 +260,47 @@ export default function TodayScreen() {
           />
         </Card>
       ) : null}
+
+      <Card style={styles.card} tone="soft" testID="garden-card">
+        <AppText variant="heading">{t('today.loopTitle')}</AppText>
+        <AppText variant="body" color="textMuted">
+          {t('today.loopSubtitle')}
+        </AppText>
+        <AppText variant="smallStrong" color="primary" testID="garden-points">
+          {t('garden.points', { count: garden.points })} ·{' '}
+          {t('garden.restBlooms', { count: garden.restBlooms })}
+        </AppText>
+        <AppText variant="small" color="textMuted" testID="garden-water-count">
+          {t('garden.waterCount', { count: waterToday })}
+        </AppText>
+        <View style={styles.loopButtons}>
+          <AppButton testID="garden-water" label={t('garden.water')} variant="secondary" onPress={handleWater} />
+          <AppButton
+            testID="garden-stretch"
+            label={t('garden.stretch')}
+            variant="secondary"
+            onPress={handleStretch}
+          />
+          <AppButton testID="garden-rest" label={t('garden.rest')} variant="ghost" onPress={handleRest} />
+        </View>
+        <AppText variant="small" color="textMuted">
+          {gardenNext
+            ? t('garden.nextPlant', { count: gardenNext.remaining })
+            : t('garden.allPlants')}
+        </AppText>
+        {garden.unlocked.length > 0 ? (
+          <AppText variant="small" color="textMuted">
+            {PLANTS.filter((plant) => garden.unlocked.includes(plant.id))
+              .map((plant) => t(plant.nameKey as TranslationKey))
+              .join(' · ')}
+          </AppText>
+        ) : null}
+        {gardenMessage ? (
+          <AppText variant="smallStrong" color="primary" testID="garden-message">
+            {gardenMessage}
+          </AppText>
+        ) : null}
+      </Card>
 
       <Card style={styles.card} tone="soft">
         <AppText variant="heading">{t('today.checkinTitle')}</AppText>
@@ -390,4 +451,5 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
   },
   tipHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.xs },
+  loopButtons: { gap: spacing.sm, marginTop: spacing.xs },
 });

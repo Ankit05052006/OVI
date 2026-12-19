@@ -19,6 +19,7 @@ export type SettingsState = {
   version: 1;
   language: Language;
   easyMode: boolean;
+  oviQuiet: boolean;
   onboarded: boolean;
   lastPeriod: string | null;
   lifeStage: ReadonlyArray<LifeStage>;
@@ -36,6 +37,7 @@ export const DEFAULT_SETTINGS: SettingsState = {
   version: 1,
   language: 'en',
   easyMode: false,
+  oviQuiet: false,
   onboarded: false,
   lastPeriod: null,
   lifeStage: [],
@@ -94,6 +96,7 @@ export function sanitizeSettings(input: unknown): SettingsState {
     version: 1,
     language: isLanguage(raw.language) ? raw.language : defaults.language,
     easyMode: typeof raw.easyMode === 'boolean' ? raw.easyMode : defaults.easyMode,
+    oviQuiet: typeof raw.oviQuiet === 'boolean' ? raw.oviQuiet : defaults.oviQuiet,
     onboarded: typeof raw.onboarded === 'boolean' ? raw.onboarded : defaults.onboarded,
     lastPeriod: cleanLastPeriod(raw.lastPeriod),
     lifeStage: cleanLifeStage(raw.lifeStage),
