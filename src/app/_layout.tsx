@@ -71,6 +71,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
           <Stack.Screen name="recipe/[id]" />
           <Stack.Screen name="games" />
           <Stack.Screen name="trackers" />
+          <Stack.Screen name="planner" />
           <Stack.Screen name="backup" />
           <Stack.Screen name="sync" />
           <Stack.Screen name="reminders" />
