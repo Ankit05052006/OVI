@@ -8,6 +8,7 @@ import {
   Download,
   EyeOff,
   FileText,
+  Gamepad2,
   Info,
   Languages,
   Lock,
@@ -38,11 +39,12 @@ import { useTheme } from '@/theme/use-theme';
 
 const CARE_ITEMS: {
   key: TranslationKey;
-  href: '/reminders' | '/report' | '/warning-signs' | '/share-signal' | '/learn' | '/kitchen';
+  href: '/reminders' | '/report' | '/warning-signs' | '/share-signal' | '/learn' | '/kitchen' | '/games';
   Icon: typeof TrendingUp;
   testID: string;
 }[] = [
   { key: 'kitchen.open', href: '/kitchen', Icon: ChefHat, testID: 'open-kitchen' },
+  { key: 'games.open', href: '/games', Icon: Gamepad2, testID: 'open-games' },
   { key: 'more.reminders', href: '/reminders', Icon: Bell, testID: 'open-reminders' },
   { key: 'more.doctorReport', href: '/report', Icon: FileText, testID: 'open-report' },
   { key: 'more.warningSigns', href: '/warning-signs', Icon: TriangleAlert, testID: 'open-warning-signs' },

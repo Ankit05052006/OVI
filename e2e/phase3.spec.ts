@@ -29,7 +29,7 @@ async function onboard(page: Page) {
   await page.getByTestId('onboarding-continue').click();
   await expect(page.getByText('Tell us about yourself')).toBeVisible();
   await page.getByTestId('onboarding-continue').click();
-  await expect(page.getByText('Hello')).toBeVisible();
+  await expect(page.getByText('Hello', { exact: true })).toBeVisible();
 }
 
 test('reminders, doctor report, warning signs, share a signal and learn cards', async ({ page }) => {

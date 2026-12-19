@@ -12,7 +12,7 @@ async function onboard(page: Page) {
   await expect(page.getByText('Tell us about yourself')).toBeVisible();
   await page.getByTestId('life-stage-homemaker').click();
   await page.getByTestId('onboarding-continue').click();
-  await expect(page.getByText('Hello')).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText('Hello', { exact: true })).toBeVisible({ timeout: 60_000 });
 }
 
 test('recipe kitchen: daily card, filters, pantry match and cooking mode', async ({ page }) => {

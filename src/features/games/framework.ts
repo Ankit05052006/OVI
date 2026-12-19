@@ -1,0 +1,141 @@
+import type { LifeStage } from '@/lib/settings';
+
+export type GameId = 'daily-quiz' | 'myth-buster' | 'alpona' | 'memory-match' | 'focus-sprint';
+
+export type GameDef = {
+  id: GameId;
+  titleKey: string;
+  bodyKey: string;
+  lifeStages: ReadonlyArray<LifeStage>;
+  minutes: string;
+  testID: string;
+};
+
+export const ALL_LIFE_STAGES: ReadonlyArray<LifeStage> = [
+  'girl',
+  'woman',
+  'homemaker',
+  'mother',
+  'midlife',
+  'senior',
+];
+
+export const GAMES: ReadonlyArray<GameDef> = [
+  {
+    id: 'daily-quiz',
+    titleKey: 'games.dailyQuiz',
+    bodyKey: 'games.dailyQuizBody',
+    lifeStages: ALL_LIFE_STAGES,
+    minutes: '3',
+    testID: 'game-daily-quiz',
+  },
+  {
+    id: 'myth-buster',
+    titleKey: 'games.mythBuster',
+    bodyKey: 'games.mythBusterBody',
+    lifeStages: ['girl', 'woman', 'homemaker', 'mother', 'midlife'],
+    minutes: '2',
+    testID: 'game-myth-buster',
+  },
+  {
+    id: 'focus-sprint',
+    titleKey: 'games.focusSprint',
+    bodyKey: 'games.focusSprintBody',
+    lifeStages: ['woman', 'mother'],
+    minutes: '25',
+    testID: 'game-focus-sprint',
+  },
+  {
+    id: 'alpona',
+    titleKey: 'games.alpona',
+    bodyKey: 'games.alponaBody',
+    lifeStages: ['girl', 'homemaker', 'mother', 'midlife', 'senior'],
+    minutes: '5',
+    testID: 'game-alpona',
+  },
+  {
+    id: 'memory-match',
+    titleKey: 'games.memoryMatch',
+    bodyKey: 'games.memoryMatchBody',
+    lifeStages: ['midlife', 'senior'],
+    minutes: '3',
+    testID: 'game-memory-match',
+  },
+];
+
+/** Shows games that fit at least one selected life stage. No stage means all games. */
+export function gamesForLifeStage(stages: ReadonlyArray<LifeStage>): GameDef[] {
+  if (stages.length === 0) return [...GAMES];
+  return GAMES.filter((game) => stages.some((stage) => game.lifeStages.includes(stage)));
+}
+
+export function findGame(id: string): GameDef | undefined {
+  return GAMES.find((game) => game.id === id);
+}
+
+export type QuizResult = {
+  correct: number;
+  total: number;
+  gardenPoints: number;
+  stars: 1 | 2 | 3;
+  messageKey: 'games.wellDone' | 'games.goodTry' | 'games.thanksForPlaying';
+};
+
+/** Kind scoring: always at least 1 star and 2 garden points. No zero-shame screen. */
+export function scoreQuiz(correct: number, total: number): QuizResult {
+  const safeTotal = Math.max(1, total);
+  const safeCorrect = Math.max(0, Math.min(correct, safeTotal));
+  const stars = safeCorrect === safeTotal ? 3 : safeCorrect > 0 ? 2 : 1;
+  const messageKey =
+    safeCorrect === safeTotal
+      ? 'games.wellDone'
+      : safeCorrect > 0
+        ? 'games.goodTry'
+        : 'games.thanksForPlaying';
+  return {
+    correct: safeCorrect,
+    total: safeTotal,
+    gardenPoints: 2,
+    stars,
+    messageKey,
+  };
+}
+
+function hashString(text: string): number {
+  let hash = 0;
+  for (let i = 0; i < text.length; i += 1) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+  return hash;
+}
+
+/** Same date gives the same 3 questions. Rotates the pool over days. */
+export function pickDailyQuestions<T>(pool: ReadonlyArray<T>, dateISO: string, count = 3): T[] {
+  if (pool.length === 0) return [];
+  const start = hashString(dateISO) % pool.length;
+  const picked: T[] = [];
+  const limit = Math.min(count, pool.length);
+  for (let i = 0; i < limit; i += 1) picked.push(pool[(start + i) % pool.length]);
+  return picked;
+}
+
+export type MemoryCard = { id: string; icon: string; pair: number; matched: boolean };
+
+/** Build a shuffled deck. Pass a deterministic rng in tests. */
+export function buildMemoryDeck(icons: ReadonlyArray<string>, rng: () => number = Math.random): MemoryCard[] {
+  const cards: MemoryCard[] = [];
+  icons.forEach((icon, pair) => {
+    cards.push({ id: `${pair}-a`, icon, pair, matched: false });
+    cards.push({ id: `${pair}-b`, icon, pair, matched: false });
+  });
+  for (let i = cards.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  return cards;
+}
+
+export function formatClock(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const minutes = Math.floor(safe / 60);
+  const seconds = safe % 60;
+  return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+}

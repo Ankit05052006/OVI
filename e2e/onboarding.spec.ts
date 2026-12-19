@@ -56,7 +56,7 @@ test('onboarding, tabs, languages, easy mode and PIN lock', async ({ page }) => 
   await enterPin(page, '1234');
 
   // Today
-  await expect(page.getByText('Hello')).toBeVisible();
+  await expect(page.getByText('Hello', { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/\/today$/);
   await expect(page.getByText('Still learning your cycle')).toBeVisible();
   await expectNoSidewaysScroll(page);
@@ -124,7 +124,7 @@ test('onboarding, tabs, languages, easy mode and PIN lock', async ({ page }) => 
   await page.goto('/today');
   await expect(page.getByText('Enter your PIN')).toBeVisible();
   await enterPin(page, '1234');
-  await expect(page.getByText('Hello')).toBeVisible();
+  await expect(page.getByText('Hello', { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/\/today$/);
 
   // Desktop layout: side rail. A reload locks the app again.
@@ -133,7 +133,7 @@ test('onboarding, tabs, languages, easy mode and PIN lock', async ({ page }) => 
   await expect(page.getByText('Enter your PIN')).toBeVisible({ timeout: 60_000 });
   await enterPin(page, '1234');
   await expect(page.getByText('Enter your PIN')).toBeHidden();
-  await expect(page.getByText('Hello')).toBeVisible();
+  await expect(page.getByText('Hello', { exact: true })).toBeVisible();
   await page.screenshot({ path: 'docs/screenshots/10-today-desktop.png' });
   await page.getByRole('button', { name: 'Calendar', exact: true }).click();
   await expect(page.getByText('Your months, at a glance.')).toBeVisible();
@@ -158,7 +158,7 @@ test('life stages save from onboarding and can be edited in More', async ({ page
   await page.getByTestId('life-stage-mother').click();
   await page.screenshot({ path: 'docs/screenshots/24-onboarding-life-stages.png' });
   await page.getByTestId('onboarding-continue').click();
-  await expect(page.getByText('Hello')).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText('Hello', { exact: true })).toBeVisible({ timeout: 60_000 });
   await expect(page).toHaveURL(/\/today$/);
 
   // More shows the saved choice and lets the user change it.

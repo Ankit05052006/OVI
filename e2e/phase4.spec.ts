@@ -73,7 +73,7 @@ async function onboard(page: Page) {
   await page.getByTestId('onboarding-continue').click();
   await expect(page.getByText('Tell us about yourself')).toBeVisible();
   await page.getByTestId('onboarding-continue').click();
-  await expect(page.getByText('Hello')).toBeVisible();
+  await expect(page.getByText('Hello', { exact: true })).toBeVisible();
 }
 
 // The "no cloud copy" check below expects one 404 from the sync API.

@@ -1,0 +1,102 @@
+import { Gamepad2 } from 'lucide-react-native';
+import { useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { AppText } from '@/components/app-text';
+import { BackRow } from '@/components/back-row';
+import { Card } from '@/components/card';
+import { Screen } from '@/components/screen';
+import type { TranslationKey } from '@/i18n';
+import { useT } from '@/i18n/use-t';
+import {
+  Alpona,
+  DailyQuiz,
+  FocusSprint,
+  MemoryMatch,
+  MythBuster,
+} from '@/features/games/game-views';
+import { findGame, gamesForLifeStage, type GameId } from '@/features/games/framework';
+import { toISODate } from '@/lib/dates';
+import { useSettings } from '@/state/settings';
+import { radius, spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/use-theme';
+
+export default function GamesScreen() {
+  const t = useT();
+  const { colors } = useTheme();
+  const { settings } = useSettings();
+  const [selected, setSelected] = useState<GameId | null>(null);
+  const todayISO = toISODate(new Date());
+  const games = gamesForLifeStage(settings.lifeStage);
+  const game = selected ? findGame(selected) : undefined;
+
+  const exit = () => setSelected(null);
+
+  return (
+    <Screen>
+      <BackRow />
+      <AppText variant="title">{t('games.title')}</AppText>
+      <AppText variant="body" color="textMuted" style={styles.subtitle}>
+        {t('games.subtitle')}
+      </AppText>
+      <Card tone="soft" style={styles.notice}>
+        <AppText variant="small" color="textMuted">
+          {t('games.disclaimer')}
+        </AppText>
+      </Card>
+
+      {game ? (
+        <>
+          <AppText variant="heading">{t(game.titleKey as TranslationKey)}</AppText>
+          {game.id === 'daily-quiz' ? <DailyQuiz todayISO={todayISO} onExit={exit} /> : null}
+          {game.id === 'myth-buster' ? <MythBuster todayISO={todayISO} onExit={exit} /> : null}
+          {game.id === 'alpona' ? <Alpona todayISO={todayISO} onExit={exit} /> : null}
+          {game.id === 'memory-match' ? <MemoryMatch todayISO={todayISO} onExit={exit} /> : null}
+          {game.id === 'focus-sprint' ? <FocusSprint todayISO={todayISO} onExit={exit} /> : null}
+        </>
+      ) : (
+        <>
+          <AppText variant="smallStrong" color="primary" style={styles.section}>
+            {t('games.forYou')}
+          </AppText>
+          {games.map((item) => (
+            <Pressable
+              key={item.id}
+              testID={item.testID}
+              accessibilityRole="button"
+              accessibilityLabel={t(item.titleKey as TranslationKey)}
+              onPress={() => setSelected(item.id)}
+              style={({ pressed }) => [{ opacity: pressed ? 0.8 : 1 }]}>
+              <Card style={styles.gameCard}>
+                <View style={styles.gameRow}>
+                  <View style={[styles.iconBox, { backgroundColor: colors.accentSoft }]}>
+                    <Gamepad2 size={22} color={colors.onAccentSoft} />
+                  </View>
+                  <View style={styles.flex}>
+                    <AppText variant="bodyStrong">{t(item.titleKey as TranslationKey)}</AppText>
+                    <AppText variant="small" color="textMuted">
+                      {t(item.bodyKey as TranslationKey)}
+                    </AppText>
+                    <AppText variant="small" color="primary">
+                      {t('games.minutes', { count: item.minutes })}
+                    </AppText>
+                  </View>
+                </View>
+              </Card>
+            </Pressable>
+          ))}
+        </>
+      )}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  subtitle: { marginBottom: spacing.md },
+  notice: { marginBottom: spacing.md },
+  section: { marginBottom: spacing.sm },
+  gameCard: { padding: spacing.lg, marginBottom: spacing.sm },
+  gameRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  iconBox: { width: 44, height: 44, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center' },
+  flex: { flex: 1 },
+});

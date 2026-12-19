@@ -282,6 +282,12 @@ export default function TodayScreen() {
             onPress={handleStretch}
           />
           <AppButton testID="garden-rest" label={t('garden.rest')} variant="ghost" onPress={handleRest} />
+          <AppButton
+            testID="today-quiz"
+            label={t('games.dailyQuiz')}
+            variant="secondary"
+            onPress={() => router.push('/games')}
+          />
         </View>
         <AppText variant="small" color="textMuted">
           {gardenNext

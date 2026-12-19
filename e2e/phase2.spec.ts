@@ -26,7 +26,7 @@ async function onboard(page: Page) {
   await page.getByTestId('onboarding-continue').click();
   await expect(page.getByText('Tell us about yourself')).toBeVisible();
   await page.getByTestId('onboarding-continue').click();
-  await expect(page.getByText('Hello')).toBeVisible();
+  await expect(page.getByText('Hello', { exact: true })).toBeVisible();
 }
 
 test('period logging, prediction, check-in, encrypted backup and restore', async ({ page }) => {
@@ -85,7 +85,7 @@ test('period logging, prediction, check-in, encrypted backup and restore', async
 
   // Reload: data comes back from IndexedDB.
   await page.reload();
-  await expect(page.getByText('Hello')).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText('Hello', { exact: true })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByTestId('next-period-range')).toBeVisible();
   await expect(page.getByTestId('checkin-note')).toHaveValue('Felt fine today');
   await expect(page.getByTestId('checkin-saved')).toHaveText('Saved for today');
