@@ -9,6 +9,7 @@ import {
   EyeOff,
   FileText,
   Gamepad2,
+  HeartPulse,
   Info,
   Languages,
   Lock,
@@ -39,12 +40,21 @@ import { useTheme } from '@/theme/use-theme';
 
 const CARE_ITEMS: {
   key: TranslationKey;
-  href: '/reminders' | '/report' | '/warning-signs' | '/share-signal' | '/learn' | '/kitchen' | '/games';
+  href:
+    | '/reminders'
+    | '/report'
+    | '/warning-signs'
+    | '/share-signal'
+    | '/learn'
+    | '/kitchen'
+    | '/games'
+    | '/trackers';
   Icon: typeof TrendingUp;
   testID: string;
 }[] = [
   { key: 'kitchen.open', href: '/kitchen', Icon: ChefHat, testID: 'open-kitchen' },
   { key: 'games.open', href: '/games', Icon: Gamepad2, testID: 'open-games' },
+  { key: 'trackers.open', href: '/trackers', Icon: HeartPulse, testID: 'open-trackers' },
   { key: 'more.reminders', href: '/reminders', Icon: Bell, testID: 'open-reminders' },
   { key: 'more.doctorReport', href: '/report', Icon: FileText, testID: 'open-report' },
   { key: 'more.warningSigns', href: '/warning-signs', Icon: TriangleAlert, testID: 'open-warning-signs' },
