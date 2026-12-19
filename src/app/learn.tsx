@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { BackRow } from '@/components/back-row';
@@ -20,8 +20,31 @@ const CARDS: { id: string; titleKey: TranslationKey; bodyKey: TranslationKey }[]
 
 export default function LearnScreen() {
   const t = useT();
-  const { colors } = useTheme();
+  const { colors, minTap } = useTheme();
   const [openId, setOpenId] = useState<string | null>(null);
+  const [speaking, setSpeaking] = useState<string | null>(null);
+
+  useEffect(
+    () => () => {
+      if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+    },
+    [],
+  );
+
+  const speak = (card: (typeof CARDS)[number]) => {
+    if (typeof speechSynthesis === 'undefined') return;
+    speechSynthesis.cancel();
+    const text = `${t(card.titleKey)}. ${t(card.bodyKey)}`;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.onend = () => setSpeaking(null);
+    utterance.onerror = () => setSpeaking(null);
+    setSpeaking(card.id);
+    speechSynthesis.speak(utterance);
+  };
+  const stop = () => {
+    if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+    setSpeaking(null);
+  };
 
   return (
     <Screen>
@@ -49,9 +72,27 @@ export default function LearnScreen() {
             ]}>
             <AppText variant="heading">{t(card.titleKey)}</AppText>
             {open ? (
-              <AppText variant="body" color="textMuted" testID={`learn-body-${card.id}`}>
-                {t(card.bodyKey)}
-              </AppText>
+              <>
+                <AppText variant="body" color="textMuted" testID={`learn-body-${card.id}`}>
+                  {t(card.bodyKey)}
+                </AppText>
+                <View style={styles.listenRow}>
+                  <Pressable
+                    testID={`learn-listen-${card.id}`}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('learn.listen')}
+                    onPress={(event) => {
+                      event.stopPropagation?.();
+                      if (speaking === card.id) stop();
+                      else speak(card);
+                    }}
+                    style={[styles.listen, { backgroundColor: colors.accentSoft, minHeight: minTap }]}>
+                    <AppText variant="smallStrong" color="primary">
+                      {speaking === card.id ? t('learn.stop') : t('learn.listen')}
+                    </AppText>
+                  </Pressable>
+                </View>
+              </>
             ) : null}
             <AppText variant="smallStrong" color="primary">
               {open ? t('learn.close') : t('learn.read')}
@@ -73,4 +114,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     marginBottom: spacing.lg,
   },
+  listenRow: { flexDirection: 'row' },
+  listen: { borderRadius: radius.pill, paddingHorizontal: spacing.lg, justifyContent: 'center' },
 });

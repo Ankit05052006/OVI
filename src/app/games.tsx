@@ -14,7 +14,9 @@ import {
   FocusSprint,
   MemoryMatch,
   MythBuster,
+  PoolQuiz,
 } from '@/features/games/game-views';
+import { WORD_POOLS } from '@/features/games/content-extra';
 import { findGame, gamesForLifeStage, type GameId } from '@/features/games/framework';
 import { toISODate } from '@/lib/dates';
 import { useSettings } from '@/state/settings';
@@ -53,6 +55,12 @@ export default function GamesScreen() {
           {game.id === 'alpona' ? <Alpona todayISO={todayISO} onExit={exit} /> : null}
           {game.id === 'memory-match' ? <MemoryMatch todayISO={todayISO} onExit={exit} /> : null}
           {game.id === 'focus-sprint' ? <FocusSprint todayISO={todayISO} onExit={exit} /> : null}
+          {game.id === 'word-play' ? (
+            <PoolQuiz pool={WORD_POOLS['word-play']} todayISO={todayISO} onExit={exit} testID="word-quiz" />
+          ) : null}
+          {game.id === 'proverb' ? (
+            <PoolQuiz pool={WORD_POOLS.proverb} todayISO={todayISO} onExit={exit} testID="proverb-quiz" />
+          ) : null}
         </>
       ) : (
         <>

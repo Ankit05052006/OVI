@@ -1,6 +1,6 @@
 import type { LifeStage } from '@/lib/settings';
 
-export type GameId = 'daily-quiz' | 'myth-buster' | 'alpona' | 'memory-match' | 'focus-sprint';
+export type GameId = 'daily-quiz' | 'myth-buster' | 'alpona' | 'memory-match' | 'focus-sprint' | 'word-play' | 'proverb';
 
 export type GameDef = {
   id: GameId;
@@ -60,6 +60,22 @@ export const GAMES: ReadonlyArray<GameDef> = [
     lifeStages: ['midlife', 'senior'],
     minutes: '3',
     testID: 'game-memory-match',
+  },
+  {
+    id: 'word-play',
+    titleKey: 'games.wordPlay',
+    bodyKey: 'games.wordPlayBody',
+    lifeStages: ['girl', 'woman', 'homemaker', 'mother'],
+    minutes: '2',
+    testID: 'game-word-play',
+  },
+  {
+    id: 'proverb',
+    titleKey: 'games.proverb',
+    bodyKey: 'games.proverbBody',
+    lifeStages: ['homemaker', 'midlife', 'senior'],
+    minutes: '2',
+    testID: 'game-proverb',
   },
 ];
 

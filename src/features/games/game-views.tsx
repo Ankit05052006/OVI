@@ -8,7 +8,7 @@ import { useT } from '@/i18n/use-t';
 import { useGarden } from '@/state/garden';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
-import { MYTH_ITEMS, QUIZ_QUESTIONS } from './content';
+import { MYTH_ITEMS, QUIZ_QUESTIONS, type QuizQuestion } from './content';
 import {
   buildMemoryDeck,
   formatClock,
@@ -123,6 +123,107 @@ export function DailyQuiz({ todayISO, onExit }: GameProps) {
             {question.why[language]}
           </AppText>
           <AppButton testID="quiz-next" label={index + 1 >= questions.length ? t('games.finish') : t('games.next')} onPress={next} />
+        </>
+      ) : null}
+    </Card>
+  );
+}
+
+export function PoolQuiz({
+  pool,
+  todayISO,
+  onExit,
+  testID = 'pool-quiz',
+}: GameProps & { pool: ReadonlyArray<QuizQuestion>; testID?: string }) {
+  const t = useT();
+  const { language, colors } = useTheme();
+  const questions = useMemo(() => pickDailyQuestions(pool, todayISO, 5), [pool, todayISO]);
+  const [index, setIndex] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [correct, setCorrect] = useState(0);
+  const [done, setDone] = useState(false);
+  const reward = useGameReward(todayISO);
+  const question = questions[index];
+
+  if (done || !question) {
+    const result = scoreQuiz(correct, questions.length);
+    return (
+      <Card style={styles.card} testID={`${testID}-result`}>
+        <AppText variant="heading">{t(result.messageKey)}</AppText>
+        <AppText variant="body">
+          {t('games.score', { correct: result.correct, total: questions.length })}
+        </AppText>
+        <AppText variant="body" color="primary">
+          {'★'.repeat(result.stars)}
+        </AppText>
+        {reward.message ? (
+          <AppText variant="small" color="textMuted">
+            {reward.message}
+          </AppText>
+        ) : null}
+        <AppButton
+          label={t('games.playAgain')}
+          onPress={() => {
+            setIndex(0);
+            setSelected(null);
+            setCorrect(0);
+            setDone(false);
+          }}
+        />
+        <AppButton label={t('games.backToGames')} variant="ghost" onPress={onExit} />
+      </Card>
+    );
+  }
+
+  const choose = (option: number) => {
+    if (selected !== null) return;
+    setSelected(option);
+    if (option === question.answer) setCorrect((c) => c + 1);
+  };
+  const next = () => {
+    if (index + 1 >= questions.length) {
+      setDone(true);
+      reward.award();
+    } else {
+      setIndex(index + 1);
+      setSelected(null);
+    }
+  };
+
+  return (
+    <Card style={styles.card} testID={testID}>
+      <AppText variant="smallStrong" color="primary">
+        {t('games.question', { current: index + 1, total: questions.length })}
+      </AppText>
+      <AppText variant="heading">{question.question[language]}</AppText>
+      {question.options.map((option, i) => {
+        const isAnswer = i === question.answer;
+        const background =
+          selected === null
+            ? colors.surfaceAlt
+            : isAnswer
+              ? colors.accentSoft
+              : selected === i
+                ? colors.primarySoft
+                : colors.surfaceAlt;
+        return (
+          <Pressable
+            key={i}
+            testID={`${testID}-option-${i}`}
+            accessibilityRole="button"
+            accessibilityLabel={option[language]}
+            onPress={() => choose(i)}
+            style={[styles.option, { backgroundColor: background, borderColor: colors.border }]}>
+            <AppText variant="body">{option[language]}</AppText>
+          </Pressable>
+        );
+      })}
+      {selected !== null ? (
+        <>
+          <AppText variant="body" color="textMuted">
+            {question.why[language]}
+          </AppText>
+          <AppButton testID={`${testID}-next`} label={index + 1 >= questions.length ? t('games.finish') : t('games.next')} onPress={next} />
         </>
       ) : null}
     </Card>
