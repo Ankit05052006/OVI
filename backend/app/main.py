@@ -1,11 +1,12 @@
 from contextlib import asynccontextmanager
 
-from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Response
+from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import Settings
 from .push import SYNC_BODY, SYNC_TITLE, fcm_sender_from_settings, notify_best_effort
-from .schemas import OfficeCheckInIn, PushTokenIn, VaultPush
+from .moderation import screen_post_text
+from .schemas import CommunityPostIn, ModerationIn, OfficeCheckInIn, PushTokenIn, VaultPush
 from .security import require_token, validate_ciphertext
 from .store import PrismaStore
 
@@ -112,6 +113,48 @@ def create_app(store=None, push_sender=None, settings: Settings | None = None) -
             return {"orgId": org_id, "suppressed": True, "k": config.k_anonymity, "count": None,
                     "avgMood": None, "avgStress": None}
         return {"orgId": org_id, "suppressed": False, "k": config.k_anonymity, **summary}
+
+    def valid_circle(circle_id: str) -> bool:
+        return 3 <= len(circle_id) <= 40 and all(c.isalnum() or c == "-" for c in circle_id)
+
+    @app.post("/v1/community/posts", status_code=201)
+    async def create_community_post(payload: CommunityPostIn) -> dict:
+        # The age gate is enforced on the server: this space is for adults 18+ only.
+        allowed, reason = screen_post_text(payload.text)
+        if not allowed:
+            raise HTTPException(status_code=422, detail={"code": "BLOCKED", "reason": reason})
+        post = await vault_store.add_community_post(payload.circleId, payload.text.strip())
+        # Pre-moderation: every new post waits for a human moderator before it is shown.
+        return {"id": post["id"], "status": "pending"}
+
+    @app.get("/v1/community/{circle_id}/posts")
+    async def list_community_posts(circle_id: str) -> dict:
+        if not valid_circle(circle_id):
+            raise HTTPException(status_code=422, detail={"code": "INVALID_CIRCLE"})
+        posts = await vault_store.list_community_posts(circle_id)
+        return {"posts": posts, "preModerated": True}
+
+    @app.post("/v1/community/posts/{post_id}/report")
+    async def report_community_post(post_id: str) -> dict:
+        post = await vault_store.report_community_post(post_id)
+        if post is None:
+            raise HTTPException(status_code=404, detail={"code": "NOT_FOUND"})
+        return {"reported": True}
+
+    @app.post("/v1/community/moderate/{post_id}")
+    async def moderate_community_post(
+        post_id: str,
+        payload: ModerationIn,
+        x_moderator_token: str | None = Header(default=None, alias="X-Moderator-Token"),
+    ) -> dict:
+        if not config.moderator_token:
+            raise HTTPException(status_code=503, detail={"code": "MODERATION_NOT_CONFIGURED"})
+        if x_moderator_token != config.moderator_token:
+            raise HTTPException(status_code=403, detail={"code": "FORBIDDEN"})
+        post = await vault_store.moderate_community_post(post_id, payload.action)
+        if post is None:
+            raise HTTPException(status_code=404, detail={"code": "NOT_FOUND"})
+        return {"id": post.get("id", post_id), "status": post["status"]}
 
     @app.put("/v1/sync/push-tokens", status_code=204)
     async def put_push_token(payload: PushTokenIn, auth_hash: str = Depends(require_token)) -> Response:

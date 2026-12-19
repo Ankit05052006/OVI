@@ -44,3 +44,15 @@ model OfficeCheckIn {
 
   @@index([orgId])
 }
+
+// Anonymous, pre-moderated community posts. No author id is stored.
+model CommunityPost {
+  id        String   @id @default(cuid())
+  circleId  String
+  text      String   @db.Text
+  status    String   @default("pending")
+  reports   Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([circleId, status])
+}

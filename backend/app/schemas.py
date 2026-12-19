@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -19,3 +21,16 @@ class OfficeCheckInIn(BaseModel):
     orgId: str = Field(pattern="^[a-z0-9-]{3,40}$")
     mood: int = Field(ge=1, le=5)
     stress: int = Field(ge=1, le=5)
+
+
+class CommunityPostIn(BaseModel):
+    # Community posts are anonymous. Minors are not allowed to post or read.
+    model_config = ConfigDict(extra="ignore")
+
+    circleId: str = Field(pattern="^[a-z0-9-]{3,40}$")
+    text: str = Field(min_length=10, max_length=500)
+    ageGate: Literal["adult"]
+
+
+class ModerationIn(BaseModel):
+    action: Literal["approve", "reject"]
