@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import Settings
 from .push import SYNC_BODY, SYNC_TITLE, fcm_sender_from_settings, notify_best_effort
-from .schemas import PushTokenIn, VaultPush
+from .schemas import OfficeCheckInIn, PushTokenIn, VaultPush
 from .security import require_token, validate_ciphertext
 from .store import PrismaStore
 
@@ -95,6 +95,23 @@ def create_app(store=None, push_sender=None, settings: Settings | None = None) -
     async def delete_vault(auth_hash: str = Depends(require_token)) -> Response:
         await vault_store.delete_space(auth_hash)
         return Response(status_code=204)
+
+    @app.post("/v1/office/checkins", status_code=201)
+    async def office_checkin(payload: OfficeCheckInIn) -> dict:
+        # Anonymous pulse: no token, no IP, no text. Only two numbers are stored.
+        await vault_store.add_office_checkin(payload.orgId, payload.mood, payload.stress)
+        return {"accepted": True}
+
+    @app.get("/v1/office/{org_id}/aggregate")
+    async def office_aggregate(org_id: str) -> dict:
+        if not org_id or len(org_id) > 40 or not all(c.isalnum() or c == "-" for c in org_id):
+            raise HTTPException(status_code=422, detail={"code": "INVALID_ORG"})
+        summary = await vault_store.office_aggregate(org_id, config.k_anonymity)
+        if summary is None:
+            # Small groups are suppressed so no one can infer a single person.
+            return {"orgId": org_id, "suppressed": True, "k": config.k_anonymity, "count": None,
+                    "avgMood": None, "avgStress": None}
+        return {"orgId": org_id, "suppressed": False, "k": config.k_anonymity, **summary}
 
     @app.put("/v1/sync/push-tokens", status_code=204)
     async def put_push_token(payload: PushTokenIn, auth_hash: str = Depends(require_token)) -> Response:

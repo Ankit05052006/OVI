@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class VaultPush(BaseModel):
@@ -10,3 +10,12 @@ class VaultPush(BaseModel):
 class PushTokenIn(BaseModel):
     token: str = Field(min_length=10, max_length=4096)
     platform: str = Field(pattern="^(android|ios)$")
+
+
+class OfficeCheckInIn(BaseModel):
+    # Anonymous workplace pulse: only these three fields are kept. Extra fields are dropped.
+    model_config = ConfigDict(extra="ignore")
+
+    orgId: str = Field(pattern="^[a-z0-9-]{3,40}$")
+    mood: int = Field(ge=1, le=5)
+    stress: int = Field(ge=1, le=5)

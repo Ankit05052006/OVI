@@ -45,7 +45,7 @@ export const FEATURE_FLAGS: Readonly<Record<FeatureFlag, boolean>> = {
   disguiseMode: true,
   sharedProfiles: false,
   lowLiteracy: true,
-  office: false,
+  office: true,
   community: false,
   remedyChecker: true,
   bazaarCalendar: true,

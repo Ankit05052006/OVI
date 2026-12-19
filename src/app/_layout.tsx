@@ -74,6 +74,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
           <Stack.Screen name="planner" />
           <Stack.Screen name="tools" />
           <Stack.Screen name="tool/[section]" />
+          <Stack.Screen name="office" />
           <Stack.Screen name="backup" />
           <Stack.Screen name="sync" />
           <Stack.Screen name="reminders" />

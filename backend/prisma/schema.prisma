@@ -32,3 +32,15 @@ model PushDevice {
 
   @@index([spaceId])
 }
+
+// Anonymous workplace pulse. No user id, token, IP or free text is stored.
+// Reports are only returned for groups of at least k people.
+model OfficeCheckIn {
+  id        String   @id @default(cuid())
+  orgId     String
+  mood      Int
+  stress    Int
+  createdAt DateTime @default(now())
+
+  @@index([orgId])
+}

@@ -22,6 +22,8 @@ class VaultStore(Protocol):
     async def delete_space(self, auth_hash: str) -> None: ...
     async def put_device(self, auth_hash: str, token: str, platform: str) -> bool: ...
     async def list_devices(self, auth_hash: str) -> list[str]: ...
+    async def add_office_checkin(self, org_id: str, mood: int, stress: int) -> None: ...
+    async def office_aggregate(self, org_id: str, k: int) -> dict | None: ...
 
 
 def _now() -> datetime:
@@ -34,6 +36,7 @@ class InMemoryStore:
     def __init__(self) -> None:
         self._spaces: dict[str, Space] = {}
         self._devices: dict[str, dict[str, str]] = {}
+        self._office: dict[str, list[tuple[int, int]]] = {}
         self._lock = asyncio.Lock()
 
     async def create_or_get_space(self, auth_hash: str) -> tuple[Space, bool]:
@@ -81,6 +84,22 @@ class InMemoryStore:
 
     async def list_devices(self, auth_hash: str) -> list[str]:
         return list(self._devices.get(auth_hash, {}).keys())
+
+    async def add_office_checkin(self, org_id: str, mood: int, stress: int) -> None:
+        async with self._lock:
+            self._office.setdefault(org_id, []).append((mood, stress))
+
+    async def office_aggregate(self, org_id: str, k: int) -> dict | None:
+        async with self._lock:
+            rows = list(self._office.get(org_id, []))
+        if len(rows) < k:
+            return None
+        count = len(rows)
+        return {
+            "count": count,
+            "avgMood": round(sum(m for m, _ in rows) / count, 1),
+            "avgStress": round(sum(s for _, s in rows) / count, 1),
+        }
 
 
 class PrismaStore:
@@ -163,3 +182,17 @@ class PrismaStore:
             return []
         rows = await self._db.pushdevice.find_many(where={"spaceId": space.id})
         return [row.token for row in rows]
+
+    async def add_office_checkin(self, org_id: str, mood: int, stress: int) -> None:
+        await self._db.officecheckin.create(data={"orgId": org_id, "mood": mood, "stress": stress})
+
+    async def office_aggregate(self, org_id: str, k: int) -> dict | None:
+        rows = await self._db.officecheckin.find_many(where={"orgId": org_id})
+        if len(rows) < k:
+            return None
+        count = len(rows)
+        return {
+            "count": count,
+            "avgMood": round(sum(r.mood for r in rows) / count, 1),
+            "avgStress": round(sum(r.stress for r in rows) / count, 1),
+        }

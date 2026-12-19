@@ -51,7 +51,8 @@ const CARE_ITEMS: {
     | '/games'
     | '/trackers'
     | '/planner'
-    | '/tools';
+    | '/tools'
+    | '/office';
   Icon: typeof TrendingUp;
   testID: string;
 }[] = [
@@ -60,6 +61,7 @@ const CARE_ITEMS: {
   { key: 'trackers.open', href: '/trackers', Icon: HeartPulse, testID: 'open-trackers' },
   { key: 'planner.open', href: '/planner', Icon: FileText, testID: 'open-planner' },
   { key: 'tools.open', href: '/tools', Icon: HeartPulse, testID: 'open-tools' },
+  { key: 'office.open', href: '/office', Icon: FileText, testID: 'open-office' },
   { key: 'more.reminders', href: '/reminders', Icon: Bell, testID: 'open-reminders' },
   { key: 'more.doctorReport', href: '/report', Icon: FileText, testID: 'open-report' },
   { key: 'more.warningSigns', href: '/warning-signs', Icon: TriangleAlert, testID: 'open-warning-signs' },

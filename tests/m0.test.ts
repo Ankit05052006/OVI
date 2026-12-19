@@ -39,10 +39,13 @@ const entry: ContentPackEntry = {
 describe('feature flags', () => {
   it('hides unfinished modules by default', () => {
     expect(isFeatureEnabled('recipeKitchen')).toBe(true);
-    expect(isFeatureEnabled('office')).toBe(false);
+    expect(isFeatureEnabled('office')).toBe(true);
     expect(isFeatureEnabled('community')).toBe(false);
+    expect(isFeatureEnabled('sharedProfiles')).toBe(false);
     expect(enabledFlags()).toContain('recipeKitchen');
-    expect(enabledFlags()).not.toContain('office');
+    expect(enabledFlags()).toContain('office');
+    expect(enabledFlags()).not.toContain('community');
+    expect(enabledFlags()).not.toContain('sharedProfiles');
   });
 
   it('allows an override for a flag', () => {
