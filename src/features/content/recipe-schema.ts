@@ -68,7 +68,7 @@ export type RecipePack = {
 const LANGUAGES = ['en', 'bn', 'hi'] as const;
 const NUTRITION_TAGS = ['iron', 'calcium', 'folate', 'fibre', 'protein'];
 const DIET_TAGS = ['veg', 'egg', 'fish', 'vegan', 'jain'];
-const COURSES = ['breakfast', 'main', 'side', 'snack', 'drink', 'sweet', 'bread', 'rice'];
+const COURSES = ['breakfast', 'main', 'side', 'salad', 'snack', 'drink', 'sweet', 'bread', 'rice'];
 const LIFE_STAGES = ['girl', 'woman', 'homemaker', 'mother', 'midlife', 'senior'];
 const CYCLE_PHASES = ['menstrual', 'follicular', 'ovulation', 'luteal', 'any'];
 

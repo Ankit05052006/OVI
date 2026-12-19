@@ -1,0 +1,96 @@
+{
+  "schema": "ovisphere.content-manifest.v1",
+  "generated_on": "2026-12-19",
+  "packs": [
+    {
+      "id": "ingredients-core",
+      "kind": "ingredients",
+      "version": 1,
+      "language": "multi",
+      "region": "global",
+      "file": "content/ingredients/catalog.json",
+      "sha256": "5e7c230098b8b717fb3cf41d43ffb9dcf34263a1434b7ff9a806daecef01a173",
+      "bytes": 18314
+    },
+    {
+      "id": "recipes-bengali",
+      "kind": "recipes",
+      "version": 1,
+      "language": "multi",
+      "region": "west-bengal",
+      "file": "content/recipes/bengali.json",
+      "sha256": "95dbfd1e0504c75325d43e1585f8ac84d92b73a64aba3f7c2abcd3e34a648220",
+      "bytes": 206715
+    },
+    {
+      "id": "recipes-odisha",
+      "kind": "recipes",
+      "version": 1,
+      "language": "multi",
+      "region": "odisha",
+      "file": "content/recipes/odisha.json",
+      "sha256": "cbaac2fc7fbb7f709744d5ac4e69fd1b66f1be4344a77348f1b3cb6ce4cc6574",
+      "bytes": 41116
+    },
+    {
+      "id": "recipes-assam",
+      "kind": "recipes",
+      "version": 1,
+      "language": "multi",
+      "region": "assam",
+      "file": "content/recipes/assam.json",
+      "sha256": "1356f0f04c1a34bc5e0d97b100b83ca9d32c427f280f8aa09e6387dac50aef57",
+      "bytes": 41659
+    },
+    {
+      "id": "recipes-kerala",
+      "kind": "recipes",
+      "version": 1,
+      "language": "multi",
+      "region": "kerala",
+      "file": "content/recipes/kerala.json",
+      "sha256": "5ff77ba8ba4f26281f4a2f5e53a4a68d66262d054711761c9830fa51cdd0b7ee",
+      "bytes": 37119
+    },
+    {
+      "id": "recipes-maharashtra",
+      "kind": "recipes",
+      "version": 1,
+      "language": "multi",
+      "region": "maharashtra",
+      "file": "content/recipes/maharashtra.json",
+      "sha256": "f6d98939d80d03130ccdee50c1e0f20128a2fae78abe672e853cad13c2faf595",
+      "bytes": 42954
+    },
+    {
+      "id": "recipes-mediterranean",
+      "kind": "recipes",
+      "version": 1,
+      "language": "multi",
+      "region": "mediterranean",
+      "file": "content/recipes/mediterranean.json",
+      "sha256": "37bc40e2f236ff7e670649dc63f8da5182122d89156e694c6a6258bfdd757f51",
+      "bytes": 40777
+    },
+    {
+      "id": "recipes-japanese",
+      "kind": "recipes",
+      "version": 1,
+      "language": "multi",
+      "region": "japan",
+      "file": "content/recipes/japanese.json",
+      "sha256": "3880e55cd5e87774713c44e18925cc404feccd9462c6149ad15d35dd952b3658",
+      "bytes": 37716
+    },
+    {
+      "id": "recipes-middle-eastern",
+      "kind": "recipes",
+      "version": 1,
+      "language": "multi",
+      "region": "middle-east",
+      "file": "content/recipes/middle-eastern.json",
+      "sha256": "0cd353e9020368839c792e21bd457fab2bb0d117a0f6aa17e931b5b945edf8b6",
+      "bytes": 41014
+    }
+  ]
+}

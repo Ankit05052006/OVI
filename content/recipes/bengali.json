@@ -1,0 +1,6373 @@
+{
+  "schema": "ovisphere.recipe-pack.v1",
+  "pack_id": "recipes-bengali",
+  "version": 1,
+  "region": "west-bengal",
+  "cuisine": "bengali",
+  "generated_on": "2026-12-19",
+  "needs_review": true,
+  "recipes": [
+    {
+      "id": "wb-shukto",
+      "title": {
+        "en": "Shukto",
+        "bn": "শুক্তো",
+        "hi": "शुक्तो"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy",
+        "contains-sesame"
+      ],
+      "time_minutes": 35,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "kochu",
+          "qty": 200,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "brinjal",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "lauki",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "milk",
+          "qty": 250,
+          "unit": "ml",
+          "notes": ""
+        },
+        {
+          "name_key": "til",
+          "qty": 30,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables and spices.",
+            "bn": "সবজি ও মসলা ধুয়ে কেটে নিন।",
+            "hi": "सब्ज़ियाँ और मसाले धोकर काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the main ingredients and mix well. Cover and cook on low heat.",
+            "bn": "মূল উপকরণ দিয়ে ভালো করে মেশান। ঢেকে কম আঁচে রান্না করুন।",
+            "hi": "मुख्य सामग्री डालकर अच्छी तरह मिलाएँ। ढककर धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 420
+        },
+        {
+          "text": {
+            "en": "Add a little water if needed. Serve warm with rice or roti.",
+            "bn": "দরকার হলে অল্প জল দিন। গরম ভাত বা রুটির সঙ্গে পরিবেশন করুন।",
+            "hi": "ज़रूरत हो तो थोड़ा पानी डालें। गरम चावल या रोटी के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "flag": "contains-sesame",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "summer",
+        "monsoon"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-mochar-ghonto",
+      "title": {
+        "en": "Mocha Ghonto",
+        "bn": "মোচার ঘণ্ট",
+        "hi": "मोचा घोंटो"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 30,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "banana",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "coconut",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "cumin",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables into small pieces.",
+            "bn": "সবজি ধুয়ে ছোট টুকরো করে কাটুন।",
+            "hi": "सब्ज़ियाँ धोकर छोटे टुकड़ों में काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the vegetables and mix well. Cover and cook until soft.",
+            "bn": "সবজি দিয়ে ভালো করে মেশান। ঢেকে নরম হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "सब्ज़ियाँ डालकर मिलाएँ। ढककर नरम होने तक पकाएँ।"
+          },
+          "timer_seconds": 300
+        },
+        {
+          "text": {
+            "en": "Garnish with coriander and serve warm.",
+            "bn": "ধনে পাতা দিয়ে সাজিয়ে গরম পরিবেশন করুন।",
+            "hi": "धनिया से सजाकर गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "monsoon",
+        "winter"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-lau-chingri",
+      "title": {
+        "en": "Lau Chingri",
+        "bn": "লাউ চিংড়ি",
+        "hi": "लौकी झींगा"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "fish"
+      ],
+      "allergens": [
+        "contains-fish"
+      ],
+      "time_minutes": 35,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "lauki",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "shrimp",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "coconut",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardseed",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables and spices.",
+            "bn": "সবজি ও মসলা ধুয়ে কেটে নিন।",
+            "hi": "सब्ज़ियाँ और मसाले धोकर काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the main ingredients and mix well. Cover and cook on low heat.",
+            "bn": "মূল উপকরণ দিয়ে ভালো করে মেশান। ঢেকে কম আঁচে রান্না করুন।",
+            "hi": "मुख्य सामग्री डालकर अच्छी तरह मिलाएँ। ढककर धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 420
+        },
+        {
+          "text": {
+            "en": "Add a little water if needed. Serve warm with rice or roti.",
+            "bn": "দরকার হলে অল্প জল দিন। গরম ভাত বা রুটির সঙ্গে পরিবেশন করুন।",
+            "hi": "ज़रूरत हो तो थोड़ा पानी डालें। गरम चावल या रोटी के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-fish",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-aloo-posto",
+      "title": {
+        "en": "Aloo Posto",
+        "bn": "আলু পোস্ত",
+        "hi": "आलू पोस्तो"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "side",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [
+        "contains-sesame"
+      ],
+      "time_minutes": 25,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "til",
+          "qty": 30,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables into small pieces.",
+            "bn": "সবজি ধুয়ে ছোট টুকরো করে কাটুন।",
+            "hi": "सब्ज़ियाँ धोकर छोटे टुकड़ों में काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the vegetables and mix well. Cover and cook until soft.",
+            "bn": "সবজি দিয়ে ভালো করে মেশান। ঢেকে নরম হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "सब्ज़ियाँ डालकर मिलाएँ। ढककर नरम होने तक पकाएँ।"
+          },
+          "timer_seconds": 300
+        },
+        {
+          "text": {
+            "en": "Garnish with coriander and serve warm.",
+            "bn": "ধনে পাতা দিয়ে সাজিয়ে গরম পরিবেশন করুন।",
+            "hi": "धनिया से सजाकर गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-sesame",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-kochu-shaak",
+      "title": {
+        "en": "Kochu Shaak Ghonto",
+        "bn": "কচু শাকের ঘণ্ট",
+        "hi": "अरबी साग"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "side",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 30,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "kochu",
+          "qty": 200,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "puishaak",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "coconut",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables into small pieces.",
+            "bn": "সবজি ধুয়ে ছোট টুকরো করে কাটুন।",
+            "hi": "सब्ज़ियाँ धोकर छोटे टुकड़ों में काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the vegetables and mix well. Cover and cook until soft.",
+            "bn": "সবজি দিয়ে ভালো করে মেশান। ঢেকে নরম হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "सब्ज़ियाँ डालकर मिलाएँ। ढककर नरम होने तक पकाएँ।"
+          },
+          "timer_seconds": 300
+        },
+        {
+          "text": {
+            "en": "Garnish with coriander and serve warm.",
+            "bn": "ধনে পাতা দিয়ে সাজিয়ে গরম পরিবেশন করুন।",
+            "hi": "धनिया से सजाकर गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "folate",
+          "why": {
+            "en": "Folate helps the body make new cells.",
+            "bn": "ফোলেট শরীরে নতুন কোষ তৈরি করে।",
+            "hi": "फोलेट शरीर में नई कोशिकाएँ बनाता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [],
+      "season": [
+        "monsoon"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-pui-chana",
+      "title": {
+        "en": "Pui Shaak with Chana Dal",
+        "bn": "পুঁই শাক ছোলার ডাল",
+        "hi": "पोई साग चना दाल"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 35,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "puishaak",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "chana",
+          "qty": 60,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "garlic",
+          "qty": 4,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the dal and cut the vegetables.",
+            "bn": "ডাল ধুয়ে সবজি কেটে নিন।",
+            "hi": "दाल धोकर सब्ज़ियाँ काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Boil the dal with water and turmeric until soft.",
+            "bn": "ডাল জল ও হলুদ দিয়ে নরম হওয়া পর্যন্ত সিদ্ধ করুন।",
+            "hi": "दाल को पानी और हल्दी के साथ नरम होने तक उबालें।"
+          },
+          "timer_seconds": 600
+        },
+        {
+          "text": {
+            "en": "Heat oil, add spices, and pour over the dal.",
+            "bn": "তেল গরম করে মসলা দিয়ে ডালের উপর ঢালুন।",
+            "hi": "तेल गरम कर मसाला डालें और दाल पर डालें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Mix well and serve warm with rice.",
+            "bn": "ভালো করে মিশিয়ে গরম ভাতের সঙ্গে পরিবেশন করুন।",
+            "hi": "अच्छी तरह मिलाकर गरम चावल के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "folate",
+          "why": {
+            "en": "Folate helps the body make new cells.",
+            "bn": "ফোলেট শরীরে নতুন কোষ তৈরি করে।",
+            "hi": "फोलेट शरीर में नई कोशिकाएँ बनाता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-masoor-dal",
+      "title": {
+        "en": "Bengali Masoor Dal",
+        "bn": "মসুর ডাল",
+        "hi": "मसूर दाल"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 25,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "masoor",
+          "qty": 60,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "turmeric",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "cumin",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the dal and cut the vegetables.",
+            "bn": "ডাল ধুয়ে সবজি কেটে নিন।",
+            "hi": "दाल धोकर सब्ज़ियाँ काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Boil the dal with water and turmeric until soft.",
+            "bn": "ডাল জল ও হলুদ দিয়ে নরম হওয়া পর্যন্ত সিদ্ধ করুন।",
+            "hi": "दाल को पानी और हल्दी के साथ नरम होने तक उबालें।"
+          },
+          "timer_seconds": 600
+        },
+        {
+          "text": {
+            "en": "Heat oil, add spices, and pour over the dal.",
+            "bn": "তেল গরম করে মসলা দিয়ে ডালের উপর ঢালুন।",
+            "hi": "तेल गरम कर मसाला डालें और दाल पर डालें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Mix well and serve warm with rice.",
+            "bn": "ভালো করে মিশিয়ে গরম ভাতের সঙ্গে পরিবেশন করুন।",
+            "hi": "अच्छी तरह मिलाकर गरम चावल के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-moong-ghonto",
+      "title": {
+        "en": "Moong Dal Ghonto",
+        "bn": "মুগ ডাল ঘণ্ট",
+        "hi": "मूंग दाल घोंटो"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 30,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "moong",
+          "qty": 60,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "lauki",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "coconut",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the dal and cut the vegetables.",
+            "bn": "ডাল ধুয়ে সবজি কেটে নিন।",
+            "hi": "दाल धोकर सब्ज़ियाँ काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Boil the dal with water and turmeric until soft.",
+            "bn": "ডাল জল ও হলুদ দিয়ে নরম হওয়া পর্যন্ত সিদ্ধ করুন।",
+            "hi": "दाल को पानी और हल्दी के साथ नरम होने तक उबालें।"
+          },
+          "timer_seconds": 600
+        },
+        {
+          "text": {
+            "en": "Heat oil, add spices, and pour over the dal.",
+            "bn": "তেল গরম করে মসলা দিয়ে ডালের উপর ঢালুন।",
+            "hi": "तेल गरम कर मसाला डालें और दाल पर डालें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Mix well and serve warm with rice.",
+            "bn": "ভালো করে মিশিয়ে গরম ভাতের সঙ্গে পরিবেশন করুন।",
+            "hi": "अच्छी तरह मिलाकर गरम चावल के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-macher-jhol",
+      "title": {
+        "en": "Macher Jhol",
+        "bn": "মাছের ঝোল",
+        "hi": "मछली की करी"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "fish"
+      ],
+      "allergens": [
+        "contains-fish"
+      ],
+      "time_minutes": 35,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "fish",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "turmeric",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables and spices.",
+            "bn": "সবজি ও মসলা ধুয়ে কেটে নিন।",
+            "hi": "सब्ज़ियाँ और मसाले धोकर काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the main ingredients and mix well. Cover and cook on low heat.",
+            "bn": "মূল উপকরণ দিয়ে ভালো করে মেশান। ঢেকে কম আঁচে রান্না করুন।",
+            "hi": "मुख्य सामग्री डालकर अच्छी तरह मिलाएँ। ढककर धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 420
+        },
+        {
+          "text": {
+            "en": "Add a little water if needed. Serve warm with rice or roti.",
+            "bn": "দরকার হলে অল্প জল দিন। গরম ভাত বা রুটির সঙ্গে পরিবেশন করুন।",
+            "hi": "ज़रूरत हो तो थोड़ा पानी डालें। गरम चावल या रोटी के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-fish",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-chingri-malai",
+      "title": {
+        "en": "Chingri Malai Curry",
+        "bn": "চিংড়ির মালাইকারি",
+        "hi": "झींगा मलाई करी"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "fish"
+      ],
+      "allergens": [
+        "contains-fish",
+        "contains-dairy"
+      ],
+      "time_minutes": 40,
+      "budget_level": 3,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "shrimp",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "coconut",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "milk",
+          "qty": 250,
+          "unit": "ml",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables and spices.",
+            "bn": "সবজি ও মসলা ধুয়ে কেটে নিন।",
+            "hi": "सब्ज़ियाँ और मसाले धोकर काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the main ingredients and mix well. Cover and cook on low heat.",
+            "bn": "মূল উপকরণ দিয়ে ভালো করে মেশান। ঢেকে কম আঁচে রান্না করুন।",
+            "hi": "मुख्य सामग्री डालकर अच्छी तरह मिलाएँ। ढककर धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 420
+        },
+        {
+          "text": {
+            "en": "Add a little water if needed. Serve warm with rice or roti.",
+            "bn": "দরকার হলে অল্প জল দিন। গরম ভাত বা রুটির সঙ্গে পরিবেশন করুন।",
+            "hi": "ज़रूरत हो तो थोड़ा पानी डालें। गरम चावल या रोटी के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-fish",
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [
+        "durga-puja"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-khichuri",
+      "title": {
+        "en": "Bengali Khichuri",
+        "bn": "খিচুড়ি",
+        "hi": "खिचड़ी"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 40,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "rice",
+          "qty": 75,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "moong",
+          "qty": 60,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "peas",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "ghee",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the rice and cut the vegetables.",
+            "bn": "চাল ধুয়ে সবজি কেটে নিন।",
+            "hi": "चावल धोकर सब्ज़ियाँ काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil and lightly fry the spices.",
+            "bn": "তেল গরম করে মসলা হালকা ভাজুন।",
+            "hi": "तेल गरम कर मसाले हल्के भूनें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add rice, water and vegetables. Cover and cook until done.",
+            "bn": "চাল, জল ও সবজি দিন। ঢেকে সেদ্ধ হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "चावल, पानी और सब्ज़ियाँ डालें। ढककर पकने तक पकाएँ।"
+          },
+          "timer_seconds": 720
+        },
+        {
+          "text": {
+            "en": "Rest for 2 minutes, then serve warm.",
+            "bn": "২ মিনিট ঢেকে রাখুন, তারপর গরম পরিবেশন করুন।",
+            "hi": "2 मिनट ढककर रखें, फिर गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "monsoon"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-panta-bhaat",
+      "title": {
+        "en": "Panta Bhaat",
+        "bn": "পান্তা ভাত",
+        "hi": "पानी-भात"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 10,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "rice",
+          "qty": 75,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "curd",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and chop all ingredients into small pieces.",
+            "bn": "সব উপকরণ ধুয়ে ছোট করে কাটুন।",
+            "hi": "सभी सामग्री धोकर छोटा काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Put them in a bowl and mix gently.",
+            "bn": "একটি বাটিতে নিয়ে আস্তে মেশান।",
+            "hi": "कटोरी में डालकर धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add lemon or oil and mix well.",
+            "bn": "লেবু বা তেল দিয়ে ভালো করে মেশান।",
+            "hi": "नींबू या तेल डालकर अच्छी तरह मिलाएँ।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "summer"
+      ],
+      "festival": [
+        "poila-boishakh"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-payesh",
+      "title": {
+        "en": "Payesh with Nolen Gur",
+        "bn": "পায়েস (নলেন গুড়)",
+        "hi": "पायस (नलेन गुड़)"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "sweet",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 45,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "milk",
+          "qty": 250,
+          "unit": "ml",
+          "notes": ""
+        },
+        {
+          "name_key": "rice",
+          "qty": 75,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "jaggery",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "dates",
+          "qty": 4,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Measure and keep all ingredients ready.",
+            "bn": "সব উপকরণ মেপে তৈরি রাখুন।",
+            "hi": "सभी सामग्री मापकर तैयार रखें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat and stir gently.",
+            "bn": "কম আঁচে রান্না করুন ও আস্তে নাড়ুন।",
+            "hi": "धीमी आँच पर पकाएँ और धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Simmer until the mixture thickens.",
+            "bn": "মিশ্রণ ঘন হওয়া পর্যন্ত ফোটান।",
+            "hi": "मिश्रण गाढ़ा होने तक उबालें।"
+          },
+          "timer_seconds": 480
+        },
+        {
+          "text": {
+            "en": "Cool a little and serve in small bowls.",
+            "bn": "একটু ঠান্ডা করে ছোট বাটিতে পরিবেশন করুন।",
+            "hi": "थोड़ा ठंडा कर छोटे कटोरों में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [
+        "poush-sankranti"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-patishapta",
+      "title": {
+        "en": "Patishapta",
+        "bn": "পাটিসাপটা",
+        "hi": "पाटीसापटा"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "sweet",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-gluten",
+        "contains-dairy"
+      ],
+      "time_minutes": 45,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "maida",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "rice",
+          "qty": 75,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "milk",
+          "qty": 250,
+          "unit": "ml",
+          "notes": ""
+        },
+        {
+          "name_key": "jaggery",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "coconut",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Measure and keep all ingredients ready.",
+            "bn": "সব উপকরণ মেপে তৈরি রাখুন।",
+            "hi": "सभी सामग्री मापकर तैयार रखें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat and stir gently.",
+            "bn": "কম আঁচে রান্না করুন ও আস্তে নাড়ুন।",
+            "hi": "धीमी आँच पर पकाएँ और धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Simmer until the mixture thickens.",
+            "bn": "মিশ্রণ ঘন হওয়া পর্যন্ত ফোটান।",
+            "hi": "मिश्रण गाढ़ा होने तक उबालें।"
+          },
+          "timer_seconds": 480
+        },
+        {
+          "text": {
+            "en": "Cool a little and serve in small bowls.",
+            "bn": "একটু ঠান্ডা করে ছোট বাটিতে পরিবেশন করুন।",
+            "hi": "थोड़ा ठंडा कर छोटे कटोरों में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-gluten",
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [
+        "poush-sankranti"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-bhapa-pithe",
+      "title": {
+        "en": "Bhapa Pithe",
+        "bn": "ভাপা পিঠে",
+        "hi": "भापा पीठे"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "sweet",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 40,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "rice",
+          "qty": 75,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "coconut",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "jaggery",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Measure and keep all ingredients ready.",
+            "bn": "সব উপকরণ মেপে তৈরি রাখুন।",
+            "hi": "सभी सामग्री मापकर तैयार रखें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat and stir gently.",
+            "bn": "কম আঁচে রান্না করুন ও আস্তে নাড়ুন।",
+            "hi": "धीमी आँच पर पकाएँ और धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Simmer until the mixture thickens.",
+            "bn": "মিশ্রণ ঘন হওয়া পর্যন্ত ফোটান।",
+            "hi": "मिश्रण गाढ़ा होने तक उबालें।"
+          },
+          "timer_seconds": 480
+        },
+        {
+          "text": {
+            "en": "Cool a little and serve in small bowls.",
+            "bn": "একটু ঠান্ডা করে ছোট বাটিতে পরিবেশন করুন।",
+            "hi": "थोड़ा ठंडा कर छोटे कटोरों में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual"
+      ],
+      "safety_flags": [],
+      "season": [
+        "winter"
+      ],
+      "festival": [
+        "poush-sankranti"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-sattu-drink",
+      "title": {
+        "en": "Sattu Sherbet",
+        "bn": "ছাতু শরবত",
+        "hi": "सत्तू शरबत"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "drink",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 10,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "sattu",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "jaggery",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "water",
+          "qty": 500,
+          "unit": "ml",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and prepare the ingredients.",
+            "bn": "উপকরণ ধুয়ে তৈরি করুন।",
+            "hi": "सामग्री धोकर तैयार करें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Blend or mix with clean water.",
+            "bn": "পরিষ্কার জলে মিশিয়ে বা ব্লেন্ড করে নিন।",
+            "hi": "साफ़ पानी में मिलाएँ या ब्लेंड करें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Chill or serve at room temperature.",
+            "bn": "ঠান্ডা করে বা স্বাভাবিক তাপমাত্রায় পরিবেশন করুন।",
+            "hi": "ठंडा कर या सामान्य तापमान पर परोसें।"
+          },
+          "timer_seconds": 120
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual"
+      ],
+      "safety_flags": [],
+      "season": [
+        "summer"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-begun-bhaja",
+      "title": {
+        "en": "Begun Bhaja",
+        "bn": "বেগুন ভাজা",
+        "hi": "बैंगन भजिया"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "snack",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 20,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "brinjal",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "turmeric",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Prepare the ingredients and mix in a bowl.",
+            "bn": "উপকরণ তৈরি করে বাটিতে মেশান।",
+            "hi": "सामग्री तैयार कर कटोरी में मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Shape into small portions.",
+            "bn": "ছোট ছোট ভাগ করে নিন।",
+            "hi": "छोटे हिस्सों में बाँटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat until golden.",
+            "bn": "সোনালি হওয়া পর্যন্ত কম আঁচে রান্না করুন।",
+            "hi": "सुनहरा होने तक धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 240
+        },
+        {
+          "text": {
+            "en": "Serve warm as a snack.",
+            "bn": "গরম করে নাস্তা হিসেবে পরিবেশন করুন।",
+            "hi": "गरम कर नाश्ते में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-aloo-bhaja",
+      "title": {
+        "en": "Aloo Bhaja",
+        "bn": "আলু ভাজা",
+        "hi": "आलू भजिया"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "side",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 20,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "turmeric",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Prepare the ingredients and mix in a bowl.",
+            "bn": "উপকরণ তৈরি করে বাটিতে মেশান।",
+            "hi": "सामग्री तैयार कर कटोरी में मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Shape into small portions.",
+            "bn": "ছোট ছোট ভাগ করে নিন।",
+            "hi": "छोटे हिस्सों में बाँटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat until golden.",
+            "bn": "সোনালি হওয়া পর্যন্ত কম আঁচে রান্না করুন।",
+            "hi": "सुनहरा होने तक धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 240
+        },
+        {
+          "text": {
+            "en": "Serve warm as a snack.",
+            "bn": "গরম করে নাস্তা হিসেবে পরিবেশন করুন।",
+            "hi": "गरम कर नाश्ते में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-moong-bora",
+      "title": {
+        "en": "Moong Dal Bora",
+        "bn": "মুগ ডালের বড়া",
+        "hi": "मूंग दाल का बड़ा"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "snack",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 25,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "moong",
+          "qty": 60,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "coriander",
+          "qty": 30,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Prepare the ingredients and mix in a bowl.",
+            "bn": "উপকরণ তৈরি করে বাটিতে মেশান।",
+            "hi": "सामग्री तैयार कर कटोरी में मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Shape into small portions.",
+            "bn": "ছোট ছোট ভাগ করে নিন।",
+            "hi": "छोटे हिस्सों में बाँटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat until golden.",
+            "bn": "সোনালি হওয়া পর্যন্ত কম আঁচে রান্না করুন।",
+            "hi": "सुनहरा होने तक धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 240
+        },
+        {
+          "text": {
+            "en": "Serve warm as a snack.",
+            "bn": "গরম করে নাস্তা হিসেবে পরিবেশন করুন।",
+            "hi": "गरम कर नाश्ते में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "folate",
+          "why": {
+            "en": "Folate helps the body make new cells.",
+            "bn": "ফোলেট শরীরে নতুন কোষ তৈরি করে।",
+            "hi": "फोलेट शरीर में नई कोशिकाएँ बनाता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-kumro-bhaja",
+      "title": {
+        "en": "Kumro Bhaja",
+        "bn": "কুমড়ো ভাজা",
+        "hi": "कद्दू भजिया"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "side",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 20,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "pumpkin",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "turmeric",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Prepare the ingredients and mix in a bowl.",
+            "bn": "উপকরণ তৈরি করে বাটিতে মেশান।",
+            "hi": "सामग्री तैयार कर कटोरी में मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Shape into small portions.",
+            "bn": "ছোট ছোট ভাগ করে নিন।",
+            "hi": "छोटे हिस्सों में बाँटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat until golden.",
+            "bn": "সোনালি হওয়া পর্যন্ত কম আঁচে রান্না করুন।",
+            "hi": "सुनहरा होने तक धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 240
+        },
+        {
+          "text": {
+            "en": "Serve warm as a snack.",
+            "bn": "গরম করে নাস্তা হিসেবে পরিবেশন করুন।",
+            "hi": "गरम कर नाश्ते में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-lau-bora",
+      "title": {
+        "en": "Lau Bora",
+        "bn": "লাউয়ের বড়া",
+        "hi": "लौकी पकौड़ा"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "snack",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 25,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "lauki",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "besan",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Prepare the ingredients and mix in a bowl.",
+            "bn": "উপকরণ তৈরি করে বাটিতে মেশান।",
+            "hi": "सामग्री तैयार कर कटोरी में मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Shape into small portions.",
+            "bn": "ছোট ছোট ভাগ করে নিন।",
+            "hi": "छोटे हिस्सों में बाँटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat until golden.",
+            "bn": "সোনালি হওয়া পর্যন্ত কম আঁচে রান্না করুন।",
+            "hi": "सुनहरा होने तक धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 240
+        },
+        {
+          "text": {
+            "en": "Serve warm as a snack.",
+            "bn": "গরম করে নাস্তা হিসেবে পরিবেশন করুন।",
+            "hi": "गरम कर नाश्ते में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-dhoka",
+      "title": {
+        "en": "Dhoka",
+        "bn": "ধোকা",
+        "hi": "ढोका"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "side",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 40,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "chana",
+          "qty": 60,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "coconut",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "ginger",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "cumin",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables and spices.",
+            "bn": "সবজি ও মসলা ধুয়ে কেটে নিন।",
+            "hi": "सब्ज़ियाँ और मसाले धोकर काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the main ingredients and mix well. Cover and cook on low heat.",
+            "bn": "মূল উপকরণ দিয়ে ভালো করে মেশান। ঢেকে কম আঁচে রান্না করুন।",
+            "hi": "मुख्य सामग्री डालकर अच्छी तरह मिलाएँ। ढककर धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 420
+        },
+        {
+          "text": {
+            "en": "Add a little water if needed. Serve warm with rice or roti.",
+            "bn": "দরকার হলে অল্প জল দিন। গরম ভাত বা রুটির সঙ্গে পরিবেশন করুন।",
+            "hi": "ज़रूरत हो तो थोड़ा पानी डालें। गरम चावल या रोटी के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-cholar-dal",
+      "title": {
+        "en": "Cholar Dal",
+        "bn": "ছোলার ডাল",
+        "hi": "छोले की दाल"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 35,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "chana",
+          "qty": 60,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "coconut",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "jaggery",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "ghee",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the dal and cut the vegetables.",
+            "bn": "ডাল ধুয়ে সবজি কেটে নিন।",
+            "hi": "दाल धोकर सब्ज़ियाँ काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Boil the dal with water and turmeric until soft.",
+            "bn": "ডাল জল ও হলুদ দিয়ে নরম হওয়া পর্যন্ত সিদ্ধ করুন।",
+            "hi": "दाल को पानी और हल्दी के साथ नरम होने तक उबालें।"
+          },
+          "timer_seconds": 600
+        },
+        {
+          "text": {
+            "en": "Heat oil, add spices, and pour over the dal.",
+            "bn": "তেল গরম করে মসলা দিয়ে ডালের উপর ঢালুন।",
+            "hi": "तेल गरम कर मसाला डालें और दाल पर डालें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Mix well and serve warm with rice.",
+            "bn": "ভালো করে মিশিয়ে গরম ভাতের সঙ্গে পরিবেশন করুন।",
+            "hi": "अच्छी तरह मिलाकर गरम चावल के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [
+        "durga-puja"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-thorer-kofta",
+      "title": {
+        "en": "Thorer Kofta",
+        "bn": "থোরের কোপ্তা",
+        "hi": "कच्चे केले के कोफ्ते"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 40,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "banana",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "besan",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables and spices.",
+            "bn": "সবজি ও মসলা ধুয়ে কেটে নিন।",
+            "hi": "सब्ज़ियाँ और मसाले धोकर काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the main ingredients and mix well. Cover and cook on low heat.",
+            "bn": "মূল উপকরণ দিয়ে ভালো করে মেশান। ঢেকে কম আঁচে রান্না করুন।",
+            "hi": "मुख्य सामग्री डालकर अच्छी तरह मिलाएँ। ढककर धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 420
+        },
+        {
+          "text": {
+            "en": "Add a little water if needed. Serve warm with rice or roti.",
+            "bn": "দরকার হলে অল্প জল দিন। গরম ভাত বা রুটির সঙ্গে পরিবেশন করুন।",
+            "hi": "ज़रूरत हो तो थोड़ा पानी डालें। गरम चावल या रोटी के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-bori-dal",
+      "title": {
+        "en": "Bori Dal",
+        "bn": "বড়ি ডাল",
+        "hi": "बड़ी दाल"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 35,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "masoor",
+          "qty": 60,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "besan",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the dal and cut the vegetables.",
+            "bn": "ডাল ধুয়ে সবজি কেটে নিন।",
+            "hi": "दाल धोकर सब्ज़ियाँ काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Boil the dal with water and turmeric until soft.",
+            "bn": "ডাল জল ও হলুদ দিয়ে নরম হওয়া পর্যন্ত সিদ্ধ করুন।",
+            "hi": "दाल को पानी और हल्दी के साथ नरम होने तक उबालें।"
+          },
+          "timer_seconds": 600
+        },
+        {
+          "text": {
+            "en": "Heat oil, add spices, and pour over the dal.",
+            "bn": "তেল গরম করে মসলা দিয়ে ডালের উপর ঢালুন।",
+            "hi": "तेल गरम कर मसाला डालें और दाल पर डालें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Mix well and serve warm with rice.",
+            "bn": "ভালো করে মিশিয়ে গরম ভাতের সঙ্গে পরিবেশন করুন।",
+            "hi": "अच्छी तरह मिलाकर गरम चावल के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-begun-bori",
+      "title": {
+        "en": "Begun Bori",
+        "bn": "বেগুন বড়ি",
+        "hi": "बैंगन बड़ी"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 35,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "brinjal",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "besan",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables and spices.",
+            "bn": "সবজি ও মসলা ধুয়ে কেটে নিন।",
+            "hi": "सब्ज़ियाँ और मसाले धोकर काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the main ingredients and mix well. Cover and cook on low heat.",
+            "bn": "মূল উপকরণ দিয়ে ভালো করে মেশান। ঢেকে কম আঁচে রান্না করুন।",
+            "hi": "मुख्य सामग्री डालकर अच्छी तरह मिलाएँ। ढककर धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 420
+        },
+        {
+          "text": {
+            "en": "Add a little water if needed. Serve warm with rice or roti.",
+            "bn": "দরকার হলে অল্প জল দিন। গরম ভাত বা রুটির সঙ্গে পরিবেশন করুন।",
+            "hi": "ज़रूरत हो तो थोड़ा पानी डालें। गरम चावल या रोटी के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-potol-posto",
+      "title": {
+        "en": "Potol Posto",
+        "bn": "পটল পোস্ত",
+        "hi": "परवल पोस्तो"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "side",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [
+        "contains-sesame"
+      ],
+      "time_minutes": 30,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "potol",
+          "qty": 200,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "til",
+          "qty": 30,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables into small pieces.",
+            "bn": "সবজি ধুয়ে ছোট টুকরো করে কাটুন।",
+            "hi": "सब्ज़ियाँ धोकर छोटे टुकड़ों में काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the vegetables and mix well. Cover and cook until soft.",
+            "bn": "সবজি দিয়ে ভালো করে মেশান। ঢেকে নরম হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "सब्ज़ियाँ डालकर मिलाएँ। ढककर नरम होने तक पकाएँ।"
+          },
+          "timer_seconds": 300
+        },
+        {
+          "text": {
+            "en": "Garnish with coriander and serve warm.",
+            "bn": "ধনে পাতা দিয়ে সাজিয়ে গরম পরিবেশন করুন।",
+            "hi": "धनिया से सजाकर गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-sesame",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "monsoon"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-jhinge-posto",
+      "title": {
+        "en": "Jhinge Posto",
+        "bn": "ঝিঙ্গে পোস্ত",
+        "hi": "तोरई पोस्तो"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "side",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [
+        "contains-sesame"
+      ],
+      "time_minutes": 25,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "jhinge",
+          "qty": 200,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "til",
+          "qty": 30,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables into small pieces.",
+            "bn": "সবজি ধুয়ে ছোট টুকরো করে কাটুন।",
+            "hi": "सब्ज़ियाँ धोकर छोटे टुकड़ों में काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the vegetables and mix well. Cover and cook until soft.",
+            "bn": "সবজি দিয়ে ভালো করে মেশান। ঢেকে নরম হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "सब्ज़ियाँ डालकर मिलाएँ। ढककर नरम होने तक पकाएँ।"
+          },
+          "timer_seconds": 300
+        },
+        {
+          "text": {
+            "en": "Garnish with coriander and serve warm.",
+            "bn": "ধনে পাতা দিয়ে সাজিয়ে গরম পরিবেশন করুন।",
+            "hi": "धनिया से सजाकर गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-sesame",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-kumro-posto",
+      "title": {
+        "en": "Kumro Posto",
+        "bn": "কুমড়ো পোস্ত",
+        "hi": "कद्दू पोस्तो"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "side",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [
+        "contains-sesame"
+      ],
+      "time_minutes": 30,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "pumpkin",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "til",
+          "qty": 30,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables into small pieces.",
+            "bn": "সবজি ধুয়ে ছোট টুকরো করে কাটুন।",
+            "hi": "सब्ज़ियाँ धोकर छोटे टुकड़ों में काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the vegetables and mix well. Cover and cook until soft.",
+            "bn": "সবজি দিয়ে ভালো করে মেশান। ঢেকে নরম হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "सब्ज़ियाँ डालकर मिलाएँ। ढककर नरम होने तक पकाएँ।"
+          },
+          "timer_seconds": 300
+        },
+        {
+          "text": {
+            "en": "Garnish with coriander and serve warm.",
+            "bn": "ধনে পাতা দিয়ে সাজিয়ে গরম পরিবেশন করুন।",
+            "hi": "धनिया से सजाकर गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-sesame",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-charchari",
+      "title": {
+        "en": "Niramish Charchari",
+        "bn": "নিরামিষ চচ্চড়ি",
+        "hi": "निरामिष चर्चरी"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 30,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "pumpkin",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "beans",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables into small pieces.",
+            "bn": "সবজি ধুয়ে ছোট টুকরো করে কাটুন।",
+            "hi": "सब्ज़ियाँ धोकर छोटे टुकड़ों में काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the vegetables and mix well. Cover and cook until soft.",
+            "bn": "সবজি দিয়ে ভালো করে মেশান। ঢেকে নরম হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "सब्ज़ियाँ डालकर मिलाएँ। ढककर नरम होने तक पकाएँ।"
+          },
+          "timer_seconds": 300
+        },
+        {
+          "text": {
+            "en": "Garnish with coriander and serve warm.",
+            "bn": "ধনে পাতা দিয়ে সাজিয়ে গরম পরিবেশন করুন।",
+            "hi": "धनिया से सजाकर गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-rui-kalia",
+      "title": {
+        "en": "Rui Macher Kalia",
+        "bn": "রুই মাছের কালিয়া",
+        "hi": "रोहू मछली कलिया"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "fish"
+      ],
+      "allergens": [
+        "contains-fish"
+      ],
+      "time_minutes": 40,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "fish",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "ginger",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "turmeric",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables and spices.",
+            "bn": "সবজি ও মসলা ধুয়ে কেটে নিন।",
+            "hi": "सब्ज़ियाँ और मसाले धोकर काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the main ingredients and mix well. Cover and cook on low heat.",
+            "bn": "মূল উপকরণ দিয়ে ভালো করে মেশান। ঢেকে কম আঁচে রান্না করুন।",
+            "hi": "मुख्य सामग्री डालकर अच्छी तरह मिलाएँ। ढककर धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 420
+        },
+        {
+          "text": {
+            "en": "Add a little water if needed. Serve warm with rice or roti.",
+            "bn": "দরকার হলে অল্প জল দিন। গরম ভাত বা রুটির সঙ্গে পরিবেশন করুন।",
+            "hi": "ज़रूरत हो तो थोड़ा पानी डालें। गरम चावल या रोटी के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-fish",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-macher-bhaja",
+      "title": {
+        "en": "Macher Bhaja",
+        "bn": "মাছ ভাজা",
+        "hi": "मछली भजिया"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "side",
+      "diet_tags": [
+        "fish"
+      ],
+      "allergens": [
+        "contains-fish"
+      ],
+      "time_minutes": 25,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "fish",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "turmeric",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Prepare the ingredients and mix in a bowl.",
+            "bn": "উপকরণ তৈরি করে বাটিতে মেশান।",
+            "hi": "सामग्री तैयार कर कटोरी में मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Shape into small portions.",
+            "bn": "ছোট ছোট ভাগ করে নিন।",
+            "hi": "छोटे हिस्सों में बाँटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat until golden.",
+            "bn": "সোনালি হওয়া পর্যন্ত কম আঁচে রান্না করুন।",
+            "hi": "सुनहरा होने तक धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 240
+        },
+        {
+          "text": {
+            "en": "Serve warm as a snack.",
+            "bn": "গরম করে নাস্তা হিসেবে পরিবেশন করুন।",
+            "hi": "गरम कर नाश्ते में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-fish",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-bhetki-paturi",
+      "title": {
+        "en": "Bhetki Paturi",
+        "bn": "ভেটকি পাতুরি",
+        "hi": "भेटकी पत्ता मछली"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "fish"
+      ],
+      "allergens": [
+        "contains-fish"
+      ],
+      "time_minutes": 35,
+      "budget_level": 3,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "fish",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "coconut",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardseed",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and marinate the ingredients for 10 minutes.",
+            "bn": "উপকরণ ধুয়ে ১০ মিনিট মেরিনেট করুন।",
+            "hi": "सामग्री धोकर 10 मिनट मैरिनेट करें।"
+          },
+          "timer_seconds": 600
+        },
+        {
+          "text": {
+            "en": "Place on a hot pan or grill.",
+            "bn": "গরম প্যান বা গ্রিলে রাখুন।",
+            "hi": "गरम पैन या ग्रिल पर रखें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on both sides until done.",
+            "bn": "দুই দিক সেদ্ধ হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "दोनों तरफ़ पकने तक पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Serve warm with lemon.",
+            "bn": "লেবু দিয়ে গরম পরিবেশন করুন।",
+            "hi": "नींबू के साथ गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-fish",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-ilish-bhapa",
+      "title": {
+        "en": "Ilish Bhapa",
+        "bn": "ইলিশ ভাপা",
+        "hi": "हिलसा भापा"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "fish"
+      ],
+      "allergens": [
+        "contains-fish"
+      ],
+      "time_minutes": 35,
+      "budget_level": 3,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "ilish",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "coconut",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables and spices.",
+            "bn": "সবজি ও মসলা ধুয়ে কেটে নিন।",
+            "hi": "सब्ज़ियाँ और मसाले धोकर काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the main ingredients and mix well. Cover and cook on low heat.",
+            "bn": "মূল উপকরণ দিয়ে ভালো করে মেশান। ঢেকে কম আঁচে রান্না করুন।",
+            "hi": "मुख्य सामग्री डालकर अच्छी तरह मिलाएँ। ढककर धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 420
+        },
+        {
+          "text": {
+            "en": "Add a little water if needed. Serve warm with rice or roti.",
+            "bn": "দরকার হলে অল্প জল দিন। গরম ভাত বা রুটির সঙ্গে পরিবেশন করুন।",
+            "hi": "ज़रूरत हो तो थोड़ा पानी डालें। गरम चावल या रोटी के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-fish",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "monsoon"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-chitol-muithya",
+      "title": {
+        "en": "Chitol Macher Muithya",
+        "bn": "চিতল মাছের মুইঠ্যা",
+        "hi": "चितल मछली के कोफ्ते"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "fish"
+      ],
+      "allergens": [
+        "contains-fish"
+      ],
+      "time_minutes": 45,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "fish",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "coriander",
+          "qty": 30,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables and spices.",
+            "bn": "সবজি ও মসলা ধুয়ে কেটে নিন।",
+            "hi": "सब्ज़ियाँ और मसाले धोकर काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the main ingredients and mix well. Cover and cook on low heat.",
+            "bn": "মূল উপকরণ দিয়ে ভালো করে মেশান। ঢেকে কম আঁচে রান্না করুন।",
+            "hi": "मुख्य सामग्री डालकर अच्छी तरह मिलाएँ। ढककर धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 420
+        },
+        {
+          "text": {
+            "en": "Add a little water if needed. Serve warm with rice or roti.",
+            "bn": "দরকার হলে অল্প জল দিন। গরম ভাত বা রুটির সঙ্গে পরিবেশন করুন।",
+            "hi": "ज़रूरत हो तो थोड़ा पानी डालें। गरम चावल या रोटी के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "folate",
+          "why": {
+            "en": "Folate helps the body make new cells.",
+            "bn": "ফোলেট শরীরে নতুন কোষ তৈরি করে।",
+            "hi": "फोलेट शरीर में नई कोशिकाएँ बनाता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-fish",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-doi-maach",
+      "title": {
+        "en": "Doi Maach",
+        "bn": "দই মাছ",
+        "hi": "दही मछली"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "fish"
+      ],
+      "allergens": [
+        "contains-fish",
+        "contains-dairy"
+      ],
+      "time_minutes": 40,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "fish",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "curd",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "ginger",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "cumin",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables and spices.",
+            "bn": "সবজি ও মসলা ধুয়ে কেটে নিন।",
+            "hi": "सब्ज़ियाँ और मसाले धोकर काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the main ingredients and mix well. Cover and cook on low heat.",
+            "bn": "মূল উপকরণ দিয়ে ভালো করে মেশান। ঢেকে কম আঁচে রান্না করুন।",
+            "hi": "मुख्य सामग्री डालकर अच्छी तरह मिलाएँ। ढककर धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 420
+        },
+        {
+          "text": {
+            "en": "Add a little water if needed. Serve warm with rice or roti.",
+            "bn": "দরকার হলে অল্প জল দিন। গরম ভাত বা রুটির সঙ্গে পরিবেশন করুন।",
+            "hi": "ज़रूरत हो तो थोड़ा पानी डालें। गरम चावल या रोटी के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-fish",
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-bhuna-khichuri",
+      "title": {
+        "en": "Bhuna Khichuri",
+        "bn": "ভুনা খিচুড়ি",
+        "hi": "भुना खिचड़ी"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 45,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "rice",
+          "qty": 75,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "masoor",
+          "qty": 60,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "ghee",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "cumin",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the rice and cut the vegetables.",
+            "bn": "চাল ধুয়ে সবজি কেটে নিন।",
+            "hi": "चावल धोकर सब्ज़ियाँ काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil and lightly fry the spices.",
+            "bn": "তেল গরম করে মসলা হালকা ভাজুন।",
+            "hi": "तेल गरम कर मसाले हल्के भूनें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add rice, water and vegetables. Cover and cook until done.",
+            "bn": "চাল, জল ও সবজি দিন। ঢেকে সেদ্ধ হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "चावल, पानी और सब्ज़ियाँ डालें। ढककर पकने तक पकाएँ।"
+          },
+          "timer_seconds": 720
+        },
+        {
+          "text": {
+            "en": "Rest for 2 minutes, then serve warm.",
+            "bn": "২ মিনিট ঢেকে রাখুন, তারপর গরম পরিবেশন করুন।",
+            "hi": "2 मिनट ढककर रखें, फिर गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "monsoon"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-basanti-pulao",
+      "title": {
+        "en": "Basanti Pulao",
+        "bn": "বসন্তী পোলাও",
+        "hi": "बसंती पुलाव"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "rice",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy",
+        "contains-peanut"
+      ],
+      "time_minutes": 35,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "rice",
+          "qty": 75,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "jaggery",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "ghee",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "peas",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "peanuts",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the rice and cut the vegetables.",
+            "bn": "চাল ধুয়ে সবজি কেটে নিন।",
+            "hi": "चावल धोकर सब्ज़ियाँ काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil and lightly fry the spices.",
+            "bn": "তেল গরম করে মসলা হালকা ভাজুন।",
+            "hi": "तेल गरम कर मसाले हल्के भूनें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add rice, water and vegetables. Cover and cook until done.",
+            "bn": "চাল, জল ও সবজি দিন। ঢেকে সেদ্ধ হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "चावल, पानी और सब्ज़ियाँ डालें। ढककर पकने तक पकाएँ।"
+          },
+          "timer_seconds": 720
+        },
+        {
+          "text": {
+            "en": "Rest for 2 minutes, then serve warm.",
+            "bn": "২ মিনিট ঢেকে রাখুন, তারপর গরম পরিবেশন করুন।",
+            "hi": "2 मिनट ढककर रखें, फिर गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "flag": "contains-peanut",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [
+        "durga-puja"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-ghee-bhaat",
+      "title": {
+        "en": "Ghee Bhaat",
+        "bn": "ঘি ভাত",
+        "hi": "घी भात"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 20,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "rice",
+          "qty": 75,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "ghee",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the rice and cut the vegetables.",
+            "bn": "চাল ধুয়ে সবজি কেটে নিন।",
+            "hi": "चावल धोकर सब्ज़ियाँ काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil and lightly fry the spices.",
+            "bn": "তেল গরম করে মসলা হালকা ভাজুন।",
+            "hi": "तेल गरम कर मसाले हल्के भूनें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add rice, water and vegetables. Cover and cook until done.",
+            "bn": "চাল, জল ও সবজি দিন। ঢেকে সেদ্ধ হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "चावल, पानी और सब्ज़ियाँ डालें। ढककर पकने तक पकाएँ।"
+          },
+          "timer_seconds": 720
+        },
+        {
+          "text": {
+            "en": "Rest for 2 minutes, then serve warm.",
+            "bn": "২ মিনিট ঢেকে রাখুন, তারপর গরম পরিবেশন করুন।",
+            "hi": "2 मिनट ढककर रखें, फिर गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-jhal-muri",
+      "title": {
+        "en": "Jhal Muri",
+        "bn": "ঝাল মুড়ি",
+        "hi": "झाल मुरी"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "snack",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 10,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "muri",
+          "qty": 60,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "cucumber",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and chop all ingredients into small pieces.",
+            "bn": "সব উপকরণ ধুয়ে ছোট করে কাটুন।",
+            "hi": "सभी सामग्री धोकर छोटा काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Put them in a bowl and mix gently.",
+            "bn": "একটি বাটিতে নিয়ে আস্তে মেশান।",
+            "hi": "कटोरी में डालकर धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add lemon or oil and mix well.",
+            "bn": "লেবু বা তেল দিয়ে ভালো করে মেশান।",
+            "hi": "नींबू या तेल डालकर अच्छी तरह मिलाएँ।"
+          }
+        }
+      ],
+      "nutrition_tags": [],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "monsoon"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-aloo-kabli",
+      "title": {
+        "en": "Aloo Kabli",
+        "bn": "আলু কাবলি",
+        "hi": "आलू काबली"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "snack",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 20,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "chickpea",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "tamarind",
+          "qty": 20,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and chop all ingredients into small pieces.",
+            "bn": "সব উপকরণ ধুয়ে ছোট করে কাটুন।",
+            "hi": "सभी सामग्री धोकर छोटा काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Put them in a bowl and mix gently.",
+            "bn": "একটি বাটিতে নিয়ে আস্তে মেশান।",
+            "hi": "कटोरी में डालकर धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add lemon or oil and mix well.",
+            "bn": "লেবু বা তেল দিয়ে ভালো করে মেশান।",
+            "hi": "नींबू या तेल डालकर अच्छी तरह मिलाएँ।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-chire-doi",
+      "title": {
+        "en": "Chire Doi",
+        "bn": "চিঁড়ে দই",
+        "hi": "पोहा दही"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "breakfast",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 10,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "chire",
+          "qty": 80,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "curd",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "jaggery",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and chop all ingredients into small pieces.",
+            "bn": "সব উপকরণ ধুয়ে ছোট করে কাটুন।",
+            "hi": "सभी सामग्री धोकर छोटा काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Put them in a bowl and mix gently.",
+            "bn": "একটি বাটিতে নিয়ে আস্তে মেশান।",
+            "hi": "कटोरी में डालकर धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add lemon or oil and mix well.",
+            "bn": "লেবু বা তেল দিয়ে ভালো করে মেশান।",
+            "hi": "नींबू या तेल डालकर अच्छी तरह मिलाएँ।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-murir-moa",
+      "title": {
+        "en": "Murir Moa",
+        "bn": "মুড়ির মোয়া",
+        "hi": "मुरी का लड्डू"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "sweet",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 30,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "muri",
+          "qty": 60,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "jaggery",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "ghee",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Measure and keep all ingredients ready.",
+            "bn": "সব উপকরণ মেপে তৈরি রাখুন।",
+            "hi": "सभी सामग्री मापकर तैयार रखें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat and stir gently.",
+            "bn": "কম আঁচে রান্না করুন ও আস্তে নাড়ুন।",
+            "hi": "धीमी आँच पर पकाएँ और धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Simmer until the mixture thickens.",
+            "bn": "মিশ্রণ ঘন হওয়া পর্যন্ত ফোটান।",
+            "hi": "मिश्रण गाढ़ा होने तक उबालें।"
+          },
+          "timer_seconds": 480
+        },
+        {
+          "text": {
+            "en": "Cool a little and serve in small bowls.",
+            "bn": "একটু ঠান্ডা করে ছোট বাটিতে পরিবেশন করুন।",
+            "hi": "थोड़ा ठंडा कर छोटे कटोरों में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [
+        "poush-sankranti"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-til-naru",
+      "title": {
+        "en": "Til Naru",
+        "bn": "তিল নাড়ু",
+        "hi": "तिल के लड्डू"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "sweet",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [
+        "contains-sesame"
+      ],
+      "time_minutes": 25,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "til",
+          "qty": 30,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "jaggery",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Measure and keep all ingredients ready.",
+            "bn": "সব উপকরণ মেপে তৈরি রাখুন।",
+            "hi": "सभी सामग्री मापकर तैयार रखें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat and stir gently.",
+            "bn": "কম আঁচে রান্না করুন ও আস্তে নাড়ুন।",
+            "hi": "धीमी आँच पर पकाएँ और धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Simmer until the mixture thickens.",
+            "bn": "মিশ্রণ ঘন হওয়া পর্যন্ত ফোটান।",
+            "hi": "मिश्रण गाढ़ा होने तक उबालें।"
+          },
+          "timer_seconds": 480
+        },
+        {
+          "text": {
+            "en": "Cool a little and serve in small bowls.",
+            "bn": "একটু ঠান্ডা করে ছোট বাটিতে পরিবেশন করুন।",
+            "hi": "थोड़ा ठंडा कर छोटे कटोरों में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-sesame",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "winter"
+      ],
+      "festival": [
+        "poush-sankranti"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-nolen-sandesh",
+      "title": {
+        "en": "Nolen Gurer Sandesh",
+        "bn": "নলেন গুড়ের সন্দেশ",
+        "hi": "नलेन गुड़ का संदेश"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "sweet",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 35,
+      "budget_level": 3,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "paneer",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "jaggery",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "milk",
+          "qty": 250,
+          "unit": "ml",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Measure and keep all ingredients ready.",
+            "bn": "সব উপকরণ মেপে তৈরি রাখুন।",
+            "hi": "सभी सामग्री मापकर तैयार रखें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat and stir gently.",
+            "bn": "কম আঁচে রান্না করুন ও আস্তে নাড়ুন।",
+            "hi": "धीमी आँच पर पकाएँ और धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Simmer until the mixture thickens.",
+            "bn": "মিশ্রণ ঘন হওয়া পর্যন্ত ফোটান।",
+            "hi": "मिश्रण गाढ़ा होने तक उबालें।"
+          },
+          "timer_seconds": 480
+        },
+        {
+          "text": {
+            "en": "Cool a little and serve in small bowls.",
+            "bn": "একটু ঠান্ডা করে ছোট বাটিতে পরিবেশন করুন।",
+            "hi": "थोड़ा ठंडा कर छोटे कटोरों में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [
+        "poush-sankranti"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-rosogolla",
+      "title": {
+        "en": "Rosogolla",
+        "bn": "রসগোল্লা",
+        "hi": "रसगुल्ला"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "sweet",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 50,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "paneer",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "milk",
+          "qty": 250,
+          "unit": "ml",
+          "notes": ""
+        },
+        {
+          "name_key": "sugar",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Measure and keep all ingredients ready.",
+            "bn": "সব উপকরণ মেপে তৈরি রাখুন।",
+            "hi": "सभी सामग्री मापकर तैयार रखें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat and stir gently.",
+            "bn": "কম আঁচে রান্না করুন ও আস্তে নাড়ুন।",
+            "hi": "धीमी आँच पर पकाएँ और धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Simmer until the mixture thickens.",
+            "bn": "মিশ্রণ ঘন হওয়া পর্যন্ত ফোটান।",
+            "hi": "मिश्रण गाढ़ा होने तक उबालें।"
+          },
+          "timer_seconds": 480
+        },
+        {
+          "text": {
+            "en": "Cool a little and serve in small bowls.",
+            "bn": "একটু ঠান্ডা করে ছোট বাটিতে পরিবেশন করুন।",
+            "hi": "थोड़ा ठंडा कर छोटे कटोरों में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [
+        "durga-puja"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-mishti-doi",
+      "title": {
+        "en": "Mishti Doi",
+        "bn": "মিষ্টি দই",
+        "hi": "मीठी दही"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "sweet",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 30,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "milk",
+          "qty": 250,
+          "unit": "ml",
+          "notes": ""
+        },
+        {
+          "name_key": "curd",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "jaggery",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Measure and keep all ingredients ready.",
+            "bn": "সব উপকরণ মেপে তৈরি রাখুন।",
+            "hi": "सभी सामग्री मापकर तैयार रखें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat and stir gently.",
+            "bn": "কম আঁচে রান্না করুন ও আস্তে নাড়ুন।",
+            "hi": "धीमी आँच पर पकाएँ और धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Simmer until the mixture thickens.",
+            "bn": "মিশ্রণ ঘন হওয়া পর্যন্ত ফোটান।",
+            "hi": "मिश्रण गाढ़ा होने तक उबालें।"
+          },
+          "timer_seconds": 480
+        },
+        {
+          "text": {
+            "en": "Cool a little and serve in small bowls.",
+            "bn": "একটু ঠান্ডা করে ছোট বাটিতে পরিবেশন করুন।",
+            "hi": "थोड़ा ठंडा कर छोटे कटोरों में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [
+        "durga-puja"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-aam-shorbot",
+      "title": {
+        "en": "Aam Pora Shorbot",
+        "bn": "আম পোড়া শরবত",
+        "hi": "आम का शरबत"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "drink",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 15,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "papaya",
+          "qty": 200,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "jaggery",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "water",
+          "qty": 500,
+          "unit": "ml",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and prepare the ingredients.",
+            "bn": "উপকরণ ধুয়ে তৈরি করুন।",
+            "hi": "सामग्री धोकर तैयार करें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Blend or mix with clean water.",
+            "bn": "পরিষ্কার জলে মিশিয়ে বা ব্লেন্ড করে নিন।",
+            "hi": "साफ़ पानी में मिलाएँ या ब्लेंड करें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Chill or serve at room temperature.",
+            "bn": "ঠান্ডা করে বা স্বাভাবিক তাপমাত্রায় পরিবেশন করুন।",
+            "hi": "ठंडा कर या सामान्य तापमान पर परोसें।"
+          },
+          "timer_seconds": 120
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "folate",
+          "why": {
+            "en": "Folate helps the body make new cells.",
+            "bn": "ফোলেট শরীরে নতুন কোষ তৈরি করে।",
+            "hi": "फोलेट शरीर में नई कोशिकाएँ बनाता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual"
+      ],
+      "safety_flags": [
+        {
+          "flag": "pregnancy-caution",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "summer"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-piyajkoli-bhaja",
+      "title": {
+        "en": "Piyajkoli Bhaja",
+        "bn": "পেঁয়াজকলি ভাজা",
+        "hi": "हरा प्याज़ भजिया"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "side",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 20,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables into small pieces.",
+            "bn": "সবজি ধুয়ে ছোট টুকরো করে কাটুন।",
+            "hi": "सब्ज़ियाँ धोकर छोटे टुकड़ों में काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the vegetables and mix well. Cover and cook until soft.",
+            "bn": "সবজি দিয়ে ভালো করে মেশান। ঢেকে নরম হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "सब्ज़ियाँ डालकर मिलाएँ। ढककर नरम होने तक पकाएँ।"
+          },
+          "timer_seconds": 300
+        },
+        {
+          "text": {
+            "en": "Garnish with coriander and serve warm.",
+            "bn": "ধনে পাতা দিয়ে সাজিয়ে গরম পরিবেশন করুন।",
+            "hi": "धनिया से सजाकर गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "winter"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "wb-echorer-dalna",
+      "title": {
+        "en": "Echorer Dalna",
+        "bn": "এঁচোড়ের ডালনা",
+        "hi": "कच्चे कटहल की सब्ज़ी"
+      },
+      "cuisine": "bengali",
+      "region": "west-bengal",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 45,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "pumpkin",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "cumin",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "ginger",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables and spices.",
+            "bn": "সবজি ও মসলা ধুয়ে কেটে নিন।",
+            "hi": "सब्ज़ियाँ और मसाले धोकर काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the main ingredients and mix well. Cover and cook on low heat.",
+            "bn": "মূল উপকরণ দিয়ে ভালো করে মেশান। ঢেকে কম আঁচে রান্না করুন।",
+            "hi": "मुख्य सामग्री डालकर अच्छी तरह मिलाएँ। ढककर धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 420
+        },
+        {
+          "text": {
+            "en": "Add a little water if needed. Serve warm with rice or roti.",
+            "bn": "দরকার হলে অল্প জল দিন। গরম ভাত বা রুটির সঙ্গে পরিবেশন করুন।",
+            "hi": "ज़रूरत हो तो थोड़ा पानी डालें। गरम चावल या रोटी के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "summer"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    }
+  ]
+}

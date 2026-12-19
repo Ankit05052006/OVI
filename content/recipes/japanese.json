@@ -1,0 +1,1265 @@
+{
+  "schema": "ovisphere.recipe-pack.v1",
+  "pack_id": "recipes-japanese",
+  "version": 1,
+  "region": "japan",
+  "cuisine": "japanese",
+  "generated_on": "2026-12-19",
+  "needs_review": true,
+  "recipes": [
+    {
+      "id": "jp-miso-soup",
+      "title": {
+        "en": "Miso Soup",
+        "bn": "মিসো স্যুপ",
+        "hi": "मिसो सूप"
+      },
+      "cuisine": "japanese",
+      "region": "japan",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [
+        "contains-soy"
+      ],
+      "time_minutes": 15,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "miso",
+          "qty": 1,
+          "unit": "tbsp",
+          "notes": ""
+        },
+        {
+          "name_key": "tofu",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "water",
+          "qty": 500,
+          "unit": "ml",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and prepare the ingredients.",
+            "bn": "উপকরণ ধুয়ে তৈরি করুন।",
+            "hi": "सामग्री धोकर तैयार करें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Blend or mix with clean water.",
+            "bn": "পরিষ্কার জলে মিশিয়ে বা ব্লেন্ড করে নিন।",
+            "hi": "साफ़ पानी में मिलाएँ या ब्लेंड करें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Chill or serve at room temperature.",
+            "bn": "ঠান্ডা করে বা স্বাভাবিক তাপমাত্রায় পরিবেশন করুন।",
+            "hi": "ठंडा कर या सामान्य तापमान पर परोसें।"
+          },
+          "timer_seconds": 120
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-soy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "jp-tofu-stirfry",
+      "title": {
+        "en": "Tofu Stir-fry",
+        "bn": "টফু স্টার-ফ্রাই",
+        "hi": "टोफू स्टिर-फ्राई"
+      },
+      "cuisine": "japanese",
+      "region": "japan",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [
+        "contains-soy"
+      ],
+      "time_minutes": 20,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "tofu",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "capsicum",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "carrot",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "soy",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "sesameoil",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut the vegetables.",
+            "bn": "সবজি ধুয়ে কাটুন।",
+            "hi": "सब्ज़ियाँ धोकर काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil and stir-fry the vegetables for 2 minutes.",
+            "bn": "তেল গরম করে সবজি ২ মিনিট ভাজুন।",
+            "hi": "तेल गरम कर सब्ज़ियाँ 2 मिनट भूनें।"
+          },
+          "timer_seconds": 120
+        },
+        {
+          "text": {
+            "en": "Add noodles and sauce. Toss well and cook until done.",
+            "bn": "নুডলস ও সস দিন। ভালো করে মিশিয়ে সেদ্ধ হলে নামান।",
+            "hi": "नूडल्स और सॉस डालें। मिलाकर पकने तक पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Serve hot.",
+            "bn": "গরম পরিবেশন করুন।",
+            "hi": "गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-soy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "jp-veg-sushi",
+      "title": {
+        "en": "Vegetable Sushi Roll",
+        "bn": "সবজি সুশি রোল",
+        "hi": "सब्ज़ी सुशी रोल"
+      },
+      "cuisine": "japanese",
+      "region": "japan",
+      "course": "snack",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [
+        "contains-soy"
+      ],
+      "time_minutes": 30,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "rice",
+          "qty": 75,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "cucumber",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "carrot",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "avocado",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "soy",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and chop all ingredients into small pieces.",
+            "bn": "সব উপকরণ ধুয়ে ছোট করে কাটুন।",
+            "hi": "सभी सामग्री धोकर छोटा काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Put them in a bowl and mix gently.",
+            "bn": "একটি বাটিতে নিয়ে আস্তে মেশান।",
+            "hi": "कटोरी में डालकर धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add lemon or oil and mix well.",
+            "bn": "লেবু বা তেল দিয়ে ভালো করে মেশান।",
+            "hi": "नींबू या तेल डालकर अच्छी तरह मिलाएँ।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-soy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "jp-veg-curry",
+      "title": {
+        "en": "Japanese Vegetable Curry",
+        "bn": "জাপানি সবজি কারি",
+        "hi": "जापानी सब्ज़ी करी"
+      },
+      "cuisine": "japanese",
+      "region": "japan",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 40,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "carrot",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "pumpkin",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "rice",
+          "qty": 75,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables and spices.",
+            "bn": "সবজি ও মসলা ধুয়ে কেটে নিন।",
+            "hi": "सब्ज़ियाँ और मसाले धोकर काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the main ingredients and mix well. Cover and cook on low heat.",
+            "bn": "মূল উপকরণ দিয়ে ভালো করে মেশান। ঢেকে কম আঁচে রান্না করুন।",
+            "hi": "मुख्य सामग्री डालकर अच्छी तरह मिलाएँ। ढककर धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 420
+        },
+        {
+          "text": {
+            "en": "Add a little water if needed. Serve warm with rice or roti.",
+            "bn": "দরকার হলে অল্প জল দিন। গরম ভাত বা রুটির সঙ্গে পরিবেশন করুন।",
+            "hi": "ज़रूरत हो तो थोड़ा पानी डालें। गरम चावल या रोटी के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "jp-edamame",
+      "title": {
+        "en": "Edamame Salad",
+        "bn": "এদামামে সালাদ",
+        "hi": "एदामामे सलाद"
+      },
+      "cuisine": "japanese",
+      "region": "japan",
+      "course": "snack",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 15,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "peas",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "cucumber",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "sesameoil",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and chop all ingredients into small pieces.",
+            "bn": "সব উপকরণ ধুয়ে ছোট করে কাটুন।",
+            "hi": "सभी सामग्री धोकर छोटा काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Put them in a bowl and mix gently.",
+            "bn": "একটি বাটিতে নিয়ে আস্তে মেশান।",
+            "hi": "कटोरी में डालकर धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add lemon or oil and mix well.",
+            "bn": "লেবু বা তেল দিয়ে ভালো করে মেশান।",
+            "hi": "नींबू या तेल डालकर अच्छी तरह मिलाएँ।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "jp-udon",
+      "title": {
+        "en": "Udon Noodle Soup",
+        "bn": "উডন নুডল স্যুপ",
+        "hi": "उडोन नूडल सूप"
+      },
+      "cuisine": "japanese",
+      "region": "japan",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [
+        "contains-gluten",
+        "contains-soy"
+      ],
+      "time_minutes": 25,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "noodles",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "tofu",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "spinach",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "soy",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "miso",
+          "qty": 1,
+          "unit": "tbsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut the vegetables.",
+            "bn": "সবজি ধুয়ে কাটুন।",
+            "hi": "सब्ज़ियाँ धोकर काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil and stir-fry the vegetables for 2 minutes.",
+            "bn": "তেল গরম করে সবজি ২ মিনিট ভাজুন।",
+            "hi": "तेल गरम कर सब्ज़ियाँ 2 मिनट भूनें।"
+          },
+          "timer_seconds": 120
+        },
+        {
+          "text": {
+            "en": "Add noodles and sauce. Toss well and cook until done.",
+            "bn": "নুডলস ও সস দিন। ভালো করে মিশিয়ে সেদ্ধ হলে নামান।",
+            "hi": "नूडल्स और सॉस डालें। मिलाकर पकने तक पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Serve hot.",
+            "bn": "গরম পরিবেশন করুন।",
+            "hi": "गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "folate",
+          "why": {
+            "en": "Folate helps the body make new cells.",
+            "bn": "ফোলেট শরীরে নতুন কোষ তৈরি করে।",
+            "hi": "फोलेट शरीर में नई कोशिकाएँ बनाता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-gluten",
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "flag": "contains-soy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "jp-egg-rice",
+      "title": {
+        "en": "Egg Rice Bowl",
+        "bn": "ডিম ভাত বাটি",
+        "hi": "अंडा चावल कटोरी"
+      },
+      "cuisine": "japanese",
+      "region": "japan",
+      "course": "main",
+      "diet_tags": [
+        "egg"
+      ],
+      "allergens": [
+        "contains-egg",
+        "contains-soy"
+      ],
+      "time_minutes": 20,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "rice",
+          "qty": 75,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "egg",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "soy",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the rice and cut the vegetables.",
+            "bn": "চাল ধুয়ে সবজি কেটে নিন।",
+            "hi": "चावल धोकर सब्ज़ियाँ काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil and lightly fry the spices.",
+            "bn": "তেল গরম করে মসলা হালকা ভাজুন।",
+            "hi": "तेल गरम कर मसाले हल्के भूनें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add rice, water and vegetables. Cover and cook until done.",
+            "bn": "চাল, জল ও সবজি দিন। ঢেকে সেদ্ধ হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "चावल, पानी और सब्ज़ियाँ डालें। ढककर पकने तक पकाएँ।"
+          },
+          "timer_seconds": 720
+        },
+        {
+          "text": {
+            "en": "Rest for 2 minutes, then serve warm.",
+            "bn": "২ মিনিট ঢেকে রাখুন, তারপর গরম পরিবেশন করুন।",
+            "hi": "2 मिनट ढककर रखें, फिर गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-egg",
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "flag": "contains-soy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "jp-sunomono",
+      "title": {
+        "en": "Cucumber Pickle",
+        "bn": "শসা আচার",
+        "hi": "खीरा अचार"
+      },
+      "cuisine": "japanese",
+      "region": "japan",
+      "course": "side",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [
+        "contains-sesame",
+        "contains-soy"
+      ],
+      "time_minutes": 10,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "cucumber",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "til",
+          "qty": 30,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "soy",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and chop all ingredients into small pieces.",
+            "bn": "সব উপকরণ ধুয়ে ছোট করে কাটুন।",
+            "hi": "सभी सामग्री धोकर छोटा काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Put them in a bowl and mix gently.",
+            "bn": "একটি বাটিতে নিয়ে আস্তে মেশান।",
+            "hi": "कटोरी में डालकर धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add lemon or oil and mix well.",
+            "bn": "লেবু বা তেল দিয়ে ভালো করে মেশান।",
+            "hi": "नींबू या तेल डालकर अच्छी तरह मिलाएँ।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-sesame",
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "flag": "contains-soy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "jp-teriyaki-fish",
+      "title": {
+        "en": "Teriyaki Fish",
+        "bn": "টেরিয়াকি মাছ",
+        "hi": "टेरियाकी मछली"
+      },
+      "cuisine": "japanese",
+      "region": "japan",
+      "course": "main",
+      "diet_tags": [
+        "fish"
+      ],
+      "allergens": [
+        "contains-fish",
+        "contains-soy"
+      ],
+      "time_minutes": 25,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "fish",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "soy",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "jaggery",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "ginger",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "sesameoil",
+          "qty": 1,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and marinate the ingredients for 10 minutes.",
+            "bn": "উপকরণ ধুয়ে ১০ মিনিট মেরিনেট করুন।",
+            "hi": "सामग्री धोकर 10 मिनट मैरिनेट करें।"
+          },
+          "timer_seconds": 600
+        },
+        {
+          "text": {
+            "en": "Place on a hot pan or grill.",
+            "bn": "গরম প্যান বা গ্রিলে রাখুন।",
+            "hi": "गरम पैन या ग्रिल पर रखें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on both sides until done.",
+            "bn": "দুই দিক সেদ্ধ হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "दोनों तरफ़ पकने तक पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Serve warm with lemon.",
+            "bn": "লেবু দিয়ে গরম পরিবেশন করুন।",
+            "hi": "नींबू के साथ गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-fish",
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "flag": "contains-soy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "jp-onigiri",
+      "title": {
+        "en": "Rice Ball",
+        "bn": "ভাতের বল",
+        "hi": "चावल का बॉल"
+      },
+      "cuisine": "japanese",
+      "region": "japan",
+      "course": "snack",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [
+        "contains-sesame"
+      ],
+      "time_minutes": 15,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "rice",
+          "qty": 75,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "cucumber",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "til",
+          "qty": 30,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and chop all ingredients into small pieces.",
+            "bn": "সব উপকরণ ধুয়ে ছোট করে কাটুন।",
+            "hi": "सभी सामग्री धोकर छोटा काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Put them in a bowl and mix gently.",
+            "bn": "একটি বাটিতে নিয়ে আস্তে মেশান।",
+            "hi": "कटोरी में डालकर धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add lemon or oil and mix well.",
+            "bn": "লেবু বা তেল দিয়ে ভালো করে মেশান।",
+            "hi": "नींबू या तेल डालकर अच्छी तरह मिलाएँ।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-sesame",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    }
+  ]
+}

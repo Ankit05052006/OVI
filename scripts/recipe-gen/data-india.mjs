@@ -1,0 +1,63 @@
+// 4 states x 10 seeds, each with its own pack.
+export const INDIA = {
+  odisha: {
+    pack_id: 'recipes-odisha', region: 'odisha', cuisine: 'odia',
+    seeds: [
+      ['od-pakhala', ['Pakhala', 'পাখাল', 'पखाला'], 'main', 'salad', 15, 1, 'rice curd lemon chilli', { season: ['summer'] }],
+      ['od-saga-bhaja', ['Saga Bhaja', 'শাগ ভাজা', 'साग भजा'], 'side', 'dry', 20, 1, 'spinach garlic chilli mustardoil', {}],
+      ['od-dalma', ['Dalma', 'ডালমা', 'दालमा'], 'main', 'dal', 35, 1, 'chana pumpkin potato tomato', {}],
+      ['od-santula', ['Santula', 'সানতুলা', 'संतुला'], 'main', 'dry', 30, 1, 'potato pumpkin papaya chilli', {}],
+      ['od-chhena-poda', ['Chhena Poda', 'ছেনা পোড়া', 'छेना पोड़ा'], 'sweet', 'sweet', 50, 3, 'paneer milk jaggery dates', { festival: ['durga-puja'] }],
+      ['od-chhena-kheeri', ['Chhena Kheeri', 'ছেনা খীরি', 'छेना खीरी'], 'sweet', 'sweet', 40, 2, 'paneer milk rice jaggery', {}],
+      ['od-machha-besara', ['Machha Besara', 'মাছ বেসারা', 'मछली बेसरा'], 'main', 'curry', 40, 2, 'fish mustardoil garlic tomato', {}],
+      ['od-khaja', ['Khaja', 'খাজা', 'खाजा'], 'sweet', 'sweet', 40, 2, 'maida jaggery ghee', { festival: ['durga-puja'] }],
+      ['od-chakuli-pitha', ['Chakuli Pitha', 'চাকুলি পিঠা', 'चकुली पीठा'], 'breakfast', 'bread', 35, 1, 'rice besan chilli', {}],
+      ['od-kanika', ['Kanika', 'কণিকা', 'कनिका'], 'rice', 'rice', 40, 2, 'rice ghee jaggery peas', { festival: ['durga-puja'] }],
+    ],
+  },
+  assam: {
+    pack_id: 'recipes-assam', region: 'assam', cuisine: 'assamese',
+    seeds: [
+      ['as-masor-tenga', ['Masor Tenga', 'মাছর টেঙ্গা', 'माछ टेंगा'], 'main', 'curry', 35, 2, 'fish tomato lemon chilli', {}],
+      ['as-khar', ['Khar', 'খার', 'खार'], 'side', 'dry', 30, 1, 'pumpkin papaya chilli mustardoil', {}],
+      ['as-aloo-pitika', ['Aloo Pitika', 'আলু পিটিকা', 'आलू पिटिका'], 'side', 'salad', 20, 1, 'potato onion chilli coriander mustardoil', {}],
+      ['as-dal', ['Assamese Dal', 'আসামি ডাল', 'असमिया दाल'], 'main', 'dal', 30, 1, 'masoor tomato ginger chilli', {}],
+      ['as-xaak-bhaji', ['Xaak Bhaji', 'শাক ভাজি', 'साग भाजी'], 'side', 'dry', 20, 1, 'spinach garlic chilli mustardoil', {}],
+      ['as-bora', ['Assamese Bora', 'বরা', 'बोरा'], 'snack', 'snack', 25, 1, 'chana onion coriander chilli', {}],
+      ['as-khorisa-curry', ['Khorisa Curry', 'খৰিসা তৰকাৰী', 'खोरिसा करी'], 'main', 'curry', 35, 1, 'pumpkin potato tomato chickpea', {}],
+      ['as-payas', ['Assamese Payas', 'পায়স', 'पायस'], 'sweet', 'sweet', 40, 2, 'milk rice jaggery coconut', { festival: ['bihu'] }],
+      ['as-til-pitha', ['Til Pitha', 'তিল পিঠা', 'तिल पीठा'], 'sweet', 'sweet', 35, 1, 'rice til jaggery', { festival: ['bihu'] }],
+      ['as-narikol-pitha', ['Narikol Pitha', 'নাৰিকল পিঠা', 'नारियल पीठा'], 'sweet', 'sweet', 40, 2, 'rice coconut jaggery', { festival: ['bihu'] }],
+    ],
+  },
+  kerala: {
+    pack_id: 'recipes-kerala', region: 'kerala', cuisine: 'keralan',
+    seeds: [
+      ['kl-ragi-puttu', ['Ragi Puttu', 'রাগি পুট্টু', 'रागी पुट्टू'], 'breakfast', 'bread', 30, 1, 'maida coconut jaggery', {}],
+      ['kl-appam', ['Appam', 'অ্যাপ্পাম', 'अप्पम'], 'breakfast', 'bread', 30, 1, 'rice coconut', {}],
+      ['kl-sambar', ['Kerala Sambar', 'সাম্বর', 'सांभर'], 'main', 'dal', 40, 1, 'toor pumpkin tomato tamarind', {}],
+      ['kl-avial', ['Avial', 'আভিয়াল', 'अवियाल'], 'main', 'dry', 35, 1, 'potato lauki banana coconut curd', {}],
+      ['kl-cabbage-thoran', ['Cabbage Thoran', 'বাঁধাকপি থোরান', 'पत्तागोभी थोरन'], 'side', 'dry', 25, 1, 'pumpkin coconut chilli mustardoil', {}],
+      ['kl-rasam', ['Rasam', 'রসম', 'रसम'], 'main', 'drink', 25, 1, 'tomato tamarind garlic coriander', {}],
+      ['kl-puttu-kadala', ['Puttu Kadala', 'পুট্টু কদলা', 'पुट्टू कदला'], 'breakfast', 'curry', 40, 2, 'chickpea coconut tomato ginger', {}],
+      ['kl-idiyappam', ['Idiyappam', 'ইডিয়াপ্পাম', 'इडियप्पम'], 'breakfast', 'bread', 30, 1, 'rice coconut', {}],
+      ['kl-banana-chips', ['Banana Chips', 'কচকলা চিপস', 'केले के चिप्स'], 'snack', 'snack', 25, 1, 'banana coconut oil', {}],
+      ['kl-payasam', ['Kerala Payasam', 'পায়সাম', 'पायसाम'], 'sweet', 'sweet', 45, 2, 'milk rice jaggery dates', { festival: ['onam'] }],
+    ],
+  },
+  maharashtra: {
+    pack_id: 'recipes-maharashtra', region: 'maharashtra', cuisine: 'maharashtrian',
+    seeds: [
+      ['mh-bhakri', ['Jowar Bhakri', 'ভাবরি', 'ज्वार भाकरी'], 'bread', 'bread', 25, 1, 'atta jaggery', {}],
+      ['mh-pithla', ['Pithla', 'পিঠলা', 'पिठला'], 'main', 'curry', 25, 1, 'besan onion chilli mustardoil', {}],
+      ['mh-zunka', ['Zunka', 'ঝুনকা', 'झुंका'], 'main', 'dry', 25, 1, 'besan onion garlic chilli', {}],
+      ['mh-misal', ['Misal', 'মিসাল', 'मिसळ'], 'main', 'curry', 40, 2, 'chickpea tomato onion coriander', {}],
+      ['mh-puran-poli', ['Puran Poli', 'পুরণ পোলি', 'पुरण पोळी'], 'sweet', 'bread', 50, 2, 'atta chana jaggery ghee', { festival: ['diwali'] }],
+      ['mh-sabudana-khichdi', ['Sabudana Khichdi', 'সাবুদানা খিচুড়ি', 'साबूदाना खिचड़ी'], 'breakfast', 'rice', 25, 1, 'rice potato peanuts cumin lemon', { festival: ['diwali'] }],
+      ['mh-kanda-poha', ['Kanda Poha', 'কান্দা পোহা', 'कांदा पोहा'], 'breakfast', 'rice', 20, 1, 'chire potato onion peanuts lemon', {}],
+      ['mh-vangi-bharta', ['Vangi Bharta', 'ভাগুন ভর্তা', 'बैंगन भरता'], 'main', 'curry', 35, 1, 'brinjal onion tomato garlic', {}],
+      ['mh-kothimbir-vadi', ['Kothimbir Vadi', 'কোথিম্বির ভাড়ি', 'कोथिंबीर वडी'], 'snack', 'snack', 35, 1, 'besan coriander chilli peanuts', {}],
+      ['mh-shrikhand', ['Shrikhand', 'শ্রীখণ্ড', 'श्रीखंड'], 'sweet', 'sweet', 25, 2, 'curd jaggery dates milk', { festival: ['diwali'] }],
+    ],
+  },
+};

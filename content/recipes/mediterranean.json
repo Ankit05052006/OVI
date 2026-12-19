@@ -1,0 +1,1320 @@
+{
+  "schema": "ovisphere.recipe-pack.v1",
+  "pack_id": "recipes-mediterranean",
+  "version": 1,
+  "region": "mediterranean",
+  "cuisine": "mediterranean",
+  "generated_on": "2026-12-19",
+  "needs_review": true,
+  "recipes": [
+    {
+      "id": "md-greek-salad",
+      "title": {
+        "en": "Greek Salad",
+        "bn": "গ্রিক সালাদ",
+        "hi": "ग्रीक सलाद"
+      },
+      "cuisine": "mediterranean",
+      "region": "mediterranean",
+      "course": "salad",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 15,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "cucumber",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "olives",
+          "qty": 30,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "feta",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and chop all ingredients into small pieces.",
+            "bn": "সব উপকরণ ধুয়ে ছোট করে কাটুন।",
+            "hi": "सभी सामग्री धोकर छोटा काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Put them in a bowl and mix gently.",
+            "bn": "একটি বাটিতে নিয়ে আস্তে মেশান।",
+            "hi": "कटोरी में डालकर धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add lemon or oil and mix well.",
+            "bn": "লেবু বা তেল দিয়ে ভালো করে মেশান।",
+            "hi": "नींबू या तेल डालकर अच्छी तरह मिलाएँ।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "md-lentil-soup",
+      "title": {
+        "en": "Mediterranean Lentil Soup",
+        "bn": "মেডিটেরেনিয়ান ডাল স্যুপ",
+        "hi": "भूमध्यसागरीय दाल सूप"
+      },
+      "cuisine": "mediterranean",
+      "region": "mediterranean",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 35,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "masoor",
+          "qty": 60,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "carrot",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "oliveoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the dal and cut the vegetables.",
+            "bn": "ডাল ধুয়ে সবজি কেটে নিন।",
+            "hi": "दाल धोकर सब्ज़ियाँ काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Boil the dal with water and turmeric until soft.",
+            "bn": "ডাল জল ও হলুদ দিয়ে নরম হওয়া পর্যন্ত সিদ্ধ করুন।",
+            "hi": "दाल को पानी और हल्दी के साथ नरम होने तक उबालें।"
+          },
+          "timer_seconds": 600
+        },
+        {
+          "text": {
+            "en": "Heat oil, add spices, and pour over the dal.",
+            "bn": "তেল গরম করে মসলা দিয়ে ডালের উপর ঢালুন।",
+            "hi": "तेल गरम कर मसाला डालें और दाल पर डालें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Mix well and serve warm with rice.",
+            "bn": "ভালো করে মিশিয়ে গরম ভাতের সঙ্গে পরিবেশন করুন।",
+            "hi": "अच्छी तरह मिलाकर गरम चावल के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "md-chickpea-stew",
+      "title": {
+        "en": "Chickpea Stew",
+        "bn": "ছোলার স্টু",
+        "hi": "छोले का स्टू"
+      },
+      "cuisine": "mediterranean",
+      "region": "mediterranean",
+      "course": "main",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 35,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "chickpea",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "capsicum",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "oliveoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and cut all vegetables and spices.",
+            "bn": "সবজি ও মসলা ধুয়ে কেটে নিন।",
+            "hi": "सब्ज़ियाँ और मसाले धोकर काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil in a pan. Add spices and cook for 1 minute.",
+            "bn": "কড়াইতে তেল গরম করুন। মসলা দিয়ে ১ মিনিট রান্না করুন।",
+            "hi": "कड़ाही में तेल गरम करें। मसाले डालकर 1 मिनट पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the main ingredients and mix well. Cover and cook on low heat.",
+            "bn": "মূল উপকরণ দিয়ে ভালো করে মেশান। ঢেকে কম আঁচে রান্না করুন।",
+            "hi": "मुख्य सामग्री डालकर अच्छी तरह मिलाएँ। ढककर धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 420
+        },
+        {
+          "text": {
+            "en": "Add a little water if needed. Serve warm with rice or roti.",
+            "bn": "দরকার হলে অল্প জল দিন। গরম ভাত বা রুটির সঙ্গে পরিবেশন করুন।",
+            "hi": "ज़रूरत हो तो थोड़ा पानी डालें। गरम चावल या रोटी के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "md-baked-fish",
+      "title": {
+        "en": "Baked Fish with Tomato",
+        "bn": "টমেটো দিয়ে বেকড মাছ",
+        "hi": "टमाटर के साथ बेक्ड मछली"
+      },
+      "cuisine": "mediterranean",
+      "region": "mediterranean",
+      "course": "main",
+      "diet_tags": [
+        "fish"
+      ],
+      "allergens": [
+        "contains-fish"
+      ],
+      "time_minutes": 35,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "fish",
+          "qty": 250,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "olives",
+          "qty": 30,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "oliveoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and marinate the ingredients for 10 minutes.",
+            "bn": "উপকরণ ধুয়ে ১০ মিনিট মেরিনেট করুন।",
+            "hi": "सामग्री धोकर 10 मिनट मैरिनेट करें।"
+          },
+          "timer_seconds": 600
+        },
+        {
+          "text": {
+            "en": "Place on a hot pan or grill.",
+            "bn": "গরম প্যান বা গ্রিলে রাখুন।",
+            "hi": "गरम पैन या ग्रिल पर रखें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on both sides until done.",
+            "bn": "দুই দিক সেদ্ধ হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "दोनों तरफ़ पकने तक पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Serve warm with lemon.",
+            "bn": "লেবু দিয়ে গরম পরিবেশন করুন।",
+            "hi": "नींबू के साथ गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-fish",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "md-spanakopita",
+      "title": {
+        "en": "Spinach and Feta Pie",
+        "bn": "পালং শাক ও ফেটা পাই",
+        "hi": "पालक और फेटा पाई"
+      },
+      "cuisine": "mediterranean",
+      "region": "mediterranean",
+      "course": "snack",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy",
+        "contains-gluten"
+      ],
+      "time_minutes": 45,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "spinach",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "feta",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "atta",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Prepare the ingredients and mix in a bowl.",
+            "bn": "উপকরণ তৈরি করে বাটিতে মেশান।",
+            "hi": "सामग्री तैयार कर कटोरी में मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Shape into small portions.",
+            "bn": "ছোট ছোট ভাগ করে নিন।",
+            "hi": "छोटे हिस्सों में बाँटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on low heat until golden.",
+            "bn": "সোনালি হওয়া পর্যন্ত কম আঁচে রান্না করুন।",
+            "hi": "सुनहरा होने तक धीमी आँच पर पकाएँ।"
+          },
+          "timer_seconds": 240
+        },
+        {
+          "text": {
+            "en": "Serve warm as a snack.",
+            "bn": "গরম করে নাস্তা হিসেবে পরিবেশন করুন।",
+            "hi": "गरम कर नाश्ते में परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "folate",
+          "why": {
+            "en": "Folate helps the body make new cells.",
+            "bn": "ফোলেট শরীরে নতুন কোষ তৈরি করে।",
+            "hi": "फोलेट शरीर में नई कोशिकाएँ बनाता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "flag": "contains-gluten",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "md-panzanella",
+      "title": {
+        "en": "Tomato Bread Salad",
+        "bn": "টমেটো ব্রেড সালাদ",
+        "hi": "टमाटर ब्रेड सलाद"
+      },
+      "cuisine": "mediterranean",
+      "region": "mediterranean",
+      "course": "salad",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [
+        "contains-gluten"
+      ],
+      "time_minutes": 15,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "bread",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "cucumber",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "oliveoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and chop all ingredients into small pieces.",
+            "bn": "সব উপকরণ ধুয়ে ছোট করে কাটুন।",
+            "hi": "सभी सामग्री धोकर छोटा काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Put them in a bowl and mix gently.",
+            "bn": "একটি বাটিতে নিয়ে আস্তে মেশান।",
+            "hi": "कटोरी में डालकर धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add lemon or oil and mix well.",
+            "bn": "লেবু বা তেল দিয়ে ভালো করে মেশান।",
+            "hi": "नींबू या तेल डालकर अच्छी तरह मिलाएँ।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-gluten",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "md-lemon-potato",
+      "title": {
+        "en": "Lemon Potatoes",
+        "bn": "লেবু আলু",
+        "hi": "नींबू आलू"
+      },
+      "cuisine": "mediterranean",
+      "region": "mediterranean",
+      "course": "side",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 30,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "potato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "oliveoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        },
+        {
+          "name_key": "mint",
+          "qty": 10,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and marinate the ingredients for 10 minutes.",
+            "bn": "উপকরণ ধুয়ে ১০ মিনিট মেরিনেট করুন।",
+            "hi": "सामग्री धोकर 10 मिनट मैरिनेट करें।"
+          },
+          "timer_seconds": 600
+        },
+        {
+          "text": {
+            "en": "Place on a hot pan or grill.",
+            "bn": "গরম প্যান বা গ্রিলে রাখুন।",
+            "hi": "गरम पैन या ग्रिल पर रखें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on both sides until done.",
+            "bn": "দুই দিক সেদ্ধ হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "दोनों तरफ़ पकने तक पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Serve warm with lemon.",
+            "bn": "লেবু দিয়ে গরম পরিবেশন করুন।",
+            "hi": "नींबू के साथ गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "md-tzatziki",
+      "title": {
+        "en": "Cucumber Yoghurt Dip",
+        "bn": "শসা দই ডিপ",
+        "hi": "खीरा दही डिप"
+      },
+      "cuisine": "mediterranean",
+      "region": "mediterranean",
+      "course": "snack",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 10,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "curd",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "cucumber",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "garlic",
+          "qty": 4,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "mint",
+          "qty": 10,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "oliveoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and chop all ingredients into small pieces.",
+            "bn": "সব উপকরণ ধুয়ে ছোট করে কাটুন।",
+            "hi": "सभी सामग्री धोकर छोटा काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Put them in a bowl and mix gently.",
+            "bn": "একটি বাটিতে নিয়ে আস্তে মেশান।",
+            "hi": "कटोरी में डालकर धीरे मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add lemon or oil and mix well.",
+            "bn": "লেবু বা তেল দিয়ে ভালো করে মেশান।",
+            "hi": "नींबू या तेल डालकर अच्छी तरह मिलाएँ।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "md-stuffed-eggplant",
+      "title": {
+        "en": "Stuffed Eggplant",
+        "bn": "ভরা বেগুন",
+        "hi": "भरवां बैंगन"
+      },
+      "cuisine": "mediterranean",
+      "region": "mediterranean",
+      "course": "main",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy",
+        "contains-sesame"
+      ],
+      "time_minutes": 40,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "brinjal",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "feta",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "til",
+          "qty": 30,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash and marinate the ingredients for 10 minutes.",
+            "bn": "উপকরণ ধুয়ে ১০ মিনিট মেরিনেট করুন।",
+            "hi": "सामग्री धोकर 10 मिनट मैरिनेट करें।"
+          },
+          "timer_seconds": 600
+        },
+        {
+          "text": {
+            "en": "Place on a hot pan or grill.",
+            "bn": "গরম প্যান বা গ্রিলে রাখুন।",
+            "hi": "गरम पैन या ग्रिल पर रखें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on both sides until done.",
+            "bn": "দুই দিক সেদ্ধ হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "दोनों तरफ़ पकने तक पकाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Serve warm with lemon.",
+            "bn": "লেবু দিয়ে গরম পরিবেশন করুন।",
+            "hi": "नींबू के साथ गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps carry oxygen in your blood.",
+            "bn": "আয়রন রক্তে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन खून में ऑक्सिजन ले जाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion and keeps you full.",
+            "bn": "ফাইবার হজমে সাহায্য করে ও পেট ভরা রাখে।",
+            "hi": "फ़ाइबर पाचन में मदद करता है और पेट भरा रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "menstrual",
+        "luteal"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "flag": "contains-sesame",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "md-lemon-rice",
+      "title": {
+        "en": "Lemon Rice",
+        "bn": "লেবু ভাত",
+        "hi": "नींबू चावल"
+      },
+      "cuisine": "mediterranean",
+      "region": "mediterranean",
+      "course": "rice",
+      "diet_tags": [
+        "veg",
+        "vegan"
+      ],
+      "allergens": [
+        "contains-peanut"
+      ],
+      "time_minutes": 25,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "rice",
+          "qty": 75,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "peanuts",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "oliveoil",
+          "qty": 2,
+          "unit": "tsp",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the rice and cut the vegetables.",
+            "bn": "চাল ধুয়ে সবজি কেটে নিন।",
+            "hi": "चावल धोकर सब्ज़ियाँ काट लें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil and lightly fry the spices.",
+            "bn": "তেল গরম করে মসলা হালকা ভাজুন।",
+            "hi": "तेल गरम कर मसाले हल्के भूनें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add rice, water and vegetables. Cover and cook until done.",
+            "bn": "চাল, জল ও সবজি দিন। ঢেকে সেদ্ধ হওয়া পর্যন্ত রান্না করুন।",
+            "hi": "चावल, पानी और सब्ज़ियाँ डालें। ढककर पकने तक पकाएँ।"
+          },
+          "timer_seconds": 720
+        },
+        {
+          "text": {
+            "en": "Rest for 2 minutes, then serve warm.",
+            "bn": "২ মিনিট ঢেকে রাখুন, তারপর গরম পরিবেশন করুন।",
+            "hi": "2 मिनट ढककर रखें, फिर गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-peanut",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    }
+  ]
+}

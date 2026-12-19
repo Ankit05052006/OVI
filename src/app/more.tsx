@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import {
   Bell,
   BookOpen,
+  ChefHat,
   ChevronRight,
   CloudUpload,
   Download,
@@ -36,10 +37,11 @@ import { useTheme } from '@/theme/use-theme';
 
 const CARE_ITEMS: {
   key: TranslationKey;
-  href: '/reminders' | '/report' | '/warning-signs' | '/share-signal' | '/learn';
+  href: '/reminders' | '/report' | '/warning-signs' | '/share-signal' | '/learn' | '/kitchen';
   Icon: typeof TrendingUp;
   testID: string;
 }[] = [
+  { key: 'kitchen.open', href: '/kitchen', Icon: ChefHat, testID: 'open-kitchen' },
   { key: 'more.reminders', href: '/reminders', Icon: Bell, testID: 'open-reminders' },
   { key: 'more.doctorReport', href: '/report', Icon: FileText, testID: 'open-report' },
   { key: 'more.warningSigns', href: '/warning-signs', Icon: TriangleAlert, testID: 'open-warning-signs' },

@@ -1,0 +1,1049 @@
+{
+  "schema": "ovisphere.ingredients.v1",
+  "pack_id": "ingredients-core",
+  "version": 1,
+  "language": "multi",
+  "ingredients": {
+    "rice": {
+      "en": "Rice",
+      "bn": "চাল",
+      "hi": "चावल",
+      "tags": [],
+      "unit": "g"
+    },
+    "moong": {
+      "en": "Moong dal",
+      "bn": "মুগ ডাল",
+      "hi": "मूंग दाल",
+      "tags": [
+        "iron",
+        "protein",
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "masoor": {
+      "en": "Masoor dal",
+      "bn": "মসুর ডাল",
+      "hi": "मसूर दाल",
+      "tags": [
+        "iron",
+        "protein",
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "chana": {
+      "en": "Chana dal",
+      "bn": "ছোলার ডাল",
+      "hi": "चना दाल",
+      "tags": [
+        "protein",
+        "fibre",
+        "iron"
+      ],
+      "unit": "g"
+    },
+    "toor": {
+      "en": "Toor dal",
+      "bn": "অড়হর ডাল",
+      "hi": "अरहर दाल",
+      "tags": [
+        "protein",
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "besan": {
+      "en": "Besan",
+      "bn": "বেসন",
+      "hi": "बेसन",
+      "tags": [
+        "protein",
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "atta": {
+      "en": "Whole wheat flour",
+      "bn": "আটা",
+      "hi": "आटा",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "potato": {
+      "en": "Potato",
+      "bn": "আলু",
+      "hi": "आलू",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "pcs"
+    },
+    "sweetpotato": {
+      "en": "Sweet potato",
+      "bn": "মিষ্টি আলু",
+      "hi": "शकरकंद",
+      "tags": [
+        "fibre",
+        "iron"
+      ],
+      "unit": "pcs"
+    },
+    "kochu": {
+      "en": "Taro (kochu)",
+      "bn": "কচু",
+      "hi": "अरबी",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "puishaak": {
+      "en": "Pui shaak",
+      "bn": "পুঁই শাক",
+      "hi": "पोई साग",
+      "tags": [
+        "iron",
+        "folate",
+        "calcium",
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "lauki": {
+      "en": "Bottle gourd",
+      "bn": "লাউ",
+      "hi": "लौकी",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "pumpkin": {
+      "en": "Pumpkin",
+      "bn": "কুমড়ো",
+      "hi": "कद्दू",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "brinjal": {
+      "en": "Brinjal",
+      "bn": "বেগুন",
+      "hi": "बैंगन",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "pcs"
+    },
+    "potol": {
+      "en": "Pointed gourd",
+      "bn": "পটল",
+      "hi": "परवल",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "jhinge": {
+      "en": "Ridge gourd",
+      "bn": "ঝিঙ্গে",
+      "hi": "तोरई",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "karela": {
+      "en": "Bitter gourd",
+      "bn": "করলা",
+      "hi": "करेला",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "pcs"
+    },
+    "okra": {
+      "en": "Okra",
+      "bn": "ঢেঁড়স",
+      "hi": "भिंडी",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "banana": {
+      "en": "Raw banana",
+      "bn": "কাঁচকলা",
+      "hi": "कच्चा केला",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "pcs"
+    },
+    "tomato": {
+      "en": "Tomato",
+      "bn": "টমেটো",
+      "hi": "टमाटर",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "pcs"
+    },
+    "onion": {
+      "en": "Onion",
+      "bn": "পেঁয়াজ",
+      "hi": "प्याज़",
+      "tags": [],
+      "unit": "pcs"
+    },
+    "ginger": {
+      "en": "Ginger",
+      "bn": "আদা",
+      "hi": "अदरक",
+      "tags": [],
+      "unit": "tsp"
+    },
+    "garlic": {
+      "en": "Garlic",
+      "bn": "রসুন",
+      "hi": "लहसुन",
+      "tags": [],
+      "unit": "pcs"
+    },
+    "chilli": {
+      "en": "Green chilli",
+      "bn": "কাঁচালঙ্কা",
+      "hi": "हरी मिर्च",
+      "tags": [],
+      "unit": "pcs"
+    },
+    "coriander": {
+      "en": "Coriander leaves",
+      "bn": "ধনে পাতা",
+      "hi": "धनिया",
+      "tags": [
+        "iron",
+        "folate"
+      ],
+      "unit": "g"
+    },
+    "peas": {
+      "en": "Green peas",
+      "bn": "মটরশুঁটি",
+      "hi": "मटर",
+      "tags": [
+        "protein",
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "carrot": {
+      "en": "Carrot",
+      "bn": "গাজর",
+      "hi": "गाजर",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "pcs"
+    },
+    "papaya": {
+      "en": "Papaya",
+      "bn": "পেঁপে",
+      "hi": "पपीता",
+      "tags": [
+        "fibre",
+        "folate"
+      ],
+      "unit": "g"
+    },
+    "mustardoil": {
+      "en": "Mustard oil",
+      "bn": "সরিষার তেল",
+      "hi": "सरसों का तेल",
+      "tags": [],
+      "unit": "tsp"
+    },
+    "oil": {
+      "en": "Cooking oil",
+      "bn": "তেল",
+      "hi": "तेल",
+      "tags": [],
+      "unit": "tsp"
+    },
+    "ghee": {
+      "en": "Ghee",
+      "bn": "ঘি",
+      "hi": "घी",
+      "tags": [
+        "calcium"
+      ],
+      "unit": "tsp"
+    },
+    "coconut": {
+      "en": "Coconut",
+      "bn": "নারকেল",
+      "hi": "नारियल",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "milk": {
+      "en": "Milk",
+      "bn": "দুধ",
+      "hi": "दूध",
+      "tags": [
+        "calcium",
+        "protein"
+      ],
+      "unit": "ml"
+    },
+    "curd": {
+      "en": "Curd",
+      "bn": "দই",
+      "hi": "दही",
+      "tags": [
+        "calcium",
+        "protein"
+      ],
+      "unit": "g"
+    },
+    "paneer": {
+      "en": "Paneer",
+      "bn": "পনির",
+      "hi": "पनीर",
+      "tags": [
+        "calcium",
+        "protein"
+      ],
+      "unit": "g"
+    },
+    "jaggery": {
+      "en": "Jaggery",
+      "bn": "গুড়",
+      "hi": "गुड़",
+      "tags": [
+        "iron"
+      ],
+      "unit": "g"
+    },
+    "sugar": {
+      "en": "Sugar",
+      "bn": "চিনি",
+      "hi": "चीनी",
+      "tags": [],
+      "unit": "g"
+    },
+    "mustardseed": {
+      "en": "Mustard seeds",
+      "bn": "সরিষা",
+      "hi": "सरसों",
+      "tags": [],
+      "unit": "tsp"
+    },
+    "til": {
+      "en": "Sesame",
+      "bn": "তিল",
+      "hi": "तिल",
+      "tags": [
+        "calcium",
+        "iron"
+      ],
+      "unit": "g"
+    },
+    "peanuts": {
+      "en": "Peanuts",
+      "bn": "চিনাবাদাম",
+      "hi": "मूँगफली",
+      "tags": [
+        "protein"
+      ],
+      "unit": "g"
+    },
+    "egg": {
+      "en": "Egg",
+      "bn": "ডিম",
+      "hi": "अंडा",
+      "tags": [
+        "protein"
+      ],
+      "unit": "pcs"
+    },
+    "fish": {
+      "en": "Fish (rui)",
+      "bn": "রুই মাছ",
+      "hi": "रोहू मछली",
+      "tags": [
+        "protein"
+      ],
+      "unit": "g"
+    },
+    "ilish": {
+      "en": "Hilsa fish",
+      "bn": "ইলিশ মাছ",
+      "hi": "हिलसा मछली",
+      "tags": [
+        "protein"
+      ],
+      "unit": "g"
+    },
+    "shrimp": {
+      "en": "Shrimp",
+      "bn": "চিংড়ি",
+      "hi": "झींगा",
+      "tags": [
+        "protein",
+        "calcium"
+      ],
+      "unit": "g"
+    },
+    "chire": {
+      "en": "Flattened rice",
+      "bn": "চিঁড়ে",
+      "hi": "पोहा",
+      "tags": [
+        "iron"
+      ],
+      "unit": "g"
+    },
+    "muri": {
+      "en": "Puffed rice",
+      "bn": "মুড়ি",
+      "hi": "मुरमुरे",
+      "tags": [],
+      "unit": "g"
+    },
+    "suji": {
+      "en": "Semolina",
+      "bn": "সুজি",
+      "hi": "सूजी",
+      "tags": [],
+      "unit": "g"
+    },
+    "maida": {
+      "en": "Refined flour",
+      "bn": "ময়দা",
+      "hi": "मैदा",
+      "tags": [],
+      "unit": "g"
+    },
+    "lemon": {
+      "en": "Lemon",
+      "bn": "লেবু",
+      "hi": "नींबू",
+      "tags": [],
+      "unit": "pcs"
+    },
+    "tamarind": {
+      "en": "Tamarind",
+      "bn": "তেঁতুল",
+      "hi": "इमली",
+      "tags": [],
+      "unit": "g"
+    },
+    "cumin": {
+      "en": "Cumin",
+      "bn": "জিরে",
+      "hi": "जीरा",
+      "tags": [],
+      "unit": "tsp"
+    },
+    "turmeric": {
+      "en": "Turmeric",
+      "bn": "হলুদ",
+      "hi": "हल्दी",
+      "tags": [],
+      "unit": "tsp"
+    },
+    "hing": {
+      "en": "Asafoetida",
+      "bn": "হিং",
+      "hi": "हींग",
+      "tags": [],
+      "unit": "pinch"
+    },
+    "chickpea": {
+      "en": "Chickpeas",
+      "bn": "ছোলা",
+      "hi": "छोले",
+      "tags": [
+        "protein",
+        "fibre",
+        "iron"
+      ],
+      "unit": "g"
+    },
+    "rajma": {
+      "en": "Kidney beans",
+      "bn": "রাজমা",
+      "hi": "राजमा",
+      "tags": [
+        "protein",
+        "fibre",
+        "iron"
+      ],
+      "unit": "g"
+    },
+    "sattu": {
+      "en": "Sattu",
+      "bn": "ছাতু",
+      "hi": "सत्तू",
+      "tags": [
+        "protein",
+        "fibre",
+        "iron"
+      ],
+      "unit": "g"
+    },
+    "tofu": {
+      "en": "Tofu",
+      "bn": "টফু",
+      "hi": "टोफू",
+      "tags": [
+        "protein",
+        "calcium"
+      ],
+      "unit": "g"
+    },
+    "noodles": {
+      "en": "Noodles",
+      "bn": "নুডলস",
+      "hi": "नूडल्स",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "oliveoil": {
+      "en": "Olive oil",
+      "bn": "জলপাই তেল",
+      "hi": "जैतून का तेल",
+      "tags": [],
+      "unit": "tsp"
+    },
+    "soy": {
+      "en": "Soy sauce",
+      "bn": "সয়া সস",
+      "hi": "सोया सॉस",
+      "tags": [],
+      "unit": "tsp"
+    },
+    "miso": {
+      "en": "Miso",
+      "bn": "মিসো",
+      "hi": "मिसो",
+      "tags": [
+        "protein"
+      ],
+      "unit": "tbsp"
+    },
+    "sesameoil": {
+      "en": "Sesame oil",
+      "bn": "তিল তেল",
+      "hi": "तिल का तेल",
+      "tags": [],
+      "unit": "tsp"
+    },
+    "honey": {
+      "en": "Honey",
+      "bn": "মধু",
+      "hi": "शहद",
+      "tags": [],
+      "unit": "tbsp"
+    },
+    "dates": {
+      "en": "Dates",
+      "bn": "খেজুর",
+      "hi": "खजूर",
+      "tags": [
+        "iron",
+        "fibre"
+      ],
+      "unit": "pcs"
+    },
+    "bread": {
+      "en": "Bread",
+      "bn": "রুটি",
+      "hi": "ब्रेड",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "pcs"
+    },
+    "tahini": {
+      "en": "Tahini",
+      "bn": "তাহিনি",
+      "hi": "ताहिनी",
+      "tags": [
+        "calcium"
+      ],
+      "unit": "tbsp"
+    },
+    "cucumber": {
+      "en": "Cucumber",
+      "bn": "শসা",
+      "hi": "खीरा",
+      "tags": [],
+      "unit": "pcs"
+    },
+    "mint": {
+      "en": "Mint",
+      "bn": "পুদিনা",
+      "hi": "पुदीना",
+      "tags": [],
+      "unit": "g"
+    },
+    "capsicum": {
+      "en": "Capsicum",
+      "bn": "ক্যাপসিকাম",
+      "hi": "शिमला मिर्च",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "pcs"
+    },
+    "beans": {
+      "en": "Beans",
+      "bn": "শিম",
+      "hi": "फलियाँ",
+      "tags": [
+        "fibre",
+        "protein"
+      ],
+      "unit": "g"
+    },
+    "spinach": {
+      "en": "Spinach",
+      "bn": "পালং শাক",
+      "hi": "पालक",
+      "tags": [
+        "iron",
+        "folate",
+        "calcium"
+      ],
+      "unit": "g"
+    },
+    "avocado": {
+      "en": "Avocado",
+      "bn": "অ্যাভোকাডো",
+      "hi": "एवोकाडो",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "pcs"
+    },
+    "olives": {
+      "en": "Olives",
+      "bn": "জলপাই",
+      "hi": "जैतून",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "feta": {
+      "en": "Feta cheese",
+      "bn": "ফেটা চিজ",
+      "hi": "फेटा चीज़",
+      "tags": [
+        "calcium",
+        "protein"
+      ],
+      "unit": "g"
+    },
+    "berries": {
+      "en": "Berries",
+      "bn": "বেরি",
+      "hi": "बेरी",
+      "tags": [
+        "fibre"
+      ],
+      "unit": "g"
+    },
+    "water": {
+      "en": "Water",
+      "bn": "জল",
+      "hi": "पानी",
+      "tags": [],
+      "unit": "ml"
+    }
+  },
+  "aliases": {
+    "rice": [
+      "rice",
+      "paddy",
+      "chawal"
+    ],
+    "moong": [
+      "moong dal",
+      "moong",
+      "mung",
+      "green",
+      "gram"
+    ],
+    "masoor": [
+      "masoor dal",
+      "masoor",
+      "red",
+      "lentil"
+    ],
+    "chana": [
+      "chana dal",
+      "chana",
+      "bengal",
+      "gram",
+      "split",
+      "chickpea"
+    ],
+    "toor": [
+      "toor dal",
+      "toor",
+      "arhar",
+      "pigeon",
+      "pea"
+    ],
+    "besan": [
+      "besan",
+      "gram",
+      "flour",
+      "chickpea"
+    ],
+    "atta": [
+      "whole wheat flour",
+      "atta",
+      "gehun",
+      "flour"
+    ],
+    "potato": [
+      "potato",
+      "aloo"
+    ],
+    "sweetpotato": [
+      "sweet potato",
+      "sweetpotato",
+      "ranga",
+      "alu"
+    ],
+    "kochu": [
+      "taro (kochu)",
+      "kochu",
+      "arbi",
+      "taro"
+    ],
+    "puishaak": [
+      "pui shaak",
+      "puishaak",
+      "spinach",
+      "malabar"
+    ],
+    "lauki": [
+      "bottle gourd",
+      "lauki",
+      "lau",
+      "doodhi"
+    ],
+    "pumpkin": [
+      "pumpkin",
+      "kumro"
+    ],
+    "brinjal": [
+      "brinjal",
+      "begun",
+      "eggplant"
+    ],
+    "potol": [
+      "pointed gourd",
+      "potol",
+      "parwal"
+    ],
+    "jhinge": [
+      "ridge gourd",
+      "jhinge",
+      "turai"
+    ],
+    "karela": [
+      "bitter gourd",
+      "karela"
+    ],
+    "okra": [
+      "okra",
+      "bhindi"
+    ],
+    "banana": [
+      "raw banana",
+      "banana",
+      "thore",
+      "kachkola"
+    ],
+    "tomato": [
+      "tomato"
+    ],
+    "onion": [
+      "onion"
+    ],
+    "ginger": [
+      "ginger"
+    ],
+    "garlic": [
+      "garlic"
+    ],
+    "chilli": [
+      "green chilli",
+      "chilli",
+      "lanka"
+    ],
+    "coriander": [
+      "coriander leaves",
+      "coriander",
+      "dhone",
+      "pata",
+      "cilantro"
+    ],
+    "peas": [
+      "green peas",
+      "peas",
+      "matar"
+    ],
+    "carrot": [
+      "carrot"
+    ],
+    "papaya": [
+      "papaya",
+      "pepe"
+    ],
+    "mustardoil": [
+      "mustard oil",
+      "mustardoil",
+      "sarson",
+      "tel"
+    ],
+    "oil": [
+      "cooking oil",
+      "oil",
+      "tel"
+    ],
+    "ghee": [
+      "ghee",
+      "clarified",
+      "butter"
+    ],
+    "coconut": [
+      "coconut",
+      "narkel"
+    ],
+    "milk": [
+      "milk",
+      "doodh"
+    ],
+    "curd": [
+      "curd",
+      "yoghurt",
+      "doi",
+      "yogurt"
+    ],
+    "paneer": [
+      "paneer",
+      "chenna"
+    ],
+    "jaggery": [
+      "jaggery",
+      "gur",
+      "nolen"
+    ],
+    "sugar": [
+      "sugar",
+      "chini"
+    ],
+    "mustardseed": [
+      "mustard seeds",
+      "mustardseed",
+      "sarson"
+    ],
+    "til": [
+      "sesame",
+      "til",
+      "seeds"
+    ],
+    "peanuts": [
+      "peanuts",
+      "moongfali",
+      "badam"
+    ],
+    "egg": [
+      "egg",
+      "dim"
+    ],
+    "fish": [
+      "fish (rui)",
+      "fish",
+      "machh",
+      "rui",
+      "rohu"
+    ],
+    "ilish": [
+      "hilsa fish",
+      "ilish"
+    ],
+    "shrimp": [
+      "shrimp",
+      "chingri",
+      "prawn"
+    ],
+    "chire": [
+      "flattened rice",
+      "chire",
+      "poha",
+      "chira"
+    ],
+    "muri": [
+      "puffed rice",
+      "muri",
+      "murmura"
+    ],
+    "suji": [
+      "semolina",
+      "suji",
+      "sooji",
+      "rava"
+    ],
+    "maida": [
+      "refined flour",
+      "maida"
+    ],
+    "lemon": [
+      "lemon",
+      "lebu",
+      "nimbu"
+    ],
+    "tamarind": [
+      "tamarind",
+      "tetul",
+      "imli"
+    ],
+    "cumin": [
+      "cumin",
+      "jeera"
+    ],
+    "turmeric": [
+      "turmeric",
+      "holud"
+    ],
+    "hing": [
+      "asafoetida",
+      "hing"
+    ],
+    "chickpea": [
+      "chickpeas",
+      "chickpea",
+      "chola",
+      "kabuli",
+      "chana"
+    ],
+    "rajma": [
+      "kidney beans",
+      "rajma"
+    ],
+    "sattu": [
+      "sattu",
+      "roasted",
+      "gram",
+      "flour"
+    ],
+    "tofu": [
+      "tofu",
+      "soy",
+      "paneer"
+    ],
+    "noodles": [
+      "noodles"
+    ],
+    "oliveoil": [
+      "olive oil",
+      "oliveoil",
+      "jaitun",
+      "tel"
+    ],
+    "soy": [
+      "soy sauce",
+      "soy",
+      "soya",
+      "sauce"
+    ],
+    "miso": [
+      "miso",
+      "soybean",
+      "paste"
+    ],
+    "sesameoil": [
+      "sesame oil",
+      "sesameoil",
+      "til",
+      "oil"
+    ],
+    "honey": [
+      "honey",
+      "modhu"
+    ],
+    "dates": [
+      "dates",
+      "khejur"
+    ],
+    "bread": [
+      "bread",
+      "pav"
+    ],
+    "tahini": [
+      "tahini",
+      "sesame",
+      "paste"
+    ],
+    "cucumber": [
+      "cucumber",
+      "kheera"
+    ],
+    "mint": [
+      "mint",
+      "pudina"
+    ],
+    "capsicum": [
+      "capsicum",
+      "bell",
+      "pepper"
+    ],
+    "beans": [
+      "beans",
+      "sim"
+    ],
+    "spinach": [
+      "spinach",
+      "palak"
+    ],
+    "avocado": [
+      "avocado",
+      "butter",
+      "fruit"
+    ],
+    "olives": [
+      "olives",
+      "jaitun"
+    ],
+    "feta": [
+      "feta cheese",
+      "feta",
+      "cheese"
+    ],
+    "berries": [
+      "berries"
+    ],
+    "water": [
+      "water",
+      "pani",
+      "jol"
+    ]
+  }
+}

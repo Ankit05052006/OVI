@@ -1,4 +1,5 @@
-import { Check, Lock, Sparkles } from 'lucide-react-native';
+import { router } from 'expo-router';
+import { Check, ChefHat, Lock, Sparkles } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
@@ -10,6 +11,8 @@ import { Screen } from '@/components/screen';
 import { OviMark } from '@/components/wordmark';
 import type { TranslationKey } from '@/i18n';
 import { useT } from '@/i18n/use-t';
+import { ALL_RECIPES } from '@/features/kitchen/data';
+import { localize, pickDailyRecipe } from '@/features/kitchen/filters';
 import { formatDateRange, formatFullDate, formatLongDate, fromISODate, toISODate } from '@/lib/dates';
 import { predictNextPeriod } from '@/lib/prediction';
 import { useCycleData } from '@/state/cycle-data';
@@ -93,6 +96,10 @@ export default function TodayScreen() {
   const today = new Date();
   const todayISO = toISODate(today);
   const prediction = useMemo(() => predictNextPeriod(cycles, todayISO), [cycles, todayISO]);
+  const dailyRecipe = useMemo(
+    () => pickDailyRecipe(ALL_RECIPES, todayISO, settings.lifeStage),
+    [todayISO, settings.lifeStage],
+  );
 
   const [flow, setFlow] = useState(0);
   const [cramps, setCramps] = useState(0);
@@ -210,6 +217,29 @@ export default function TodayScreen() {
           </>
         )}
       </Card>
+
+      {dailyRecipe ? (
+        <Card style={styles.card} testID="today-recipe-card">
+          <View style={styles.tipHeader}>
+            <ChefHat size={20} color={colors.primary} />
+            <AppText variant="smallStrong" color="primary">
+              {t('kitchen.todayTitle')}
+            </AppText>
+          </View>
+          <AppText variant="heading" testID="today-recipe-title">
+            {localize(dailyRecipe.title, language)}
+          </AppText>
+          <AppText variant="small" color="textMuted">
+            {t('kitchen.minutes', { count: dailyRecipe.time_minutes })} ·{' '}
+            {t(`kitchen.budget.${dailyRecipe.budget_level}` as TranslationKey)}
+          </AppText>
+          <AppButton
+            label={t('kitchen.todayCta')}
+            testID="today-recipe-open"
+            onPress={() => router.push({ pathname: '/recipe/[id]', params: { id: dailyRecipe.id } })}
+          />
+        </Card>
+      ) : null}
 
       <Card style={styles.card} tone="soft">
         <AppText variant="heading">{t('today.checkinTitle')}</AppText>
