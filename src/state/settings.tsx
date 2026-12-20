@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import i18n from '@/i18n';
 import { pickUnlockMode } from '@/features/disguise/disguise';
 import { getActiveProfileId } from '@/lib/active-profile';
-import { createSalt, hashPin, isValidPin, verifyPin } from '@/lib/pin';
+import { createSalt, hashPin, isValidPin, needsPinRehash, verifyPin } from '@/lib/pin';
 import { DEFAULT_PROFILE_ID, scopedKey } from '@/lib/profiles';
 import {
   createDefaultSettings,
@@ -156,6 +156,14 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       }
       const mode = pickUnlockMode({ realOk, decoyOk, disguiseMode: settings.disguiseMode });
       if (mode === 'none') return false;
+      // Upgrade old salted SHA-256 hashes to PBKDF2 after a correct unlock.
+      if (realOk && needsPinRehash(settings.pinHash)) {
+        const upgraded = await hashPin(pin, settings.pinSalt);
+        setSettings((prev) => sanitizeSettings({ ...prev, pinHash: upgraded }));
+      } else if (decoyOk && settings.decoyPinHash && settings.decoyPinSalt && needsPinRehash(settings.decoyPinHash)) {
+        const upgraded = await hashPin(pin, settings.decoyPinSalt);
+        setSettings((prev) => sanitizeSettings({ ...prev, decoyPinHash: upgraded }));
+      }
       setDecoy(mode === 'decoy');
       setUnlocked(true);
       return true;

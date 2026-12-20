@@ -25,6 +25,10 @@ import { useCycleData } from '@/state/cycle-data';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
+function newGrantId(): string {
+  return `sig-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+}
+
 export default function ShareSignalScreen() {
   const t = useT();
   const { colors, language, fontFor, easyMode } = useTheme();
@@ -75,7 +79,7 @@ export default function ShareSignalScreen() {
       setError(t('signal.recipientMissing'));
       return;
     }
-    const grant = makeGrant(recipient, current, todayISO, `sig-${Date.now().toString(36)}`);
+    const grant = makeGrant(recipient, current, todayISO, newGrantId());
     saveGrants([grant, ...grants]);
     setRecipient('');
   };

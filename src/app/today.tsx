@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { Check, ChefHat, Lock, Sparkles } from 'lucide-react-native';
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { AppButton } from '@/components/app-button';
@@ -17,6 +17,7 @@ import { ALL_RECIPES } from '@/features/kitchen/data';
 import { localize, pickDailyRecipe } from '@/features/kitchen/filters';
 import { useGarden } from '@/state/garden';
 import { formatDateRange, formatFullDate, formatLongDate, fromISODate, toISODate } from '@/lib/dates';
+import type { DayEntry } from '@/lib/cycles';
 import { predictNextPeriod } from '@/lib/prediction';
 import { useCycleData } from '@/state/cycle-data';
 import { useSettings } from '@/state/settings';
@@ -94,53 +95,14 @@ function ChipGroup({
 export default function TodayScreen() {
   const t = useT();
   const { settings } = useSettings();
-  const { cycles, entries, hydrated, saveEntry, error } = useCycleData();
+  const { cycles, entries, hydrated, error } = useCycleData();
   const { garden, addAction, addWater } = useGarden();
-  const { colors, language, fontFor, easyMode } = useTheme();
+  const { colors, language } = useTheme();
   const today = new Date();
   const todayISO = toISODate(today);
-  const prediction = useMemo(() => predictNextPeriod(cycles, todayISO), [cycles, todayISO]);
-  const dailyRecipe = useMemo(
-    () => pickDailyRecipe(ALL_RECIPES, todayISO, settings.lifeStage),
-    [todayISO, settings.lifeStage],
-  );
-
-  const [flow, setFlow] = useState(0);
-  const [cramps, setCramps] = useState(0);
-  const [mood, setMood] = useState(0);
-  const [energy, setEnergy] = useState(0);
-  const [sleep, setSleep] = useState(0);
-  const [note, setNote] = useState('');
-  const [dirty, setDirty] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const prediction = predictNextPeriod(cycles, todayISO);
+  const dailyRecipe = pickDailyRecipe(ALL_RECIPES, todayISO, settings.lifeStage);
   const [gardenMessage, setGardenMessage] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    const entry = entries[todayISO];
-    setFlow(entry?.flow ?? 0);
-    setCramps(entry?.cramps ?? 0);
-    setMood(entry?.mood ?? 0);
-    setEnergy(entry?.energy ?? 0);
-    setSleep(entry?.sleep ?? 0);
-    setNote(entry?.note ?? '');
-    setDirty(false);
-    setSaved(Boolean(entry));
-  }, [hydrated, todayISO, entries]);
-
-  const markDirty = () => {
-    setDirty(true);
-    setSaved(false);
-  };
-
-  const handleSave = async () => {
-    if (busy) return;
-    setBusy(true);
-    await saveEntry({ date: todayISO, flow, cramps, mood, energy, sleep, note });
-    addAction('checkin', todayISO);
-    setBusy(false);
-  };
 
   const showGardenReward = (awarded: number) => {
     setGardenMessage(awarded > 0 ? t('garden.reward', { count: awarded }) : t('garden.done'));
@@ -308,100 +270,13 @@ export default function TodayScreen() {
         ) : null}
       </Card>
 
-      <Card style={styles.card} tone="soft">
-        <AppText variant="heading">{t('today.checkinTitle')}</AppText>
-
-        <ChipGroup
-          title={t('checkin.flow')}
-          options={FLOW_OPTIONS}
-          value={flow}
-          onChange={(next) => {
-            setFlow(next);
-            markDirty();
-          }}
-          testIDPrefix="checkin-flow"
-        />
-        <ChipGroup
-          title={t('checkin.cramps')}
-          options={CRAMPS_OPTIONS}
-          value={cramps}
-          onChange={(next) => {
-            setCramps(next);
-            markDirty();
-          }}
-          testIDPrefix="checkin-cramps"
-        />
-        <ChipGroup
-          title={t('checkin.mood')}
-          options={MOOD_OPTIONS}
-          value={mood}
-          onChange={(next) => {
-            setMood(next);
-            markDirty();
-          }}
-          testIDPrefix="checkin-mood"
-        />
-        <ChipGroup
-          title={t('checkin.energy')}
-          options={ENERGY_OPTIONS}
-          value={energy}
-          onChange={(next) => {
-            setEnergy(next);
-            markDirty();
-          }}
-          testIDPrefix="checkin-energy"
-        />
-        <ChipGroup
-          title={t('checkin.sleep')}
-          options={SLEEP_OPTIONS}
-          value={sleep}
-          onChange={(next) => {
-            setSleep(next);
-            markDirty();
-          }}
-          testIDPrefix="checkin-sleep"
-        />
-
-        <View style={styles.group}>
-          <AppText variant="smallStrong">{t('checkin.noteLabel')}</AppText>
-          <TextInput
-            testID="checkin-note"
-            value={note}
-            onChangeText={(text) => {
-              setNote(text);
-              markDirty();
-            }}
-            placeholder={t('checkin.notePlaceholder')}
-            placeholderTextColor={colors.textMuted}
-            multiline
-            maxLength={500}
-            style={[
-              styles.noteInput,
-              {
-                backgroundColor: colors.surface,
-                borderColor: colors.border,
-                color: colors.text,
-                fontFamily: fontFor('regular'),
-                fontSize: easyMode ? 21 : 18,
-                lineHeight: easyMode ? 30 : 27,
-              },
-            ]}
-          />
-        </View>
-
-        <AppButton
-          label={saved && !dirty ? t('checkin.saved') : t('checkin.save')}
-          onPress={handleSave}
-          disabled={busy || !hydrated}
-          testID="checkin-save"
-          icon={saved && !dirty ? <Check size={20} color={colors.onPrimary} /> : undefined}
-        />
-        {saved && !dirty ? (
-          <AppText variant="small" color="textMuted" center testID="checkin-saved">
-            {t('checkin.saved')}
-          </AppText>
-        ) : null}
-      </Card>
+      <CheckInCard
+        key={`${todayISO}-${hydrated ? (entries[todayISO]?.updatedAt ?? 'new') : 'loading'}`}
+        todayISO={todayISO}
+        entry={hydrated ? entries[todayISO] : undefined}
+        hydrated={hydrated}
+        onSaved={() => addAction('checkin', todayISO)}
+      />
 
       <Card tone="accent">
         <View style={styles.tipHeader}>
@@ -415,6 +290,138 @@ export default function TodayScreen() {
         </AppText>
       </Card>
     </Screen>
+  );
+}
+
+function CheckInCard({
+  todayISO,
+  entry,
+  hydrated,
+  onSaved,
+}: {
+  todayISO: string;
+  entry: DayEntry | undefined;
+  hydrated: boolean;
+  onSaved: () => void;
+}) {
+  const t = useT();
+  const { colors, fontFor, easyMode } = useTheme();
+  const { saveEntry } = useCycleData();
+  const [flow, setFlow] = useState(entry?.flow ?? 0);
+  const [cramps, setCramps] = useState(entry?.cramps ?? 0);
+  const [mood, setMood] = useState(entry?.mood ?? 0);
+  const [energy, setEnergy] = useState(entry?.energy ?? 0);
+  const [sleep, setSleep] = useState(entry?.sleep ?? 0);
+  const [note, setNote] = useState(entry?.note ?? '');
+  const [dirty, setDirty] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const saved = Boolean(entry);
+
+  const markDirty = () => setDirty(true);
+
+  const handleSave = async () => {
+    if (busy) return;
+    setBusy(true);
+    await saveEntry({ date: todayISO, flow, cramps, mood, energy, sleep, note });
+    onSaved();
+    setBusy(false);
+  };
+
+  return (
+    <Card style={styles.card} tone="soft">
+      <AppText variant="heading">{t('today.checkinTitle')}</AppText>
+
+      <ChipGroup
+        title={t('checkin.flow')}
+        options={FLOW_OPTIONS}
+        value={flow}
+        onChange={(next) => {
+          setFlow(next);
+          markDirty();
+        }}
+        testIDPrefix="checkin-flow"
+      />
+      <ChipGroup
+        title={t('checkin.cramps')}
+        options={CRAMPS_OPTIONS}
+        value={cramps}
+        onChange={(next) => {
+          setCramps(next);
+          markDirty();
+        }}
+        testIDPrefix="checkin-cramps"
+      />
+      <ChipGroup
+        title={t('checkin.mood')}
+        options={MOOD_OPTIONS}
+        value={mood}
+        onChange={(next) => {
+          setMood(next);
+          markDirty();
+        }}
+        testIDPrefix="checkin-mood"
+      />
+      <ChipGroup
+        title={t('checkin.energy')}
+        options={ENERGY_OPTIONS}
+        value={energy}
+        onChange={(next) => {
+          setEnergy(next);
+          markDirty();
+        }}
+        testIDPrefix="checkin-energy"
+      />
+      <ChipGroup
+        title={t('checkin.sleep')}
+        options={SLEEP_OPTIONS}
+        value={sleep}
+        onChange={(next) => {
+          setSleep(next);
+          markDirty();
+        }}
+        testIDPrefix="checkin-sleep"
+      />
+
+      <View style={styles.group}>
+        <AppText variant="smallStrong">{t('checkin.noteLabel')}</AppText>
+        <TextInput
+          testID="checkin-note"
+          value={note}
+          onChangeText={(text) => {
+            setNote(text);
+            markDirty();
+          }}
+          placeholder={t('checkin.notePlaceholder')}
+          placeholderTextColor={colors.textMuted}
+          multiline
+          maxLength={500}
+          style={[
+            styles.noteInput,
+            {
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+              color: colors.text,
+              fontFamily: fontFor('regular'),
+              fontSize: easyMode ? 21 : 18,
+              lineHeight: easyMode ? 30 : 27,
+            },
+          ]}
+        />
+      </View>
+
+      <AppButton
+        label={saved && !dirty ? t('checkin.saved') : t('checkin.save')}
+        onPress={handleSave}
+        disabled={busy || !hydrated}
+        testID="checkin-save"
+        icon={saved && !dirty ? <Check size={20} color={colors.onPrimary} /> : undefined}
+      />
+      {saved && !dirty ? (
+        <AppText variant="small" color="textMuted" center testID="checkin-saved">
+          {t('checkin.saved')}
+        </AppText>
+      ) : null}
+    </Card>
   );
 }
 

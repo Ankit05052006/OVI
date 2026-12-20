@@ -33,6 +33,8 @@
     "android": {
       "package": "com.ovisphere.app",
       "googleServicesFile": "./google-services.json",
+      "allowBackup": false,
+      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
       "adaptiveIcon": {
         "backgroundColor": "#FBF5EE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

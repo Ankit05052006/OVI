@@ -80,4 +80,23 @@ describe('cycle prediction', () => {
     expect(stats.cycleLengths).toEqual([29]);
     expect(stats.irregular).toBe(false);
   });
+
+  it('drops very short and very long cycles, but keeps valid 10 and 90 day cycles', () => {
+    const short = [cycle('2026-01-01'), cycle('2026-01-06'), cycle('2026-01-16')];
+    // 5 days is impossible; 10 days is the shortest valid cycle.
+    expect(summarizeCycles(short, '2026-02-01').cycleLengths).toEqual([10]);
+
+    const long = [cycle('2026-01-01'), cycle('2026-05-01')];
+    // 120 days is longer than a valid cycle.
+    expect(summarizeCycles(long, '2026-06-01').cycleLengths).toEqual([]);
+    expect(predictNextPeriod(long, '2026-06-01').status).toBe('learning');
+
+    const boundary = [cycle('2026-01-01'), cycle('2026-04-01')];
+    const result = predictNextPeriod(boundary, '2026-04-02');
+    expect(result.status).toBe('ready');
+    if (result.status === 'ready') {
+      expect(result.medianCycleLength).toBe(90);
+      expect(result.irregular).toBe(false);
+    }
+  });
 });

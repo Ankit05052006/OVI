@@ -94,7 +94,6 @@ export default function CommunityScreen() {
   useEffect(() => {
     if (!allowed || tab !== 'circles') return;
     let alive = true;
-    setFeedNote(null);
     void fetchCirclePosts(circleId).then((result) => {
       if (!alive) return;
       if (typeof result === 'string') {
@@ -139,7 +138,10 @@ export default function CommunityScreen() {
                 testID={`community-tab-${item}`}
                 label={t(`community.tab.${item}` as TranslationKey)}
                 selected={tab === item}
-                onPress={() => setTab(item)}
+                onPress={() => {
+                  setFeedNote(null);
+                  setTab(item);
+                }}
               />
             ))}
           </View>
@@ -161,7 +163,10 @@ export default function CommunityScreen() {
                     testID={`circle-${circle.id}`}
                     label={circle.name[language]}
                     selected={circleId === circle.id}
-                    onPress={() => setCircleId(circle.id)}
+                    onPress={() => {
+                      setFeedNote(null);
+                      setCircleId(circle.id);
+                    }}
                   />
                 ))}
               </View>

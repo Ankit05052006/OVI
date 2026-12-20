@@ -15,11 +15,10 @@ import {
   NotoSansDevanagari_600SemiBold,
   NotoSansDevanagari_700Bold,
 } from '@expo-google-fonts/noto-sans-devanagari';
-import { Stack, usePathname } from 'expo-router';
+import { router, Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Linking } from 'react-native';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -30,6 +29,7 @@ import { PinLock } from '@/components/pin-lock';
 import { CycleDataProvider } from '@/state/cycle-data';
 import { GardenProvider } from '@/state/garden';
 import { ProfilesProvider } from '@/state/profiles';
+import { listenForSyncNotification } from '@/lib/sync-link';
 import { SettingsProvider, useSettings } from '@/state/settings';
 import { layout } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
@@ -45,7 +45,12 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
 
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync().catch(() => {});
-  }, []);
+  }, [ready]);
+
+  useEffect(() => {
+    if (!settings.onboarded) return;
+    return listenForSyncNotification(() => router.push('/sync'));
+  }, [settings.onboarded]);
 
   if (!ready) return null;
   if (isDecoy && settings.onboarded) return <DecoyHome />;
