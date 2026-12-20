@@ -197,8 +197,11 @@ test('Easy mode and dark mode keep key screens usable', async ({ page }) => {
   expect(after).toBeGreaterThan(before);
   for (const path of ['/today', '/calendar', '/more', '/kitchen', '/games', '/community', '/profiles']) {
     await page.goto(path);
+    await expect.poll(() => page.locator('body').innerText().then((text) => text.trim().length), path).toBeGreaterThan(20);
     await expectNoSidewaysScroll(page);
   }
+  await page.goto('/today');
+  await expect(page.getByText('Hello', { exact: true })).toBeVisible({ timeout: 60_000 });
   await page.screenshot({ path: 'docs/screenshots/qa-easy-today.png' });
 
   expect(errors, errors.join('\n')).toEqual([]);
