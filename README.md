@@ -32,6 +32,7 @@ pnpm ios          # Expo Go on iPhone, or macOS simulator
 
 ```bash
 pnpm typecheck
+pnpm lint                               # ESLint (0 errors, style warnings only)
 pnpm test                               # Vitest logic tests
 pnpm export:web                         # static site in dist/
 pnpm exec playwright test               # starts the web dev server on 127.0.0.1:8081 by itself
@@ -194,12 +195,19 @@ docs/             stack map, screenshots
 
 ## Honest notes
 
-- PIN hashing uses salted SHA-256 with expo-crypto. PBKDF2 for the PIN is not done yet; backups already use PBKDF2-SHA256.
+- PIN hashing uses PBKDF2-HMAC-SHA256 (210,000 iterations) with a random salt. Older salted SHA-256 PIN hashes still verify and are rehashed after the next successful unlock. Backups and cloud sync use PBKDF2-SHA256 (100,000 rounds) + AES-256-GCM. A 4-digit PIN has only 10,000 combinations, and the lock screen has no attempt delay or lockout yet.
 - SQLite and expo-notifications code for Android was run on an emulator for this Firebase test (push token registration and FCM delivery). It has still not been run on a physical device or on iOS. Web is tested with Playwright.
-- The backend has 18 Pytest tests against an in-memory store and a fake push sender. It has also run against a real Supabase database: the migration ran, and the live API and web app passed create, upload, restore on another phone, conflict retry, push token save and delete.
+- The backend has 27 Pytest tests against an in-memory store and a fake push sender. It has also run against a real Supabase database: the migration ran, and the live API and web app passed create, upload, restore on another phone, conflict retry, push token save and delete.
 - The Sync flow in the Playwright checks uses a fake sync server inside the test, so the checks need no database. The live test was a one-time manual run and is not in the check suite.
 - Real Firebase push delivery was tested on 2026-12-18 against a free Firebase project (`ovisphere-40ba6`, Spark plan). An Android emulator (x86_64 release APK) registered its FCM token through the Sync screen, and a second device's cloud update sent a push that arrived on the emulator. The notification showed title `Ovisphere` and body `Your private backup was updated on another device.` with data `{"type": "sync"}`. The push text contains no health data. Token registration and push delivery were run on an emulator, not a physical phone. Local reminders do not need the backend.
 - The backend container in `backend/Dockerfile` has not been built here, because Docker is not installed on this computer.
 - If two phones upload the same recovery code at the same time, the upload with an old version number gets a conflict and retries with the new number. It does not merge changes.
 - Cycle insights, FHIR and AI features are later phases. More shows a "Soon" label on Cycle insights.
+- The local Android release build is currently signed with the debug keystore (`android/app/build.gradle`). That APK/AAB is for testing only and cannot be published to Play as-is. Create a private upload keystore before release. `app.json` sets `allowBackup: false` and blocks `SYSTEM_ALERT_WINDOW`. Version numbers are not aligned yet (`app.json` 0.1.0, `package.json` 1.0.0, API 1.0.0).
+
+## QA snapshot (20 Dec 2026)
+
+- Checks run on this host: `pnpm typecheck` clean, `pnpm lint` 0 errors (84 style warnings), Vitest 176 passed, Pytest 27 passed, Playwright 21 tests passed in the final serial run after the Easy-mode screenshot test fix (`--workers=1`, 5.8 m). The first 6-worker dev-server run hit 3 `Bundling...` timeouts that passed on rerun; one new leap-day test bug was fixed and passed. `pnpm export:web` passed and the Android release APK/AAB built.
+- Fixed in this QA pass: PBKDF2 PIN hashing with legacy upgrade, sync notification tap routing, splash readiness, check-in effect reset, baseline lint errors, stale privacy copy in all three languages, and Android backup/overlay permission settings. Details and evidence are in `QA_REPORT.md`.
+- Not verified here: physical Android phones, iOS/APNs, live Supabase test database, Docker build, `pip-audit`, FCM delivery on the final APK, real Bengali/Hindi speakers, doctors, accessibility users and legal review. Android monkey testing aborted on an emulator focus ANR; cold start was about 5 s against a 3 s target; open release blockers include debug signing, version mismatch and missing API rate limits. See `QA_REPORT.md` for the full risk list and human checklist.
 - Bengali and Hindi text, including the health and warning text, is machine translated and not yet checked by a native speaker or a doctor.
