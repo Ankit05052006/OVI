@@ -27,6 +27,8 @@ export type SettingsState = {
   lifeStage: ReadonlyArray<LifeStage>;
   pinHash: string | null;
   pinSalt: string | null;
+  pinFailures: number;
+  pinLockedUntil: number | null;
   decoyPinHash: string | null;
   decoyPinSalt: string | null;
   remindersEnabled: boolean;
@@ -49,6 +51,8 @@ export const DEFAULT_SETTINGS: SettingsState = {
   lifeStage: [],
   pinHash: null,
   pinSalt: null,
+  pinFailures: 0,
+  pinLockedUntil: null,
   decoyPinHash: null,
   decoyPinSalt: null,
   remindersEnabled: false,
@@ -99,6 +103,17 @@ export function sanitizeSettings(input: unknown): SettingsState {
   const defaults = createDefaultSettings();
   const hasPin = isNonEmptyString(raw.pinHash) && isNonEmptyString(raw.pinSalt);
   const hasDecoy = hasPin && isNonEmptyString(raw.decoyPinHash) && isNonEmptyString(raw.decoyPinSalt);
+  const rawFailures =
+    typeof raw.pinFailures === 'number' && Number.isFinite(raw.pinFailures)
+      ? Math.floor(raw.pinFailures)
+      : 0;
+  const pinFailures = Math.min(Math.max(0, rawFailures), 100);
+  const rawLockedUntil =
+    typeof raw.pinLockedUntil === 'number' &&
+    Number.isFinite(raw.pinLockedUntil) &&
+    raw.pinLockedUntil > 0
+      ? raw.pinLockedUntil
+      : null;
   const syncCode =
     typeof raw.syncCode === 'string' ? normalizeRecoveryCode(raw.syncCode) : null;
   return {
@@ -113,6 +128,8 @@ export function sanitizeSettings(input: unknown): SettingsState {
     lifeStage: cleanLifeStage(raw.lifeStage),
     pinHash: hasPin ? (raw.pinHash as string) : null,
     pinSalt: hasPin ? (raw.pinSalt as string) : null,
+    pinFailures: hasPin ? pinFailures : 0,
+    pinLockedUntil: hasPin ? rawLockedUntil : null,
     decoyPinHash: hasDecoy ? (raw.decoyPinHash as string) : null,
     decoyPinSalt: hasDecoy ? (raw.decoyPinSalt as string) : null,
     remindersEnabled:

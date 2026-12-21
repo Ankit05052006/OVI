@@ -31,6 +31,7 @@
   "pin.unlockTitle": "আপনার পিন দিন",
   "pin.unlockSubtitle": "Ovisphere এই ফোনে লক আছে।",
   "pin.wrong": "পিনটি ঠিক নয়। আবার চেষ্টা করুন।",
+  "pin.locked": "অনেকবার ভুল পিন দেওয়া হয়েছে। {seconds} সেকেন্ড পরে আবার চেষ্টা করুন।",
   "pin.lockNow": "এখন লক করুন",
   "today.greeting": "নমস্কার",
   "today.privateBadge": "শুধু এই ফোনে",

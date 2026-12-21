@@ -21,6 +21,8 @@ describe('settings', () => {
       lifeStage: [],
       pinHash: null,
       pinSalt: null,
+      pinFailures: 0,
+      pinLockedUntil: null,
       decoyPinHash: null,
       decoyPinSalt: null,
       remindersEnabled: false,
@@ -69,6 +71,20 @@ describe('settings', () => {
     const cleaned = sanitizeSettings({ pinHash: 'hash', pinSalt: 'salt' });
     expect(cleaned.pinHash).toBe('hash');
     expect(cleaned.pinSalt).toBe('salt');
+  });
+
+  it('cleans PIN attempt lockout fields and drops them without a PIN', () => {
+    expect(sanitizeSettings({ pinFailures: -3, pinLockedUntil: 'soon' })).toMatchObject({
+      pinFailures: 0,
+      pinLockedUntil: null,
+    });
+    expect(
+      sanitizeSettings({ pinHash: 'h', pinSalt: 's', pinFailures: 7.9, pinLockedUntil: 1234 }),
+    ).toMatchObject({ pinFailures: 7, pinLockedUntil: 1234 });
+    expect(sanitizeSettings({ pinFailures: 9, pinLockedUntil: 1234, pinHash: 'h' })).toMatchObject({
+      pinFailures: 0,
+      pinLockedUntil: null,
+    });
   });
 
   it('needs a real PIN before a decoy PIN or disguise mode can stay on', () => {

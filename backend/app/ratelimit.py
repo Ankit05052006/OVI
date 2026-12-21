@@ -1,3 +1,4 @@
+import hashlib
 import threading
 import time
 from collections import deque
@@ -68,26 +69,60 @@ ON CONFLICT ("key") DO UPDATE SET
 RETURNING "hits", "windowStart"
 """
 
+# Delete counters whose window ended a while ago, so the table stays bounded.
+RATE_LIMIT_CLEANUP_SQL = """
+DELETE FROM "RateLimitCounter"
+WHERE "windowStart" <= CURRENT_TIMESTAMP - ($1 * INTERVAL '1 second')
+"""
+
+KEY_NAMESPACE = "ovisphere-rate-limit:v1"
+
+
+def hash_rate_limit_key(key: str) -> str:
+    """Hash a bucket key (which may contain an IP address) before storage."""
+    return hashlib.sha256(f"{KEY_NAMESPACE}:{key}".encode("utf-8")).hexdigest()
+
 
 class PrismaRateLimitStore:
     """PostgreSQL-backed fixed-window store shared by all API workers.
 
     One atomic INSERT ... ON CONFLICT ... RETURNING statement spends a slot, so
-    two workers cannot both use the same slot.
+    two workers cannot both use the same slot. Keys are stored as SHA-256 hashes,
+    never as raw IP addresses, and old rows are deleted at a bounded interval.
     """
 
-    def __init__(self, db, clock=lambda: datetime.now(timezone.utc)) -> None:
+    def __init__(
+        self,
+        db,
+        clock=lambda: datetime.now(timezone.utc),
+        cleanup_interval_seconds: int = 60,
+        stale_after_seconds: int = 3600,
+    ) -> None:
         self._db = db
         self._clock = clock
+        self._cleanup_interval = max(1, int(cleanup_interval_seconds))
+        self._stale_after = max(1, int(stale_after_seconds))
+        self._last_cleanup: datetime | None = None
+
+    async def _maybe_cleanup(self, window_seconds: int) -> None:
+        now = self._clock()
+        if self._last_cleanup is not None:
+            elapsed = (now - self._last_cleanup).total_seconds()
+            if 0 <= elapsed < self._cleanup_interval:
+                return
+        self._last_cleanup = now
+        stale_after = max(window_seconds, self._stale_after)
+        await self._db.query_raw(RATE_LIMIT_CLEANUP_SQL, stale_after)
 
     async def hit(self, key: str, limit: int, window_seconds: int) -> tuple[bool, int]:
         limit = max(1, int(limit))
         window = max(1, int(window_seconds))
         if self._db is None:
             raise RuntimeError("Rate limit store is not connected")
-        rows = await self._db.query_raw(RATE_LIMIT_SQL, key, window)
+        rows = await self._db.query_raw(RATE_LIMIT_SQL, hash_rate_limit_key(key), window)
         row = rows[0]
         hits = int(row["hits"])
+        await self._maybe_cleanup(window)
         if hits <= limit:
             return True, 0
         window_start = row["windowStart"]

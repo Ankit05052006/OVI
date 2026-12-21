@@ -4,6 +4,7 @@ import i18n from '@/i18n';
 import { pickUnlockMode } from '@/features/disguise/disguise';
 import { getActiveProfileId } from '@/lib/active-profile';
 import { createSalt, hashPin, isValidPin, needsPinRehash, verifyPin } from '@/lib/pin';
+import { isPinLockedOut, registerPinFailure } from '@/lib/pin-lockout';
 import { DEFAULT_PROFILE_ID, scopedKey } from '@/lib/profiles';
 import {
   createDefaultSettings,
@@ -105,6 +106,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         lifeStage,
         pinHash,
         pinSalt,
+        pinFailures: 0,
+        pinLockedUntil: null,
         easyMode: prev.easyMode || lifeStage.includes('senior'),
       }),
     );
@@ -115,13 +118,22 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     if (!isValidPin(pin)) return;
     const salt = await createSalt();
     const hash = await hashPin(pin, salt);
-    setSettings((prev) => sanitizeSettings({ ...prev, pinSalt: salt, pinHash: hash }));
+    setSettings((prev) =>
+      sanitizeSettings({ ...prev, pinSalt: salt, pinHash: hash, pinFailures: 0, pinLockedUntil: null }),
+    );
     setUnlocked(true);
   }, []);
 
   const disablePin = useCallback(() => {
     setSettings((prev) =>
-      sanitizeSettings({ ...prev, pinHash: null, pinSalt: null, disguiseMode: false }),
+      sanitizeSettings({
+        ...prev,
+        pinHash: null,
+        pinSalt: null,
+        pinFailures: 0,
+        pinLockedUntil: null,
+        disguiseMode: false,
+      }),
     );
     setDecoy(false);
     setUnlocked(true);
@@ -149,20 +161,37 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         setUnlocked(true);
         return true;
       }
+      const now = Date.now();
+      const attempt = { failures: settings.pinFailures, lockedUntil: settings.pinLockedUntil };
+      if (isPinLockedOut(attempt, now)) return false;
       const realOk = await verifyPin(pin, settings.pinSalt, settings.pinHash);
       let decoyOk = false;
       if (!realOk && settings.disguiseMode && settings.decoyPinHash && settings.decoyPinSalt) {
         decoyOk = await verifyPin(pin, settings.decoyPinSalt, settings.decoyPinHash);
       }
       const mode = pickUnlockMode({ realOk, decoyOk, disguiseMode: settings.disguiseMode });
-      if (mode === 'none') return false;
+      if (mode === 'none') {
+        const next = registerPinFailure(attempt, now);
+        setSettings((prev) =>
+          sanitizeSettings({ ...prev, pinFailures: next.failures, pinLockedUntil: next.lockedUntil }),
+        );
+        return false;
+      }
       // Upgrade old salted SHA-256 hashes to PBKDF2 after a correct unlock.
       if (realOk && needsPinRehash(settings.pinHash)) {
         const upgraded = await hashPin(pin, settings.pinSalt);
-        setSettings((prev) => sanitizeSettings({ ...prev, pinHash: upgraded }));
+        setSettings((prev) =>
+          sanitizeSettings({ ...prev, pinHash: upgraded, pinFailures: 0, pinLockedUntil: null }),
+        );
       } else if (decoyOk && settings.decoyPinHash && settings.decoyPinSalt && needsPinRehash(settings.decoyPinHash)) {
         const upgraded = await hashPin(pin, settings.decoyPinSalt);
-        setSettings((prev) => sanitizeSettings({ ...prev, decoyPinHash: upgraded }));
+        setSettings((prev) =>
+          sanitizeSettings({ ...prev, decoyPinHash: upgraded, pinFailures: 0, pinLockedUntil: null }),
+        );
+      } else if (settings.pinFailures !== 0 || settings.pinLockedUntil !== null) {
+        setSettings((prev) =>
+          sanitizeSettings({ ...prev, pinFailures: 0, pinLockedUntil: null }),
+        );
       }
       setDecoy(mode === 'decoy');
       setUnlocked(true);
@@ -171,6 +200,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     [
       settings.pinHash,
       settings.pinSalt,
+      settings.pinFailures,
+      settings.pinLockedUntil,
       settings.disguiseMode,
       settings.decoyPinHash,
       settings.decoyPinSalt,

@@ -31,6 +31,7 @@
   "pin.unlockTitle": "अपना पिन डालें",
   "pin.unlockSubtitle": "Ovisphere इस फोन में लॉक है।",
   "pin.wrong": "पिन सही नहीं है। फिर कोशिश करें।",
+  "pin.locked": "बहुत बार गलत पिन डाला गया। {seconds} सेकंड बाद फिर कोशिश करें।",
   "pin.lockNow": "अभी लॉक करें",
   "today.greeting": "नमस्ते",
   "today.privateBadge": "सिर्फ़ इस फोन में",

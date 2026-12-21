@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useT } from '@/i18n/use-t';
+import { lockoutRemainingMs } from '@/lib/pin-lockout';
 import { useSettings } from '@/state/settings';
 import { spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
@@ -11,14 +12,30 @@ import { PinPad } from './pin-pad';
 import { OviMark } from './wordmark';
 
 export function PinLock() {
-  const { unlock } = useSettings();
+  const { unlock, settings } = useSettings();
   const t = useT();
   const { colors } = useTheme();
   const [pin, setPin] = useState('');
   const [error, setError] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
+
+  const remainingMs = lockoutRemainingMs(
+    { failures: settings.pinFailures, lockedUntil: settings.pinLockedUntil },
+    now,
+  );
+  const lockedOut = remainingMs > 0;
+  const waitSeconds = Math.max(1, Math.ceil(remainingMs / 1000));
+
+  useEffect(() => {
+    if (!lockedOut) return;
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [lockedOut]);
 
   const onComplete = async (entered: string) => {
+    if (lockedOut) return;
     const ok = await unlock(entered);
+    setNow(Date.now());
     if (!ok) {
       setError(true);
       setPin('');
@@ -39,13 +56,18 @@ export function PinLock() {
         </AppText>
         <PinPad
           value={pin}
+          disabled={lockedOut}
           onChange={(next) => {
             setError(false);
             setPin(next);
           }}
           onComplete={onComplete}
         />
-        {error ? (
+        {lockedOut ? (
+          <AppText variant="smallStrong" color="danger" center testID="pin-locked">
+            {t('pin.locked', { seconds: waitSeconds })}
+          </AppText>
+        ) : error ? (
           <AppText variant="smallStrong" color="danger" center testID="pin-error">
             {t('pin.wrong')}
           </AppText>

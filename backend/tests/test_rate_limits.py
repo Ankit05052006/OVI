@@ -7,10 +7,12 @@ from fastapi.testclient import TestClient
 from app.config import Settings
 from app.main import create_app
 from app.ratelimit import (
+    RATE_LIMIT_CLEANUP_SQL,
     RATE_LIMIT_SQL,
     MemoryRateLimitStore,
     PrismaRateLimitStore,
     RateLimiter,
+    hash_rate_limit_key,
 )
 from app.store import InMemoryStore
 
@@ -29,17 +31,24 @@ class FakePrismaDb:
     """Small stand-in for the Postgres table used by PrismaRateLimitStore."""
 
     def __init__(self, now):
-        self.now = now
+        self.now = now if callable(now) else (lambda: now)
         self.rows = {}
         self.calls = []
 
     async def query_raw(self, query, *args):
         self.calls.append((query, args))
+        if query == RATE_LIMIT_CLEANUP_SQL:
+            (stale_after,) = args
+            cutoff = self.now() - timedelta(seconds=stale_after)
+            for key in [k for k, row in self.rows.items() if row["windowStart"] <= cutoff]:
+                del self.rows[key]
+            return []
         key, window = args
-        cutoff = self.now - timedelta(seconds=window)
+        now = self.now()
+        cutoff = now - timedelta(seconds=window)
         row = self.rows.get(key)
         if row is None or row["windowStart"] <= cutoff:
-            row = {"hits": 1, "windowStart": self.now}
+            row = {"hits": 1, "windowStart": now}
         else:
             row = {"hits": row["hits"] + 1, "windowStart": row["windowStart"]}
         self.rows[key] = row
@@ -92,7 +101,67 @@ def test_prisma_rate_limit_store_is_shared_and_atomic():
     asyncio.run(scenario())
     assert db.calls[0][0] == RATE_LIMIT_SQL
     assert "ON CONFLICT" in db.calls[0][0]
-    assert db.calls[0][1] == ("community-post:1.2.3.4", 60)
+    assert db.calls[0][1] == (hash_rate_limit_key("community-post:1.2.3.4"), 60)
+
+
+def test_prisma_rate_limit_store_stores_only_hashed_keys():
+    now = datetime(2026, 12, 21, 12, 0, 0, tzinfo=timezone.utc)
+    db = FakePrismaDb(now)
+    store = PrismaRateLimitStore(db, clock=lambda: now)
+
+    async def scenario():
+        await store.hit("community-post:203.0.113.9", 5, 60)
+        await store.hit("office-write:203.0.113.9", 5, 60)
+        # The same raw key maps to the same hashed row.
+        await store.hit("community-post:203.0.113.9", 5, 60)
+
+    asyncio.run(scenario())
+    assert len(db.rows) == 2
+    for stored in db.rows:
+        assert len(stored) == 64
+        assert all(c in "0123456789abcdef" for c in stored)
+        assert "203.0.113.9" not in stored
+        assert stored != "community-post:203.0.113.9"
+    community = db.rows[hash_rate_limit_key("community-post:203.0.113.9")]
+    assert community["hits"] == 2
+    for query, args in db.calls:
+        if query == RATE_LIMIT_SQL:
+            assert "203.0.113.9" not in args[0]
+
+
+def test_prisma_rate_limit_store_deletes_stale_rows():
+    now = [datetime(2026, 12, 21, 12, 0, 0, tzinfo=timezone.utc)]
+    db = FakePrismaDb(lambda: now[0])
+    store = PrismaRateLimitStore(
+        db,
+        clock=lambda: now[0],
+        cleanup_interval_seconds=60,
+        stale_after_seconds=120,
+    )
+    old_key = hash_rate_limit_key("community-post:198.51.100.1")
+    fresh_key = hash_rate_limit_key("office-write:198.51.100.2")
+
+    async def scenario():
+        assert await store.hit("community-post:198.51.100.1", 5, 60) == (True, 0)
+        assert old_key in db.rows
+        # 30 s later: cleanup interval has not passed, so no DELETE yet.
+        now[0] += timedelta(seconds=30)
+        assert await store.hit("office-write:198.51.100.2", 5, 60) == (True, 0)
+        assert old_key in db.rows
+        cleanups = [q for q, _ in db.calls if q == RATE_LIMIT_CLEANUP_SQL]
+        assert len(cleanups) == 1
+        # 125 s after start (95 s since the last cleanup): stale rows are deleted.
+        now[0] += timedelta(seconds=95)
+        assert await store.hit("office-write:198.51.100.2", 5, 60) == (True, 0)
+
+    asyncio.run(scenario())
+    assert old_key not in db.rows
+    assert fresh_key in db.rows
+    cleanup_calls = [(q, args) for q, args in db.calls if q == RATE_LIMIT_CLEANUP_SQL]
+    assert len(cleanup_calls) == 2
+    assert cleanup_calls[-1] == (RATE_LIMIT_CLEANUP_SQL, (120,))
+    # Cleanup does not run on every hit.
+    assert sum(1 for q, _ in db.calls if q == RATE_LIMIT_SQL) == 3
 
 
 def test_anonymous_community_post_is_rate_limited():

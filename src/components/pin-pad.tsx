@@ -13,13 +13,14 @@ type Props = {
   onChange: (next: string) => void;
   onComplete?: (pin: string) => void;
   length?: number;
+  disabled?: boolean;
 };
 
-export function PinPad({ value, onChange, onComplete, length = PIN_LENGTH }: Props) {
+export function PinPad({ value, onChange, onComplete, length = PIN_LENGTH, disabled = false }: Props) {
   const { colors } = useTheme();
 
   const press = (key: string) => {
-    if (key === 'empty') return;
+    if (disabled || key === 'empty') return;
     if (key === 'delete') {
       onChange(value.slice(0, -1));
       return;
@@ -58,6 +59,7 @@ export function PinPad({ value, onChange, onComplete, length = PIN_LENGTH }: Pro
               key={key}
               accessibilityRole="button"
               accessibilityLabel={key === 'delete' ? 'Delete' : key}
+              disabled={disabled}
               testID={`pin-key-${key}`}
               onPress={() => press(key)}
               style={({ pressed }) => [
@@ -67,7 +69,7 @@ export function PinPad({ value, onChange, onComplete, length = PIN_LENGTH }: Pro
                     key === 'delete' ? 'transparent' : pressed ? colors.surfaceAlt : colors.surface,
                   borderWidth: key === 'delete' ? 0 : 1,
                   borderColor: colors.border,
-                  opacity: pressed ? 0.8 : 1,
+                  opacity: disabled ? 0.4 : pressed ? 0.8 : 1,
                 },
               ]}>
               {key === 'delete' ? (
