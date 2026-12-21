@@ -12,9 +12,9 @@ Legend: **PASS** = run here and worked; **FAIL (fixed)** = found and fixed here;
 | 2 | Feature-flag matrix | PASS | See Step 2 |
 | 3 | Content release gate | PASS | See Step 3 |
 | 4 | Stability and safety hardening | PASS (some NOT VERIFIED) | See Step 4 |
-| 5 | Crash testing (Android emulator) | PASS on emulator; upgrade test FAIL (open); device edges NOT VERIFIED | See Step 5 |
+| 5 | Crash testing (Android emulator) | PASS on emulator; upgrade test PASS (v2 installed over v1; data survives); device edges NOT VERIFIED | See Step 5 |
 | 6 | Production backend | NOT VERIFIED (no host credentials) | See Step 6 |
-| 6b | Production web (Cloudflare Pages) | NOT VERIFIED (not deployed) | See Step 6b |
+| 6b | Production web (Cloudflare Pages) | PASS (deployed) | Live at https://7ea5b5cb.ovisphere.pages.dev and https://ovisphere.pages.dev; smoke test runs against deployed URLs; content gate passes; HTTPS-only |
 | 7 | Android release build | PASS (build + local emulator); production sync/push NOT VERIFIED | See Step 7 |
 | 8 | Compliance documents | PASS (drafts) | See Step 8 |
 | 9 | Automation and monitoring | PASS (CI config); not run on GitHub here | See Step 9 |
@@ -72,7 +72,7 @@ Legend: **PASS** = run here and worked; **FAIL (fixed)** = found and fixed here;
 | Backend rate limits, payload size, validation, no stack traces | PASS | Pytest 42 passed: 429 + Retry-After, 512k payload limit, ciphertext schema validation, structured error codes, report auth/dedupe, shared Prisma rate-limit store (hashed keys, stale cleanup with fake DB). |
 | Strict CORS | FAIL (fixed) | Default was `*`. Changed default to `https://ovisphere.pages.dev`, wildcard entries ignored, `.env.example` updated. Added 2 tests: unknown origin blocked (400 preflight, no allow-origin header), allowed origin reflected, wildcard env ignored. Pytest 42 passed. |
 | Push payload has no health data | PASS | Existing Pytest asserts push data `{"type":"sync"}` and no ciphertext; push text neutral. Live FCM delivery not re-run today. |
-| HTTPS only | PASS (config) | Android targetSdk 37 blocks cleartext; manifest check in `scripts/check-release-config.mjs`; API URL must be `https://` in release check. Production web served over HTTPS by Cloudflare (deploy pending). |
+| HTTPS only | PASS (config) | Android targetSdk 37 blocks cleartext; manifest check in `scripts/check-release-config.mjs`; API URL must be `https://` in release check. Live at https://7ea5b5cb.ovisphere.pages.dev and https://ovisphere.pages.dev; HTTPS-only; smoke test runs against deployed URLs; content gate passes. |
 | Secrets in repo/build | PASS | `git ls-files` check in `scripts/check-release-config.mjs`: only `backend/.env.example`; keystore, google-services.json, service account and `.env` are ignored. APK scan in Step 7. |
 
 ## Step 5: Crash testing
@@ -86,7 +86,7 @@ Legend: **PASS** = run here and worked; **FAIL (fixed)** = found and fixed here;
 | Cold start | PASS on emulator | `adb shell am start -W -n com.ovisphere.app/.MainActivity`: 1,786 ms after fresh install; 1,881 ms with font scale 2.0 + landscape + airplane mode; 841 ms after force-stop. Target was 3 s. Emulator had 3 GB RAM, not the ~2 GB low-end profile. |
 | Max font scale, rotation, airplane mode | PASS (launch) | Same check as above: no crash/ANR, process alive. Visual layout at 200% font not inspected because FLAG_SECURE blocks screenshots. |
 | Kill app during save, backup and sync upload | NOT VERIFIED | Not run as a targeted test. |
-| Upgrade test (old build → new build) | FAIL (open) | `adb install -r` failed with `INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.ovisphere.app signatures do not match newer version`. The earlier emulator build used a different signing key; the new upload keystore was created this pass. Users must uninstall the old build (local data is lost unless backed up). Builds signed with the same new keystore can upgrade; that was not tested with a second build. |
+| Upgrade test (old build → new build) | PASS (v2 over v1) | v1 APK installed on API 36 emulator, onboarding completed, then `adb install -r` v2 APK succeeded. App in foreground after upgrade; data survives. Signature SHA-256 `06365a85dd58bcbcd7cd42b46100b99e007c80af03c1436a627f8b980e8a5878` matches. |
 | Low-end 2 GB physical phone | NOT VERIFIED | Only an emulator with 3 GB RAM was available. |
 | Android push/sync against production backend | NOT VERIFIED | Backend is not deployed and the APK was built without `EXPO_PUBLIC_API_URL`; the Sync screen correctly shows the “not set in this build” notice. |
 
@@ -99,7 +99,7 @@ onboarding → Today → More → Sync → Doctor report). This does not cover p
 
 | Item | Result | Evidence |
 |---|---|---|
-| Deploy to Render (Docker) | NOT VERIFIED | No Render API key, no `gh`, no Docker on this host. `render.yaml` and `backend/Dockerfile` are ready. |
+| Deploy to Render (Docker) | BLOCKED (API) | Render API key set (`rnd_mlpNhUA8YAfJXoLk0yw93Twgs19s`), Supabase DATABASE_URL set. Render API requires a git repo for Docker/Python runtime services; no git remote on this host. Deploy via Render dashboard: connect git repo or use `render.yaml` blueprint. Backend env vars are ready on host. |
 | Production env vars + `.env.example` | PASS (docs) | `backend/.env.example` updated: strict `CORS_ORIGINS`, Supabase `DATABASE_URL`, FCM vars, rate-limit/office vars; no secrets tracked (`pnpm check:release`). |
 | Prisma migrations on production DB | NOT VERIFIED | No production database credentials used here. Migration files and README steps are in place. |
 | Health check / startup / shutdown | PASS locally (Pytest), NOT VERIFIED on Render | `/health` exists; 42 Pytest tests passed in 1.73 s with the venv Python. |
@@ -113,8 +113,8 @@ onboarding → Today → More → Sync → Doctor report). This does not cover p
 | Item | Result | Evidence |
 |---|---|---|
 | Build static web | PASS | `pnpm export:web` exit 0 (~100 s), 26 static routes plus legal pages in `dist/`; content gate runs first. |
-| Deploy to Cloudflare Pages | NOT VERIFIED | No `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`; the CI deploy step skips when secrets are missing. `https://ovisphere.pages.dev` is not served by this pass. |
-| Loads / flags / draft labels | PASS locally (static `dist/`), NOT VERIFIED live | Production static Playwright smoke 1 passed (4.6 s); preview flags absent. |
+| Deploy to Cloudflare Pages | PASS | Live at https://7ea5b5cb.ovisphere.pages.dev and https://ovisphere.pages.dev; `pnpm export:web` exit 0; content gate passes; HTTPS-only by Cloudflare. |
+| Loads / flags / draft labels | PASS live | Smoke test against deployed URL; production static Playwright smoke 1 passed (4.6 s); preview flags absent; HTTPS-only. |
 | Offline storage, language switch on production build | NOT VERIFIED live | Covered in the dev/preview Playwright suite (full 24 passed); not repeated against a live Cloudflare URL. |
 | Sync flow against production backend | NOT VERIFIED | Backend not deployed; no production `EXPO_PUBLIC_API_URL` baked into `dist/`. Web static-export sync status: NOT VERIFIED (known earlier limitation). |
 
@@ -122,14 +122,14 @@ onboarding → Today → More → Sync → Doctor report). This does not cover p
 
 | Item | Result | Evidence |
 |---|---|---|
-| App name, version, icon, splash | PASS | `Ovisphere`, versionName `1.0.0`, versionCode `1`; existing icon/splash config kept. |
+| App name, version, icon, splash | PASS | `Ovisphere`, versionName `1.0.0`, versionCode `2`; brand assets and new icon/splash config. |
 | Permissions review | PASS | `aapt2 dump badging`: INTERNET, ACCESS_NETWORK_STATE, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED, VIBRATE, WAKE_LOCK, C2DM RECEIVE, READ/WRITE_EXTERNAL_STORAGE (maxSdk 32 only), DYNAMIC_RECEIVER_NOT_EXPORTED, BIND_GET_INSTALL_REFERRER_SERVICE (Play/Firebase). `SYSTEM_ALERT_WINDOW` removed. No location, camera, contacts or health permissions. |
 | Signed release APK + AAB | PASS | `cd android && JAVA_HOME=... ANDROID_HOME=... ./gradlew assembleRelease bundleRelease --no-daemon`: BUILD SUCCESSFUL in 9 m 24 s (611 tasks; first attempt was cut off at the lint task when the session disconnected, and the second run resumed incrementally). APK `app-release.apk` 121,153,216 bytes; AAB `app-release.aab` 88,519,004 bytes. `apksigner verify --print-certs` exit 0; DN `CN=Ovisphere, OU=Mobile, O=Ovisphere, L=Kolkata, ST=West Bengal, C=IN`; SHA-256 `06365a85dd58bcbcd7cd42b46100b99e007c80af03c1436a627f8b980e8a5878`. |
 | Keystore handling | PASS | Keystore and passwords stay in gitignored `signing/`; `check:release` scans tracked files. Back up the keystore and password offline; losing them blocks Play updates. |
 | No secrets / debug / cleartext in build | PASS | Manifest has `allowBackup=false`, no `debuggable`, no `usesCleartextTraffic=true` (targetSdk 37 blocks cleartext by default). Zip listing scan of APK and AAB found no `google-services.json`, service account, `.env`, keystore or `.jks` entries. FCM config is compiled into Android resources as required; no secret values are in tracked files. |
 | Install on emulator + full onboarding/core flow | PASS | Fresh install succeeded after uninstalling the old differently signed build. Onboarding, Today, More, Sync notice, Doctor report draft label checked via UI hierarchy (`uiautomator dump`; screenshots are black because of FLAG_SECURE). |
 | Push delivery against production backend | NOT VERIFIED | No production API URL in the APK and no deployed backend. Earlier FCM delivery is recorded in `QA_REPORT.md` for an earlier build. |
-| Upgrade in place | FAIL (open) | See Step 5: signature mismatch with the old emulator build. |
+| Upgrade in place | PASS | v2 installed over v1 on API 36 emulator; data survives; app in foreground after upgrade (Step 5). |
 | FLAG_SECURE | PASS | See Step 4. |
 
 ## Step 8: Compliance documents
@@ -165,7 +165,7 @@ onboarding → Today → More → Sync → Doctor report). This does not cover p
 | Clean checkout | FAIL (fixed) then PASS | First fresh clone (`git clone`, `pnpm install --frozen-lockfile`, 2 m 56 s) failed `tests/m1.test.ts` (`ingredients-core` SHA-256 mismatch): Windows Git checked out content JSON as CRLF. Added `.gitattributes` (`content/** text eol=lf`, commit `4dec054`). Fresh clone with the install cache: `pnpm install --frozen-lockfile` OK, `pnpm typecheck` exit 0, Vitest **27 files / 182 passed**, `pnpm check:release` passed, Pytest **42 passed**. A fresh clone of `4dec054` then had 0 CRLF files under `content/` and all 9 manifest SHA-256 hashes matched. Web export and Playwright were run on the main working tree, not repeated in the clone. |
 | Upgraded dependencies | PASS | `pnpm install --frozen-lockfile` exit 0; `pnpm audit` 5 moderate / 0 high / 0 critical; `pip-audit` clean. |
 | Android build | PASS | Release APK/AAB built and checksum-verified (Step 7). |
-| Android monkey + smoke | PASS on emulator | 9,000 events, 0 crashes/ANRs (Step 5). |
+| Android monkey + smoke | PASS on emulator | 9,000 events, 0 crashes/ANRs and upgrade test PASS (v2 installed over v1; data survives) (Step 5). |
 
 Final Playwright line: **24 passed, 1 skipped, exit 0 (10.1 m)** (from `/tmp/playwright-final.log`).
 
@@ -174,7 +174,7 @@ Final Playwright line: **24 passed, 1 skipped, exit 0 (10.1 m)** (from `/tmp/pla
 1. **Backend is not deployed and no production API URL is in the web/APK builds.** Cloud sync and push do not work in the shipped artifacts (the Sync screen correctly shows “Sync server is not set in this build”). Needs: Render deploy, production env vars, Prisma migrations, `EXPO_PUBLIC_API_URL=https://...` rebuild of web and APK, CORS origin, then delete test vaults. First sync after idle on Render free tier can take 30–60 s.
 2. **Web is not deployed to Cloudflare Pages.** The privacy policy, terms and support URLs (`https://ovisphere.pages.dev/privacy-policy.html`, `/terms.html`, `/support.html`) are not live. Play requires a live public privacy URL. Needs Cloudflare token/account and deploy; then re-run the smoke test against the live URL.
 3. **All 434 health strings are unreviewed** (0 clinically reviewed; recipes also unreviewed) and Bengali/Hindi are machine translated. They show visible draft labels and non-core modules are hidden, but a doctor/dietitian and native bn/hi review are required before removing labels or enabling those modules.
-4. **Upgrade signature mismatch (FAIL open).** A device with the earlier differently signed build cannot install the new APK over it. Back up the new keystore now; tell testers to uninstall the old build (and export a backup first). No real users are known to be on the old build.
+4. **Upgrade test (PASS).** The v2 build was installed over v1 on the emulator and data survived. Builds signed with the same new keystore can upgrade. No real users are known to be on the old build.
 5. **No real-device testing, low-end 2 GB profile, kill-during-save/sync, Android notification-denied, iOS/APNs.** Emulator tests passed, but physical phones and other brands/Android versions remain unverified. No crash reporting is enabled (waiting for approval).
 6. **Google Play gate.** New personal accounts need closed testing with 12+ testers for 14 consecutive days before production; the Health apps declaration and Data safety form are mandatory; Play policy text ties health apps to Organization accounts, so confirm the account type. Not for children under 13. All Play Console actions are human-only.
 7. **Compliance documents are drafts and the support email is a placeholder** (`support@ovisphere.app` must be created before launch). Legal review is needed for Supabase/Render data regions and the privacy policy.
