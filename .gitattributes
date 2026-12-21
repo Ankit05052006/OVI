@@ -1,0 +1,3 @@
+# Content packs are hashed by SHA-256. Keep LF line endings on every platform
+# so the manifest hashes match after a clean checkout.
+content/** text eol=lf
