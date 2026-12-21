@@ -1,4 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
+
+import { withFeatureGate } from '@/components/feature-gate';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
@@ -61,7 +63,7 @@ function downloadHtml(filename: string, html: string) {
   URL.revokeObjectURL(url);
 }
 
-export default function ToolSectionScreen() {
+function ToolSectionScreen() {
   const { section } = useLocalSearchParams<{ section: string }>();
   const t = useT();
   const { colors, language, easyMode } = useTheme();
@@ -462,6 +464,8 @@ export default function ToolSectionScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('moreTools', ToolSectionScreen);
 
 const styles = StyleSheet.create({
   disclaimer: { marginTop: spacing.xs, marginBottom: spacing.md },

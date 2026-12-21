@@ -1,4 +1,6 @@
 import { useState } from 'react';
+
+import { withFeatureGate } from '@/components/feature-gate';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { AppButton } from '@/components/app-button';
@@ -15,7 +17,7 @@ import { useCycleData } from '@/state/cycle-data';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
-export default function BackupScreen() {
+function BackupScreen() {
   const t = useT();
   const { colors, fontFor, easyMode } = useTheme();
   const { cycles, entries, replaceAll } = useCycleData();
@@ -246,6 +248,8 @@ export default function BackupScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('encryptedBackup', BackupScreen);
 
 const styles = StyleSheet.create({
   title: { marginTop: spacing.lg },

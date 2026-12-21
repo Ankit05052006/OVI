@@ -1,4 +1,6 @@
 import { router } from 'expo-router';
+
+import { withFeatureGate } from '@/components/feature-gate';
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
@@ -22,7 +24,7 @@ const ERROR_KEYS: Record<ProfileNameError, TranslationKey> = {
   'bad-id': 'profiles.error.empty',
 };
 
-export default function ProfilesScreen() {
+function ProfilesScreen() {
   const t = useT();
   const { colors, easyMode } = useTheme();
   const { profiles, activeId, addProfile, switchProfile, removeProfile, maxProfiles } = useProfiles();
@@ -148,6 +150,8 @@ export default function ProfilesScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('sharedProfiles', ProfilesScreen);
 
 const styles = StyleSheet.create({
   subtitle: { marginTop: spacing.xs, marginBottom: spacing.md },

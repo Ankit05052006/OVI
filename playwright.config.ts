@@ -15,6 +15,12 @@ export default defineConfig({
     url: 'http://127.0.0.1:8081',
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
-    env: { BROWSER: 'none', CI: '1', EXPO_PUBLIC_API_URL: 'http://127.0.0.1:8081' },
+    env: {
+      BROWSER: 'none',
+      CI: '1',
+      EXPO_PUBLIC_API_URL: 'http://127.0.0.1:8081',
+      // Browser tests cover the full module set. Release builds do not set this.
+      EXPO_PUBLIC_PREVIEW_FEATURES: '1',
+    },
   },
 });

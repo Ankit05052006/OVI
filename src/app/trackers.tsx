@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+
+import { withFeatureGate } from '@/components/feature-gate';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { AppButton } from '@/components/app-button';
@@ -61,7 +63,7 @@ function Chips<T extends number>({
   );
 }
 
-export default function TrackersScreen() {
+function TrackersScreen() {
   const t = useT();
   const { colors, easyMode } = useTheme();
   const [tab, setTab] = useState<Tab>('pcos');
@@ -357,6 +359,8 @@ export default function TrackersScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('lifeTrackers', TrackersScreen);
 
 const styles = StyleSheet.create({
   subtitle: { marginBottom: spacing.md },

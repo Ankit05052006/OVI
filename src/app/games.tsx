@@ -1,4 +1,6 @@
 import { Gamepad2 } from 'lucide-react-native';
+
+import { withFeatureGate } from '@/components/feature-gate';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -23,7 +25,7 @@ import { useSettings } from '@/state/settings';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
-export default function GamesScreen() {
+function GamesScreen() {
   const t = useT();
   const { colors } = useTheme();
   const { settings } = useSettings();
@@ -98,6 +100,8 @@ export default function GamesScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('games', GamesScreen);
 
 const styles = StyleSheet.create({
   subtitle: { marginBottom: spacing.md },

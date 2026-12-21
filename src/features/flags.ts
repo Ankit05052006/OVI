@@ -1,10 +1,26 @@
-// Feature flags for every Ovisphere module. Unfinished modules stay hidden.
+// Feature flags for every Ovisphere module.
+//
+// Production defaults enable ONLY the stable, tested core. Unfinished,
+// untested, unreviewed or voice-dependent modules stay off. A development or
+// test build can enable everything with EXPO_PUBLIC_PREVIEW_FEATURES=1.
+// Never set that variable for a store or web release build.
 
 export type FeatureFlag =
   | 'lifeStage'
+  | 'sharedProfiles'
+  | 'lowLiteracy'
+  | 'pinLock'
+  | 'disguiseMode'
+  | 'encryptedBackup'
+  | 'cloudSync'
+  | 'reminders'
+  | 'doctorReport'
+  | 'learnCards'
+  | 'warningSigns'
+  | 'shareSignal'
+  | 'oviGuide'
   | 'recipeKitchen'
   | 'wellnessGarden'
-  | 'oviGuide'
   | 'dailyLoop'
   | 'weeklyRhythms'
   | 'journeys'
@@ -12,11 +28,9 @@ export type FeatureFlag =
   | 'games'
   | 'dailyQuiz'
   | 'lifeTrackers'
-  | 'disguiseMode'
-  | 'sharedProfiles'
-  | 'lowLiteracy'
   | 'office'
   | 'community'
+  | 'moreTools'
   | 'remedyChecker'
   | 'bazaarCalendar'
   | 'budgetHelper'
@@ -31,40 +45,61 @@ export type FeatureFlag =
   | 'microRoutines';
 
 export const FEATURE_FLAGS: Readonly<Record<FeatureFlag, boolean>> = {
+  // Stable, tested core.
   lifeStage: true,
-  recipeKitchen: true,
-  wellnessGarden: true,
-  oviGuide: true,
-  dailyLoop: true,
-  weeklyRhythms: true,
-  journeys: true,
-  widgets: true,
-  games: true,
-  dailyQuiz: true,
-  lifeTrackers: true,
-  disguiseMode: true,
   sharedProfiles: true,
   lowLiteracy: true,
-  office: true,
-  community: true,
-  remedyChecker: true,
-  bazaarCalendar: true,
-  budgetHelper: true,
-  schemeFinder: true,
-  sakhiSavings: true,
-  healthPassport: true,
-  productGuide: true,
-  mentalWellbeing: true,
-  festivalHelper: true,
-  giftMonth: true,
-  audioLessons: true,
-  microRoutines: true,
+  pinLock: true,
+  encryptedBackup: true,
+  cloudSync: true,
+  reminders: true,
+  doctorReport: true,
+  learnCards: true,
+  warningSigns: true,
+  shareSignal: true,
+  oviGuide: true,
+
+  // Off in production: unreviewed content, unfinished modules, voice on device.
+  disguiseMode: false,
+  recipeKitchen: false,
+  wellnessGarden: false,
+  dailyLoop: false,
+  weeklyRhythms: false,
+  journeys: false,
+  widgets: false,
+  games: false,
+  dailyQuiz: false,
+  lifeTrackers: false,
+  office: false,
+  community: false,
+  moreTools: false,
+  remedyChecker: false,
+  bazaarCalendar: false,
+  budgetHelper: false,
+  schemeFinder: false,
+  sakhiSavings: false,
+  healthPassport: false,
+  productGuide: false,
+  mentalWellbeing: false,
+  festivalHelper: false,
+  giftMonth: false,
+  audioLessons: false,
+  microRoutines: false,
 };
 
 export type FeatureOverrides = Partial<Record<FeatureFlag, boolean>>;
 
+function previewFeaturesEnabled(): boolean {
+  return (
+    typeof process !== 'undefined' &&
+    process.env !== undefined &&
+    process.env.EXPO_PUBLIC_PREVIEW_FEATURES === '1'
+  );
+}
+
 export function isFeatureEnabled(flag: FeatureFlag, overrides?: FeatureOverrides): boolean {
   if (overrides && typeof overrides[flag] === 'boolean') return overrides[flag] as boolean;
+  if (previewFeaturesEnabled()) return true;
   return FEATURE_FLAGS[flag] === true;
 }
 

@@ -2,7 +2,6 @@ name: Checks and deploy
 
 on:
   push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -28,6 +27,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm check:release
       - run: pnpm test
       - run: pnpm export:web
 
@@ -54,12 +55,13 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements-dev.txt
 
-      - run: pip install -r requirements-dev.txt
+      - run: pip install -r requirements-dev.txt pip-audit
+      - run: pip-audit -r requirements.txt
       - run: pytest -q
 
   deploy:
     needs: [checks, backend]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     runs-on: ubuntu-latest
     permissions:
       contents: read

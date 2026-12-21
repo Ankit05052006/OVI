@@ -35,6 +35,7 @@ import { Screen } from '@/components/screen';
 import type { TranslationKey } from '@/i18n';
 import { LANGUAGES } from '@/i18n/languages';
 import { useT } from '@/i18n/use-t';
+import { isFeatureEnabled, type FeatureFlag } from '@/features/flags';
 import { useSettings } from '@/state/settings';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
@@ -57,20 +58,21 @@ const CARE_ITEMS: {
     | '/profiles';
   Icon: typeof TrendingUp;
   testID: string;
+  flag: FeatureFlag;
 }[] = [
-  { key: 'kitchen.open', href: '/kitchen', Icon: ChefHat, testID: 'open-kitchen' },
-  { key: 'games.open', href: '/games', Icon: Gamepad2, testID: 'open-games' },
-  { key: 'trackers.open', href: '/trackers', Icon: HeartPulse, testID: 'open-trackers' },
-  { key: 'planner.open', href: '/planner', Icon: FileText, testID: 'open-planner' },
-  { key: 'tools.open', href: '/tools', Icon: HeartPulse, testID: 'open-tools' },
-  { key: 'office.open', href: '/office', Icon: FileText, testID: 'open-office' },
-  { key: 'community.open', href: '/community', Icon: HeartPulse, testID: 'open-community' },
-  { key: 'profiles.open', href: '/profiles', Icon: Users, testID: 'open-profiles' },
-  { key: 'more.reminders', href: '/reminders', Icon: Bell, testID: 'open-reminders' },
-  { key: 'more.doctorReport', href: '/report', Icon: FileText, testID: 'open-report' },
-  { key: 'more.warningSigns', href: '/warning-signs', Icon: TriangleAlert, testID: 'open-warning-signs' },
-  { key: 'more.shareSignal', href: '/share-signal', Icon: Send, testID: 'open-share-signal' },
-  { key: 'more.learn', href: '/learn', Icon: BookOpen, testID: 'open-learn' },
+  { key: 'kitchen.open', href: '/kitchen', Icon: ChefHat, testID: 'open-kitchen', flag: 'recipeKitchen' },
+  { key: 'games.open', href: '/games', Icon: Gamepad2, testID: 'open-games', flag: 'games' },
+  { key: 'trackers.open', href: '/trackers', Icon: HeartPulse, testID: 'open-trackers', flag: 'lifeTrackers' },
+  { key: 'planner.open', href: '/planner', Icon: FileText, testID: 'open-planner', flag: 'weeklyRhythms' },
+  { key: 'tools.open', href: '/tools', Icon: HeartPulse, testID: 'open-tools', flag: 'moreTools' },
+  { key: 'office.open', href: '/office', Icon: FileText, testID: 'open-office', flag: 'office' },
+  { key: 'community.open', href: '/community', Icon: HeartPulse, testID: 'open-community', flag: 'community' },
+  { key: 'profiles.open', href: '/profiles', Icon: Users, testID: 'open-profiles', flag: 'sharedProfiles' },
+  { key: 'more.reminders', href: '/reminders', Icon: Bell, testID: 'open-reminders', flag: 'reminders' },
+  { key: 'more.doctorReport', href: '/report', Icon: FileText, testID: 'open-report', flag: 'doctorReport' },
+  { key: 'more.warningSigns', href: '/warning-signs', Icon: TriangleAlert, testID: 'open-warning-signs', flag: 'warningSigns' },
+  { key: 'more.shareSignal', href: '/share-signal', Icon: Send, testID: 'open-share-signal', flag: 'shareSignal' },
+  { key: 'more.learn', href: '/learn', Icon: BookOpen, testID: 'open-learn', flag: 'learnCards' },
 ];
 
 type PinSetup = { first: string | null; pin: string; error: string | null };
@@ -158,22 +160,26 @@ export default function MoreScreen() {
             />
           }
         />
-        {separator}
-        <ListRow
-          icon={<EyeOff size={20} color={colors.accent} />}
-          title={t('more.oviQuiet')}
-          body={t('more.oviQuietBody')}
-          right={
-            <Switch
-              accessibilityLabel={t('more.oviQuiet')}
-              testID="ovi-quiet-switch"
-              value={settings.oviQuiet}
-              onValueChange={(value) => update({ oviQuiet: value })}
-              trackColor={{ false: colors.border, true: colors.primary }}
-              thumbColor={colors.surface}
+        {isFeatureEnabled('oviGuide') ? (
+          <>
+            {separator}
+            <ListRow
+              icon={<EyeOff size={20} color={colors.accent} />}
+              title={t('more.oviQuiet')}
+              body={t('more.oviQuietBody')}
+              right={
+                <Switch
+                  accessibilityLabel={t('more.oviQuiet')}
+                  testID="ovi-quiet-switch"
+                  value={settings.oviQuiet}
+                  onValueChange={(value) => update({ oviQuiet: value })}
+                  trackColor={{ false: colors.border, true: colors.primary }}
+                  thumbColor={colors.surface}
+                />
+              }
             />
-          }
-        />
+          </>
+        ) : null}
         {separator}
         <ListRow
           icon={<Languages size={20} color={colors.accent} />}
@@ -227,26 +233,30 @@ export default function MoreScreen() {
               onPress={lock}
               testID="lock-now"
             />
-            {separator}
-            <ListRow
-              icon={<Lock size={20} color={colors.accent} />}
-              title={t('more.disguise')}
-              body={t('more.disguiseBody')}
-              right={
-                <Switch
-                  accessibilityLabel={t('more.disguise')}
-                  testID="disguise-switch"
-                  value={settings.disguiseMode}
-                  onValueChange={(value) => {
-                    if (!value) disableDecoyPin();
-                    else if (settings.decoyPinHash) update({ disguiseMode: true });
-                    else setDecoySetup({ first: null, pin: '', error: null });
-                  }}
-                  trackColor={{ false: colors.border, true: colors.primary }}
-                  thumbColor={colors.surface}
+            {isFeatureEnabled('disguiseMode') ? (
+              <>
+                {separator}
+                <ListRow
+                  icon={<Lock size={20} color={colors.accent} />}
+                  title={t('more.disguise')}
+                  body={t('more.disguiseBody')}
+                  right={
+                    <Switch
+                      accessibilityLabel={t('more.disguise')}
+                      testID="disguise-switch"
+                      value={settings.disguiseMode}
+                      onValueChange={(value) => {
+                        if (!value) disableDecoyPin();
+                        else if (settings.decoyPinHash) update({ disguiseMode: true });
+                        else setDecoySetup({ first: null, pin: '', error: null });
+                      }}
+                      trackColor={{ false: colors.border, true: colors.primary }}
+                      thumbColor={colors.surface}
+                    />
+                  }
                 />
-              }
-            />
+              </>
+            ) : null}
             {separator}
             <ListRow
               icon={<LogOut size={20} color={colors.accent} />}
@@ -264,7 +274,7 @@ export default function MoreScreen() {
         {t('more.sectionCare')}
       </AppText>
       <Card style={styles.group}>
-        {CARE_ITEMS.map(({ key, href, Icon, testID }) => (
+        {CARE_ITEMS.filter((item) => isFeatureEnabled(item.flag)).map(({ key, href, Icon, testID }) => (
           <View key={key}>
             <ListRow
               icon={<Icon size={20} color={colors.accent} />}

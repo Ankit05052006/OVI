@@ -1,4 +1,7 @@
 import { useState } from 'react';
+
+import { DraftNotice } from '@/components/draft-notice';
+import { withFeatureGate } from '@/components/feature-gate';
 import { Platform, StyleSheet } from 'react-native';
 
 import { AppButton } from '@/components/app-button';
@@ -14,7 +17,7 @@ import { useCycleData } from '@/state/cycle-data';
 import { spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
-export default function ReportScreen() {
+function ReportScreen() {
   const t = useT();
   const { colors, language } = useTheme();
   const { cycles, entries } = useCycleData();
@@ -47,6 +50,7 @@ export default function ReportScreen() {
       <AppText variant="body" color="textMuted" style={styles.intro}>
         {t('report.intro')}
       </AppText>
+      <DraftNotice />
 
       <AppText variant="smallStrong" color="primary" style={styles.label}>
         {t('report.preview')}
@@ -77,6 +81,8 @@ export default function ReportScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('doctorReport', ReportScreen);
 
 const styles = StyleSheet.create({
   title: { marginTop: spacing.lg },

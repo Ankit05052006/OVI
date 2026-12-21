@@ -1,10 +1,12 @@
 import { router } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { ArrowLeft } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppButton } from '@/components/app-button';
 import { AppText } from '@/components/app-text';
+import { Card } from '@/components/card';
 import { LifeStageOptions } from '@/components/life-stage-options';
 import { OptionCard } from '@/components/option-card';
 import { PinPad } from '@/components/pin-pad';
@@ -13,6 +15,7 @@ import { OviMark, Wordmark } from '@/components/wordmark';
 import { LANGUAGES } from '@/i18n/languages';
 import { useT } from '@/i18n/use-t';
 import type { DateChoice } from '@/lib/dates';
+import { TERMS_URL } from '@/lib/links';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 import { isValidPin } from '@/lib/pin';
@@ -192,6 +195,23 @@ export default function OnboardingScreen() {
               onPress={() => setUsePin(true)}
             />
           </View>
+          <Card tone="soft">
+            <AppText variant="smallStrong" color="danger">
+              {t('legal.disclaimerTitle')}
+            </AppText>
+            <AppText variant="small" color="textMuted">
+              {t('legal.disclaimerBody')}
+            </AppText>
+            <AppText variant="small" color="textMuted">
+              {t('legal.termsSummary')}
+            </AppText>
+          </Card>
+          <AppButton
+            variant="secondary"
+            label={t('legal.termsLink')}
+            onPress={() => void WebBrowser.openBrowserAsync(TERMS_URL)}
+            testID="onboarding-terms"
+          />
           <AppButton
             label={t('common.continue')}
             onPress={() => setStep(3)}

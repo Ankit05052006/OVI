@@ -15,17 +15,18 @@ import {
   NotoSansDevanagari_600SemiBold,
   NotoSansDevanagari_700Bold,
 } from '@expo-google-fonts/noto-sans-devanagari';
-import { router, Stack, usePathname } from 'expo-router';
+import { router, Stack, usePathname, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import '@/i18n';
+import i18n from '@/i18n';
 import { AppNav, CHROME_ROUTES } from '@/components/app-nav';
 import { DecoyHome } from '@/components/decoy-home';
 import { PinLock } from '@/components/pin-lock';
+import { isFeatureEnabled } from '@/features/flags';
 import { CycleDataProvider } from '@/state/cycle-data';
 import { GardenProvider } from '@/state/garden';
 import { ProfilesProvider } from '@/state/profiles';
@@ -53,7 +54,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   }, [settings.onboarded]);
 
   if (!ready) return null;
-  if (isDecoy && settings.onboarded) return <DecoyHome />;
+  if (isDecoy && settings.onboarded && isFeatureEnabled('disguiseMode')) return <DecoyHome />;
 
   const wide = width >= layout.railBreakpoint;
   const showChrome = settings.onboarded && CHROME_ROUTES.includes(pathname);
@@ -104,6 +105,24 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   );
 }
 
+// Route-level error boundary: one broken screen shows a friendly message and
+// keeps saved data (all data lives in local storage, not in screen state).
+export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
+  return (
+    <View style={styles.boundary}>
+      <Text style={styles.boundaryTitle}>{i18n.t('common.errorTitle')}</Text>
+      <Text style={styles.boundaryBody}>{i18n.t('common.errorBody')}</Text>
+      <Pressable
+        accessibilityRole="button"
+        testID="error-retry"
+        onPress={() => void retry()}
+        style={styles.boundaryButton}>
+        <Text style={styles.boundaryButtonText}>{i18n.t('common.retry')}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
@@ -134,6 +153,25 @@ export default function RootLayout() {
 }
 
 const styles = StyleSheet.create({
+  boundary: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 32,
+    gap: 16,
+    backgroundColor: '#FBF5EE',
+  },
+  boundaryTitle: { fontSize: 24, fontWeight: '700', color: '#2B1B26', textAlign: 'center' },
+  boundaryBody: { fontSize: 18, color: '#5E4C58', textAlign: 'center', lineHeight: 27 },
+  boundaryButton: {
+    marginTop: 8,
+    minHeight: 48,
+    paddingHorizontal: 24,
+    justifyContent: 'center',
+    borderRadius: 999,
+    backgroundColor: '#8C2F55',
+  },
+  boundaryButtonText: { fontSize: 18, fontWeight: '600', color: '#FFFFFF' },
   root: { flex: 1 },
   content: { flex: 1 },
   lockOverlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, zIndex: 20, elevation: 20 },

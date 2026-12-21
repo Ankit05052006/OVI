@@ -1,4 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
+
+import { withFeatureGate } from '@/components/feature-gate';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -38,7 +40,7 @@ function formatTimer(total: number): string {
   return `${minutes}:${String(seconds).padStart(2, '0')}`;
 }
 
-export default function RecipeScreen() {
+function RecipeScreen() {
   const t = useT();
   const { colors, language, easyMode } = useTheme();
   const params = useLocalSearchParams<{ id: string }>();
@@ -265,6 +267,8 @@ export default function RecipeScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('recipeKitchen', RecipeScreen);
 
 const styles = StyleSheet.create({
   card: { gap: spacing.xs, marginBottom: spacing.md, marginTop: spacing.sm },

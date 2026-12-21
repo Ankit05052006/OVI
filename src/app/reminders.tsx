@@ -1,4 +1,6 @@
 import { Bell, CalendarDays } from 'lucide-react-native';
+
+import { withFeatureGate } from '@/components/feature-gate';
 import { useEffect, useMemo, useState } from 'react';
 import { Platform, StyleSheet, Switch, View } from 'react-native';
 
@@ -20,7 +22,7 @@ import { useTheme } from '@/theme/use-theme';
 
 type Message = { kind: 'ok' | 'error'; text: string } | null;
 
-export default function RemindersScreen() {
+function RemindersScreen() {
   const t = useT();
   const { colors, language } = useTheme();
   const { cycles } = useCycleData();
@@ -157,6 +159,8 @@ export default function RemindersScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('reminders', RemindersScreen);
 
 const styles = StyleSheet.create({
   title: { marginTop: spacing.lg },

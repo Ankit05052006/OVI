@@ -37,21 +37,36 @@ const entry: ContentPackEntry = {
 };
 
 describe('feature flags', () => {
-  it('enables finished modules and keeps flags switchable', () => {
-    expect(isFeatureEnabled('recipeKitchen')).toBe(true);
-    expect(isFeatureEnabled('office')).toBe(true);
-    expect(isFeatureEnabled('community')).toBe(true);
-    expect(isFeatureEnabled('sharedProfiles')).toBe(true);
-    expect(enabledFlags()).toContain('recipeKitchen');
-    expect(enabledFlags()).toContain('office');
-    expect(enabledFlags()).toContain('community');
-    expect(enabledFlags()).toContain('sharedProfiles');
-    expect(isFeatureEnabled('community', { community: false })).toBe(false);
+  it('enables only the stable core by default', () => {
+    for (const flag of ['sharedProfiles', 'learnCards', 'warningSigns', 'cloudSync', 'encryptedBackup', 'reminders', 'doctorReport'] as const) {
+      expect(isFeatureEnabled(flag), flag).toBe(true);
+      expect(enabledFlags()).toContain(flag);
+    }
+  });
+
+  it('keeps unfinished, unreviewed and voice modules off in production', () => {
+    for (const flag of ['recipeKitchen', 'office', 'community', 'games', 'lifeTrackers', 'moreTools', 'disguiseMode', 'audioLessons'] as const) {
+      expect(isFeatureEnabled(flag), flag).toBe(false);
+      expect(enabledFlags()).not.toContain(flag);
+    }
   });
 
   it('allows an override for a flag', () => {
     expect(isFeatureEnabled('office', { office: true })).toBe(true);
-    expect(isFeatureEnabled('recipeKitchen', { recipeKitchen: false })).toBe(false);
+    expect(isFeatureEnabled('learnCards', { learnCards: false })).toBe(false);
+  });
+
+  it('enables every module for a preview build only', () => {
+    process.env.EXPO_PUBLIC_PREVIEW_FEATURES = '1';
+    try {
+      expect(isFeatureEnabled('recipeKitchen')).toBe(true);
+      expect(isFeatureEnabled('office')).toBe(true);
+      expect(isFeatureEnabled('audioLessons')).toBe(true);
+      expect(isFeatureEnabled('office', { office: false })).toBe(false);
+    } finally {
+      delete process.env.EXPO_PUBLIC_PREVIEW_FEATURES;
+    }
+    expect(isFeatureEnabled('office')).toBe(false);
   });
 });
 

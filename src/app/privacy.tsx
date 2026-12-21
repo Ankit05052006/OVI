@@ -9,7 +9,7 @@ import { Card } from '@/components/card';
 import { Screen } from '@/components/screen';
 import type { TranslationKey } from '@/i18n';
 import { useT } from '@/i18n/use-t';
-import { PRIVACY_POLICY_URL } from '@/lib/links';
+import { PRIVACY_POLICY_URL, SUPPORT_URL, TERMS_URL } from '@/lib/links';
 import { spacing } from '@/theme/tokens';
 
 const POINTS: TranslationKey[] = ['privacy.point1', 'privacy.point2', 'privacy.point3', 'privacy.point4'];
@@ -35,6 +35,20 @@ export default function PrivacyScreen() {
         label={t('privacy.policyLink')}
         onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_POLICY_URL)}
         testID="open-privacy-policy"
+        style={styles.backButton}
+      />
+      <AppButton
+        variant="secondary"
+        label={t('legal.termsLink')}
+        onPress={() => void WebBrowser.openBrowserAsync(TERMS_URL)}
+        testID="open-terms"
+        style={styles.backButton}
+      />
+      <AppButton
+        variant="secondary"
+        label={t('legal.supportLink')}
+        onPress={() => void WebBrowser.openBrowserAsync(SUPPORT_URL)}
+        testID="open-support"
         style={styles.backButton}
       />
       <AppButton

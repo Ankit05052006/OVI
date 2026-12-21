@@ -1,4 +1,6 @@
 import { router } from 'expo-router';
+
+import { withFeatureGate } from '@/components/feature-gate';
 import { ChevronRight } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -21,7 +23,7 @@ const TOOLS: { section: string; titleKey: TranslationKey; testID: string }[] = [
   { section: 'routines', titleKey: 'tools.routines', testID: 'tool-routines' },
 ];
 
-export default function ToolsHubScreen() {
+function ToolsHubScreen() {
   const t = useT();
   const { colors } = useTheme();
   return (
@@ -56,6 +58,8 @@ export default function ToolsHubScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('moreTools', ToolsHubScreen);
 
 const styles = StyleSheet.create({
   subtitle: { marginTop: spacing.xs, marginBottom: spacing.md },

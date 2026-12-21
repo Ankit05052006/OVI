@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 import i18n from '@/i18n';
 import { pickUnlockMode } from '@/features/disguise/disguise';
+import { isFeatureEnabled } from '@/features/flags';
 import { getActiveProfileId } from '@/lib/active-profile';
 import { createSalt, hashPin, isValidPin, needsPinRehash, verifyPin } from '@/lib/pin';
 import { isPinLockedOut, registerPinFailure } from '@/lib/pin-lockout';
@@ -169,7 +170,12 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       if (!realOk && settings.disguiseMode && settings.decoyPinHash && settings.decoyPinSalt) {
         decoyOk = await verifyPin(pin, settings.decoyPinSalt, settings.decoyPinHash);
       }
-      const mode = pickUnlockMode({ realOk, decoyOk, disguiseMode: settings.disguiseMode });
+      const disguiseAllowed = isFeatureEnabled('disguiseMode');
+      const mode = pickUnlockMode({
+        realOk,
+        decoyOk: decoyOk && disguiseAllowed,
+        disguiseMode: settings.disguiseMode && disguiseAllowed,
+      });
       if (mode === 'none') {
         const next = registerPinFailure(attempt, now);
         setSettings((prev) =>

@@ -53,11 +53,12 @@
       "backgroundColor": "#FBF5EE"
     },
     "extra": {
-      "privacyPolicyUrl": "https://ovisphere.pages.dev/privacy"
+      "privacyPolicyUrl": "https://ovisphere.pages.dev/privacy-policy.html"
     },
     "plugins": [
       "expo-router",
       "./plugins/with-release-signing",
+      "./plugins/with-flag-secure",
       [
         "expo-notifications",
         {

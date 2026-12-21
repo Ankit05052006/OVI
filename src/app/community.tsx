@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+
+import { withFeatureGate } from '@/components/feature-gate';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { AppButton } from '@/components/app-button';
@@ -38,7 +40,7 @@ import { useTheme } from '@/theme/use-theme';
 
 type Tab = 'circles' | 'directory' | 'padbank' | 'asha';
 
-export default function CommunityScreen() {
+function CommunityScreen() {
   const t = useT();
   const { colors, language, easyMode } = useTheme();
   const { settings } = useSettings();
@@ -386,6 +388,8 @@ export default function CommunityScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('community', CommunityScreen);
 
 const styles = StyleSheet.create({
   subtitle: { marginTop: spacing.xs, marginBottom: spacing.md },

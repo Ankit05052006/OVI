@@ -15,7 +15,9 @@ def _env_int(name: str, default: int, minimum: int = 1) -> int:
 @dataclass(frozen=True)
 class Settings:
     database_url: str = ""
-    cors_origins: tuple[str, ...] = ("*",)
+    # No wildcard by default: only the production web origin is allowed unless
+    # CORS_ORIGINS is set explicitly (for example for local development).
+    cors_origins: tuple[str, ...] = ("https://ovisphere.pages.dev",)
     fcm_project_id: str = ""
     fcm_service_account_json: str = ""
     fcm_service_account_file: str = ""
@@ -34,10 +36,14 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> "Settings":
-        origins = os.environ.get("CORS_ORIGINS", "*")
+        origins = os.environ.get("CORS_ORIGINS", "https://ovisphere.pages.dev")
+        parsed_origins = tuple(item.strip() for item in origins.split(",") if item.strip())
+        if "*" in parsed_origins:
+            # A wildcard origin with bearer tokens is not allowed in production.
+            parsed_origins = tuple(origin for origin in parsed_origins if origin != "*")
         return cls(
             database_url=os.environ.get("DATABASE_URL", ""),
-            cors_origins=tuple(item.strip() for item in origins.split(",") if item.strip()) or ("*",),
+            cors_origins=parsed_origins or ("https://ovisphere.pages.dev",),
             fcm_project_id=os.environ.get("FCM_PROJECT_ID", ""),
             fcm_service_account_json=os.environ.get("FCM_SERVICE_ACCOUNT_JSON", ""),
             fcm_service_account_file=os.environ.get("FCM_SERVICE_ACCOUNT_FILE", ""),

@@ -1,4 +1,8 @@
 import { useEffect, useState } from 'react';
+
+import { DraftNotice } from '@/components/draft-notice';
+import { withFeatureGate } from '@/components/feature-gate';
+import { isFeatureEnabled } from '@/features/flags';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
@@ -18,7 +22,7 @@ const CARDS: { id: string; titleKey: TranslationKey; bodyKey: TranslationKey }[]
   { id: 'doctor', titleKey: 'learn.doctor.title', bodyKey: 'learn.doctor.body' },
 ];
 
-export default function LearnScreen() {
+function LearnScreen() {
   const t = useT();
   const { colors, minTap } = useTheme();
   const [openId, setOpenId] = useState<string | null>(null);
@@ -55,6 +59,7 @@ export default function LearnScreen() {
       <AppText variant="body" color="textMuted" style={styles.intro}>
         {t('learn.intro')}
       </AppText>
+      <DraftNotice />
 
       {CARDS.map((card) => {
         const open = openId === card.id;
@@ -79,7 +84,7 @@ export default function LearnScreen() {
                 {open ? t('learn.close') : t('learn.read')}
               </AppText>
             </Pressable>
-            {open ? (
+            {open && isFeatureEnabled('audioLessons') ? (
               <View style={styles.listenRow}>
                 <Pressable
                   testID={`learn-listen-${card.id}`}
@@ -102,6 +107,8 @@ export default function LearnScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('learnCards', LearnScreen);
 
 const styles = StyleSheet.create({
   title: { marginTop: spacing.lg },

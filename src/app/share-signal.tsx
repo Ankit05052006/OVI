@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react';
+
+import { DraftNotice } from '@/components/draft-notice';
+import { withFeatureGate } from '@/components/feature-gate';
 import { Platform, StyleSheet, TextInput, View } from 'react-native';
 
 import { AppButton } from '@/components/app-button';
@@ -29,7 +32,7 @@ function newGrantId(): string {
   return `sig-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 }
 
-export default function ShareSignalScreen() {
+function ShareSignalScreen() {
   const t = useT();
   const { colors, language, fontFor, easyMode } = useTheme();
   const { entries } = useCycleData();
@@ -102,6 +105,7 @@ export default function ShareSignalScreen() {
       <AppText variant="body" color="textMuted" style={styles.intro}>
         {t('signal.intro')}
       </AppText>
+      <DraftNotice />
 
       <Card tone="accent" style={styles.card}>
         <AppText variant="smallStrong" color="onAccentSoft">
@@ -213,6 +217,8 @@ export default function ShareSignalScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('shareSignal', ShareSignalScreen);
 
 const styles = StyleSheet.create({
   title: { marginTop: spacing.lg },

@@ -2,6 +2,8 @@
 
 Your cycle. Your space.
 
+> Release status: see `RELEASE_REPORT.md` (checks, open risks and launch verdicts), `CONTENT_REVIEW.md` (health text review status), `HUMAN_CHECKLIST.md`, `DATA_INVENTORY.md`, `PLAY_CHECKLIST.md` and `ROLLBACK.md`. Production builds enable only the stable core via `src/features/flags.ts`; unfinished modules are hidden with a "Soon" screen. Health text shows a visible draft label until reviewed.
+
 A free, private period and wellbeing app for Android, iOS and web. Built from scratch with the stack in `docs/STACK.md`.
 
 ## Stack (from the project reference image)

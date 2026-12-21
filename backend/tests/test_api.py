@@ -19,6 +19,26 @@ def test_health(client):
     assert response.json() == {"status": "ok"}
 
 
+def test_cors_is_strict_by_default(client):
+    assert "*" not in Settings().cors_origins
+    blocked = client.get("/health", headers={"Origin": "https://evil.example"})
+    assert "access-control-allow-origin" not in blocked.headers
+    preflight = client.options(
+        "/health",
+        headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "GET"},
+    )
+    assert preflight.status_code == 400
+    allowed = client.get("/health", headers={"Origin": "https://ovisphere.pages.dev"})
+    assert allowed.headers.get("access-control-allow-origin") == "https://ovisphere.pages.dev"
+
+
+def test_cors_env_ignores_wildcard(monkeypatch):
+    monkeypatch.setenv("CORS_ORIGINS", "*,https://example.org")
+    assert Settings.from_env().cors_origins == ("https://example.org",)
+    monkeypatch.setenv("CORS_ORIGINS", "*")
+    assert Settings.from_env().cors_origins == ("https://ovisphere.pages.dev",)
+
+
 def test_requires_a_bearer_token(client):
     assert client.post("/v1/sync/register").status_code == 401
     assert client.get("/v1/sync/vault", headers={"Authorization": "Bearer short"}).status_code == 401

@@ -7,7 +7,9 @@ import { AppButton } from '@/components/app-button';
 import { AppText } from '@/components/app-text';
 import { Card } from '@/components/card';
 import { ChoiceChip } from '@/components/choice-chip';
+import { DraftNotice } from '@/components/draft-notice';
 import { OviGuide } from '@/components/ovi-guide';
+import { isFeatureEnabled } from '@/features/flags';
 import { Screen } from '@/components/screen';
 import { OviMark } from '@/components/wordmark';
 import type { TranslationKey } from '@/i18n';
@@ -143,7 +145,7 @@ export default function TodayScreen() {
         </AppText>
       </View>
 
-      <OviGuide messageKey={oviKey} quiet={settings.oviQuiet} />
+      {isFeatureEnabled('oviGuide') ? <OviGuide messageKey={oviKey} quiet={settings.oviQuiet} /> : null}
 
       {error ? (
         <Card style={[styles.card, { backgroundColor: colors.dangerSoft, borderColor: 'transparent' }]}>
@@ -200,7 +202,7 @@ export default function TodayScreen() {
         )}
       </Card>
 
-      {dailyRecipe ? (
+      {isFeatureEnabled('recipeKitchen') && dailyRecipe ? (
         <Card style={styles.card} testID="today-recipe-card">
           <View style={styles.tipHeader}>
             <ChefHat size={20} color={colors.primary} />
@@ -223,6 +225,7 @@ export default function TodayScreen() {
         </Card>
       ) : null}
 
+      {isFeatureEnabled('wellnessGarden') ? (
       <Card style={styles.card} tone="soft" testID="garden-card">
         <AppText variant="heading">{t('today.loopTitle')}</AppText>
         <AppText variant="body" color="textMuted">
@@ -269,6 +272,7 @@ export default function TodayScreen() {
           </AppText>
         ) : null}
       </Card>
+      ) : null}
 
       <CheckInCard
         key={`${todayISO}-${hydrated ? (entries[todayISO]?.updatedAt ?? 'new') : 'loading'}`}
@@ -278,6 +282,7 @@ export default function TodayScreen() {
         onSaved={() => addAction('checkin', todayISO)}
       />
 
+      <DraftNotice />
       <Card tone="accent">
         <View style={styles.tipHeader}>
           <Sparkles size={20} color={colors.onAccentSoft} />

@@ -10,7 +10,7 @@ import { Card } from '@/components/card';
 import { Screen } from '@/components/screen';
 import { OviMark } from '@/components/wordmark';
 import { useT } from '@/i18n/use-t';
-import { PRIVACY_POLICY_URL } from '@/lib/links';
+import { PRIVACY_POLICY_URL, SUPPORT_URL, TERMS_URL } from '@/lib/links';
 import { spacing } from '@/theme/tokens';
 
 export default function AboutScreen() {
@@ -38,11 +38,34 @@ export default function AboutScreen() {
       <Card style={styles.card} tone="soft">
         <AppText variant="body">{t('about.body3')}</AppText>
       </Card>
+      <Card style={styles.card} tone="soft">
+        <AppText variant="smallStrong" color="danger">
+          {t('legal.disclaimerTitle')}
+        </AppText>
+        <AppText variant="body">{t('legal.disclaimerBody')}</AppText>
+        <AppText variant="small" color="textMuted">
+          {t('legal.termsSummary')}
+        </AppText>
+      </Card>
       <AppButton
         variant="secondary"
         label={t('privacy.policyLink')}
         onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_POLICY_URL)}
         testID="about-privacy-policy"
+        style={styles.backButton}
+      />
+      <AppButton
+        variant="secondary"
+        label={t('legal.termsLink')}
+        onPress={() => void WebBrowser.openBrowserAsync(TERMS_URL)}
+        testID="about-terms"
+        style={styles.backButton}
+      />
+      <AppButton
+        variant="secondary"
+        label={t('legal.supportLink')}
+        onPress={() => void WebBrowser.openBrowserAsync(SUPPORT_URL)}
+        testID="about-support"
         style={styles.backButton}
       />
       <AppButton

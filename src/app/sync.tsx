@@ -1,4 +1,6 @@
 import * as Crypto from 'expo-crypto';
+
+import { withFeatureGate } from '@/components/feature-gate';
 import { useState } from 'react';
 import { Platform, StyleSheet, TextInput, View } from 'react-native';
 
@@ -38,7 +40,7 @@ const ERROR_KEYS: Record<SyncErrorCode, TranslationKey> = {
   SERVER: 'sync.serverError',
 };
 
-export default function SyncScreen() {
+function SyncScreen() {
   const t = useT();
   const { colors, fontFor, easyMode } = useTheme();
   const { cycles, entries, replaceAll } = useCycleData();
@@ -271,6 +273,8 @@ export default function SyncScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('cloudSync', SyncScreen);
 
 const styles = StyleSheet.create({
   title: { marginTop: spacing.lg },

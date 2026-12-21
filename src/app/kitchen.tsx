@@ -1,4 +1,6 @@
 import { router } from 'expo-router';
+
+import { withFeatureGate } from '@/components/feature-gate';
 import { ChefHat } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
@@ -138,7 +140,7 @@ function RecipeCard({ recipe }: { recipe: Recipe }) {
   );
 }
 
-export default function KitchenScreen() {
+function KitchenScreen() {
   const t = useT();
   const { colors, language, easyMode } = useTheme();
   const [tab, setTab] = useState<'recipes' | 'pantry'>('recipes');
@@ -309,6 +311,8 @@ export default function KitchenScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('recipeKitchen', KitchenScreen);
 
 const styles = StyleSheet.create({
   subtitle: { marginBottom: spacing.lg },

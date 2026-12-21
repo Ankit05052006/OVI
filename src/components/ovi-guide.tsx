@@ -1,6 +1,7 @@
 import { Volume2 } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { isFeatureEnabled } from '@/features/flags';
 import { useT } from '@/i18n/use-t';
 import type { TranslationKey } from '@/i18n';
 import { spacing, radius } from '@/theme/tokens';
@@ -37,17 +38,19 @@ export function OviGuide({ messageKey, quiet = false, testID = 'ovi-guide' }: Pr
         <AppText variant="body" color="onAccentSoft">
           {text}
         </AppText>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('ovi.listen')}
-          testID={`${testID}-listen`}
-          onPress={() => speak(text, language)}
-          style={[styles.listen, { minHeight: minTap, borderColor: colors.border }]}>
-          <Volume2 size={18} color={colors.onAccentSoft} />
-          <AppText variant="smallStrong" color="onAccentSoft">
-            {t('ovi.listen')}
-          </AppText>
-        </Pressable>
+        {isFeatureEnabled('audioLessons') ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('ovi.listen')}
+            testID={`${testID}-listen`}
+            onPress={() => speak(text, language)}
+            style={[styles.listen, { minHeight: minTap, borderColor: colors.border }]}>
+            <Volume2 size={18} color={colors.onAccentSoft} />
+            <AppText variant="smallStrong" color="onAccentSoft">
+              {t('ovi.listen')}
+            </AppText>
+          </Pressable>
+        ) : null}
       </View>
     </View>
   );

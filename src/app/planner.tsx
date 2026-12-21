@@ -1,4 +1,6 @@
 import { router } from 'expo-router';
+
+import { withFeatureGate } from '@/components/feature-gate';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
@@ -55,7 +57,7 @@ function downloadText(filename: string, text: string, mime: string) {
   return true;
 }
 
-export default function PlannerScreen() {
+function PlannerScreen() {
   const t = useT();
   const { colors, language, easyMode } = useTheme();
   const { settings } = useSettings();
@@ -371,6 +373,8 @@ export default function PlannerScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('weeklyRhythms', PlannerScreen);
 
 const styles = StyleSheet.create({
   subtitle: { marginBottom: spacing.md },

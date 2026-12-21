@@ -1,4 +1,7 @@
 import { useMemo } from 'react';
+
+import { DraftNotice } from '@/components/draft-notice';
+import { withFeatureGate } from '@/components/feature-gate';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
@@ -28,7 +31,7 @@ const FLAG_KEYS: Record<WarningFlag, TranslationKey> = {
   heavyFlow: 'warning.heavyFlow',
 };
 
-export default function WarningSignsScreen() {
+function WarningSignsScreen() {
   const t = useT();
   const { colors } = useTheme();
   const { cycles, entries } = useCycleData();
@@ -47,6 +50,7 @@ export default function WarningSignsScreen() {
       <AppText variant="body" color="textMuted" style={styles.intro}>
         {t('warning.intro')}
       </AppText>
+      <DraftNotice />
 
       {flags.length > 0 ? (
         <Card style={[styles.card, { backgroundColor: colors.dangerSoft, borderColor: 'transparent' }]}>
@@ -90,6 +94,8 @@ export default function WarningSignsScreen() {
     </Screen>
   );
 }
+
+export default withFeatureGate('warningSigns', WarningSignsScreen);
 
 const styles = StyleSheet.create({
   title: { marginTop: spacing.lg },
