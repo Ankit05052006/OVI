@@ -35,9 +35,16 @@ pnpm ios          # Expo Go on iPhone, or macOS simulator
 ```bash
 pnpm typecheck
 pnpm lint                               # ESLint (0 errors, style warnings only)
+pnpm gate:content                       # fails if unreviewed health text is shown without a draft label
+pnpm check:release                      # content gate + release config and secret scan
 pnpm test                               # Vitest logic tests
-pnpm export:web                         # static site in dist/
+pnpm export:web                         # runs the content gate, then builds the static site in dist/
+pnpm preview:web                        # serves dist/ on http://127.0.0.1:8081
 pnpm exec playwright test               # starts the web dev server on 127.0.0.1:8081 by itself
+
+# Production build smoke test (static export, preview flags off):
+pnpm preview:web &
+E2E_PRODUCTION=1 ./node_modules/.bin/playwright test e2e/production-flags.spec.ts --workers=1
 
 # Backend tests (Python 3.11, in backend/)
 cd backend
@@ -46,18 +53,17 @@ cd backend
 
 ## Automatic checks and deploy
 
-`.github/workflows/ci.yml` runs on every pull request and on every push to `main`:
+`.github/workflows/ci.yml` runs on every pull request and on every push to any branch (including `main` and `master`):
 
-1. `pnpm typecheck`, `pnpm test` and `pnpm export:web`
-2. `pnpm exec playwright test` in headless Chromium
-3. `pytest` for the FastAPI backend in `backend/`
-4. On a push to `main` only: upload `dist/` to Cloudflare Pages with project name `ovisphere`
+1. `pnpm typecheck`, `pnpm lint`, `pnpm check:release` (content gate + release config/secret scan), `pnpm test`, `pnpm export:web` and `pnpm exec playwright test` in headless Chromium
+2. Backend job: `pip-audit`, then `pytest` for the FastAPI backend in `backend/`
+3. On a push to `main` or `master` only, when the Cloudflare secrets exist: upload `dist/` to Cloudflare Pages with project name `ovisphere`
 
 To turn on the deploy:
 
 1. Create a free Cloudflare account and a Pages project named `ovisphere` (Direct Upload). One way: `pnpm dlx wrangler pages project create ovisphere --production-branch=main`. `pnpm dlx wrangler login` first to open the browser login. You can also create it in the Cloudflare dashboard under Workers & Pages.
 2. Add two GitHub repository secrets: `CLOUDFLARE_API_TOKEN` (a token with the Cloudflare Pages: Edit permission) and `CLOUDFLARE_ACCOUNT_ID` (shown in the Cloudflare dashboard URL and overview).
-3. Push to `main`. The site is served at `https://ovisphere.pages.dev`.
+3. Push to `main` or `master`. The site is served at `https://ovisphere.pages.dev`.
 
 If the two secrets are missing, the checks still pass and the deploy step is skipped with a notice.
 
@@ -107,6 +113,15 @@ If the two secrets are missing, the checks still pass and the deploy step is ski
 2. Create the tables. Run the SQL files in `backend/prisma/migrations/` in order (`20261217000000_init/migration.sql`, then `20261221000000_community_reports_and_rate_limits/migration.sql`) in the Supabase SQL editor, or run `pnpm dlx prisma migrate deploy` with `DATABASE_URL` set and `backend/prisma/schema.prisma`.
 3. Deploy to Render free: create a Blueprint from `render.yaml`, or a Docker web service with `backend/Dockerfile`, context `.`, health path `/health`. Set `DATABASE_URL`, `CORS_ORIGINS` (your web origin, for example `https://ovisphere.pages.dev`) and, for push, `FCM_PROJECT_ID` and `FCM_SERVICE_ACCOUNT_JSON` (or `FCM_SERVICE_ACCOUNT_FILE`).
 4. Build the web or mobile app with `EXPO_PUBLIC_API_URL=https://your-service.onrender.com`. Without this variable, the Sync screen shows a notice and its buttons are off.
+
+### Production backend notes (free tier, limits, cold start)
+
+- **Render free web service:** 512 MB RAM, 0.1 CPU, sleeps after 15 minutes without traffic, and cold start usually takes about 30–60 seconds. **The first sync request after idle can be slow** (the app should show its busy state; Web/Render may return a gateway error at first). The service spins down monthly after the free hours are used. Upgrade to a paid instance for always-on performance before a large launch.
+- **Supabase free tier:** 500 MB database, shared CPU, pauses after 7 days of no activity. Keep the Prisma schema small (encrypted vault rows and hashed rate-limit counters) and delete stale rate-limit rows (the app does this every minute).
+- **Production environment variables** (never commit real values; see `backend/.env.example`): `DATABASE_URL` (Supabase PostgreSQL with `sslmode=require`), `CORS_ORIGINS` (comma-separated exact origins, default `https://ovisphere.pages.dev`; `*` is ignored), `FCM_PROJECT_ID`, and `FCM_SERVICE_ACCOUNT_JSON` (or `FCM_SERVICE_ACCOUNT_FILE` for local use), optional `MODERATOR_TOKEN`, `OFFICE_K_ANONYMITY=20`, `RATE_LIMIT_ENABLED=1`.
+- **Migrations:** run `prisma migrate deploy --schema prisma/schema.prisma` with the production `DATABASE_URL` before starting the new API. Migrations are in `backend/prisma/migrations/20261217000000_init/` then `20261221000000_community_reports_and_rate_limits/` (or paste those SQL files in the Supabase SQL editor).
+- **Health check:** `GET /health` returns `{"status":"ok"}`; use it as Render's health check path. Start with `uvicorn app.main:app --host 0.0.0.0 --port $PORT` (the Dockerfile does this).
+- **After any test or load run, delete all test vaults and push tokens** (More → Sync → Delete cloud copy, or `DELETE /v1/sync/vault` with each test recovery code) so production starts with zero spaces and zero devices.
 5. For Android push, create a free Firebase project (Spark plan is enough), register an Android app with package name `com.ovisphere.app`, and download `google-services.json` into the project root (it is gitignored). Create a service account with the Firebase Cloud Messaging API role and save its JSON as `backend/firebase-service-account.json` (gitignored). Set `FCM_PROJECT_ID` and `FCM_SERVICE_ACCOUNT_FILE=firebase-service-account.json` in `backend/.env`. Push is Android-only for now.
 
 ### Build the Android release APK
@@ -114,7 +129,7 @@ If the two secrets are missing, the checks still pass and the deploy step is ski
 The Android project is generated with `npx expo prebuild` and is gitignored. To build a release APK locally on Windows:
 
 1. Set `JAVA_HOME` to the Android Studio JBR and `ANDROID_HOME`/`ANDROID_SDK_ROOT` to the Android SDK.
-2. Install the Python package `requests==2.32.5` in `backend/.venv` (used by the backend for FCM calls).
+2. Install the Python packages from `backend/requirements.txt` (`requests==2.33.0` is used for FCM calls) in `backend/.venv`.
 3. Create a private upload keystore. The `signing/` folder is gitignored; do not commit the keystore or its password. For example:
    ```bash
    keytool -genkeypair -v -storetype PKCS12 -keystore signing/ovisphere-upload.jks \
@@ -215,9 +230,12 @@ docs/             stack map, screenshots
 - Cycle insights, FHIR and AI features are later phases. More shows a "Soon" label on Cycle insights.
 - Release builds use a private upload keystore, not the debug keystore. The tracked config plugin `plugins/with-release-signing.js` reads `signing/keystore.properties` or the `OVISPHERE_UPLOAD_*` environment variables. The keystore and password are not in git (`/signing/` is ignored). Version numbers are aligned to `1.0.0`: `package.json`, `app.json`, Android `versionName` 1.0.0 (versionCode 1) and API 1.0.0. The Privacy and About screens link to `https://ovisphere.pages.dev/privacy` (`src/lib/links.ts`, `app.json` `extra.privacyPolicyUrl`). Deploy the current `dist/` to Cloudflare Pages so that page is live. `app.json` sets `allowBackup: false` and blocks `SYSTEM_ALERT_WINDOW`.
 
-## QA snapshot (21 Dec 2026)
+## Release pass snapshot (21 Dec 2026)
 
-- Checks run on this host: `pnpm typecheck` clean, `pnpm lint` 0 errors (84 style warnings), Vitest 176 passed, Pytest 38 passed (after the backend follow-up), Playwright 21 tests passed in the final serial run after the Easy-mode screenshot test fix (`--workers=1`, 5.8 m), and QA smoke 4 passed on 21 Dec (`e2e/qa-smoke.spec.ts --workers=1`, 8.2 m). `pnpm export:web` passed. The signed Android release APK/AAB built on 21 Dec (21m 04s, exit 0): versionName 1.0.0, versionCode 1, APK 121,135,076 bytes, AAB 88,511,481 bytes, v2 signature verified with the upload certificate (SHA-256 `06365a85dd58bcbcd7cd42b46100b99e007c80af03c1436a627f8b980e8a5878`).
-- Fixed in this QA pass: PBKDF2 PIN hashing with legacy upgrade, sync notification tap routing, splash readiness, check-in effect reset, baseline lint errors, stale privacy copy in all three languages, Android backup/overlay permission settings, version alignment to 1.0.0, the privacy-policy link on Privacy and About, release signing with a local upload keystore (not committed), backend rate limits with a shared store (hashed keys and stale-row cleanup), authenticated deduplicated community reports, Office k-anonymity raised to 20 with differencing tests, and PIN attempt lockout. Details and evidence are in `QA_REPORT.md`.
-- Not verified here: physical Android phones, iOS/APNs, live Supabase test database, Docker build, `pip-audit`, FCM delivery on the final APK, real Bengali/Hindi speakers, doctors, accessibility users and legal review. Android monkey testing aborted on an emulator focus ANR; cold start was about 5 s against a 3 s target; open risks include Android monkey/ANR, untested live Postgres rate-limit queries, client-side-only PIN lockout, and report auto-hide that still needs moderator review. The hosted `https://ovisphere.pages.dev/privacy` page returned no response from this host, so deploy the current `dist/` before release. The Play Console Health apps declaration and Data safety form are still not done. See `QA_REPORT.md` for the full risk list and human checklist.
-- Bengali and Hindi text, including the health and warning text, is machine translated and not yet checked by a native speaker or a doctor.
+The launch hardening pass (feature flags, content gate, strict CORS, legal pages, release docs and CI) is recorded in `RELEASE_REPORT.md`, with all counts, commands, open risks and verdicts. Earlier QA evidence is in `QA_REPORT.md`.
+
+- Production web export hides every disabled module, shows "Soon" for their routes and shows draft labels on health text (`e2e/production-flags.spec.ts` passed against `dist/`).
+- The Android release APK was rebuilt on 21 Dec with `FLAG_SECURE` in `MainActivity` and production flags. The release config check (`pnpm check:release`) scans tracked files for secrets and enforces HTTPS API URLs and preview flags off.
+- Compliance drafts: `CONTENT_REVIEW.md` (434 health strings, 0 reviewed yet), `DATA_INVENTORY.md`, `PLAY_CHECKLIST.md`, `HUMAN_CHECKLIST.md` and `ROLLBACK.md`.
+- Fix privacy-policy URL: `https://ovisphere.pages.dev/privacy-policy.html` (deploy `dist/` before release).
+- Not verified here: Cloudflare Pages deploy, Render backend deploy, production migrations and load test, Android monkey/ANR and device tests, live sync/push on the final APK, physical phones, iOS/APNs, Docker build, doctor/dietitian review, native Bengali/Hindi review, accessibility, Play Console submission and closed testing.
