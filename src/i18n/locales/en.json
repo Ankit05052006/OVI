@@ -655,7 +655,7 @@
   "office.copied": "Copied.",
   "office.tips": "Career tips",
   "office.pulseTitle": "Anonymous workplace pulse",
-  "office.pulseBody": "No name, no login, no free text. Answers are only shown for groups of 5 or more.",
+  "office.pulseBody": "No name, no login, no free text. Answers are only shown for groups of 20 or more.",
   "office.orgId": "Workplace code",
   "office.mood": "Mood (1 bad to 5 good)",
   "office.stress": "Stress (1 calm to 5 high)",

@@ -205,11 +205,11 @@ export async function fetchOfficeAggregate(
     if (!response.ok) return 'offline';
     const data = (await response.json()) as Partial<PulseAggregate>;
     if (data.suppressed) {
-      return { suppressed: true, k: Number(data.k) || 5, count: null, avgMood: null, avgStress: null };
+      return { suppressed: true, k: Number(data.k) || 20, count: null, avgMood: null, avgStress: null };
     }
     return {
       suppressed: false,
-      k: Number(data.k) || 5,
+      k: Number(data.k) || 20,
       count: Number(data.count) || 0,
       avgMood: Number(data.avgMood) || 0,
       avgStress: Number(data.avgStress) || 0,

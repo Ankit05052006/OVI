@@ -47,12 +47,26 @@ model OfficeCheckIn {
 
 // Anonymous, pre-moderated community posts. No author id is stored.
 model CommunityPost {
-  id        String   @id @default(cuid())
+  id        String            @id @default(cuid())
   circleId  String
-  text      String   @db.Text
-  status    String   @default("pending")
-  reports   Int      @default(0)
-  createdAt DateTime @default(now())
+  text      String            @db.Text
+  status    String            @default("pending")
+  reports   Int               @default(0)
+  createdAt DateTime          @default(now())
+  reporters CommunityReport[]
 
   @@index([circleId, status])
+}
+
+// One row per reporter and post. reporterHash is a SHA-256 hash of the bearer
+// token, so the same reporter cannot hide a post twice. No raw token is stored.
+model CommunityReport {
+  id           String        @id @default(cuid())
+  postId       String
+  post         CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  reporterHash String
+  createdAt    DateTime      @default(now())
+
+  @@unique([postId, reporterHash])
+  @@index([postId])
 }

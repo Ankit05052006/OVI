@@ -248,12 +248,14 @@ export async function submitCommunityPost(
 
 export async function reportCommunityPost(
   postId: string,
+  token: string,
   baseUrl: string = apiBaseUrl(),
 ): Promise<boolean> {
-  if (!baseUrl) return false;
+  if (!baseUrl || !token) return false;
   try {
     const response = await fetch(`${baseUrl}/v1/community/posts/${encodeURIComponent(postId)}/report`, {
       method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
     });
     return response.ok;
   } catch {

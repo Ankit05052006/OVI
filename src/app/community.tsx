@@ -30,6 +30,7 @@ import {
   type DirectoryKind,
 } from '@/features/community/community';
 import { toISODate } from '@/lib/dates';
+import { getReportToken } from '@/lib/report-token';
 import { secureGetJson, secureSetJson } from '@/lib/secure-store';
 import { useSettings } from '@/state/settings';
 import { radius, spacing } from '@/theme/tokens';
@@ -192,7 +193,9 @@ export default function CommunityScreen() {
                       label={t('community.report')}
                       variant="ghost"
                       onPress={() => {
-                        void reportCommunityPost(post.id);
+                        void getReportToken(settings.syncCode).then((token) =>
+                          reportCommunityPost(post.id, token),
+                        );
                       }}
                     />
                   </View>

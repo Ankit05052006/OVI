@@ -27,7 +27,7 @@ class VaultStore(Protocol):
     async def add_community_post(self, circle_id: str, text: str) -> dict: ...
     async def list_community_posts(self, circle_id: str) -> list[dict]: ...
     async def moderate_community_post(self, post_id: str, action: str) -> dict | None: ...
-    async def report_community_post(self, post_id: str) -> dict | None: ...
+    async def report_community_post(self, post_id: str, reporter_hash: str) -> dict | None: ...
 
 
 def _now() -> datetime:
@@ -42,6 +42,7 @@ class InMemoryStore:
         self._devices: dict[str, dict[str, str]] = {}
         self._office: dict[str, list[tuple[int, int]]] = {}
         self._posts: dict[str, dict] = {}
+        self._reports: dict[str, set[str]] = {}
         self._lock = asyncio.Lock()
 
     async def create_or_get_space(self, auth_hash: str) -> tuple[Space, bool]:
@@ -117,6 +118,7 @@ class InMemoryStore:
                 "createdAt": _now().isoformat(),
             }
             self._posts[post["id"]] = post
+            self._reports[post["id"]] = set()
             return post
 
     async def list_community_posts(self, circle_id: str) -> list[dict]:
@@ -133,15 +135,19 @@ class InMemoryStore:
             post["status"] = "approved" if action == "approve" else "rejected"
             return post
 
-    async def report_community_post(self, post_id: str) -> dict | None:
+    async def report_community_post(self, post_id: str, reporter_hash: str) -> dict | None:
         async with self._lock:
             post = self._posts.get(post_id)
             if post is None:
                 return None
+            seen = self._reports.setdefault(post_id, set())
+            if reporter_hash in seen:
+                return {"id": post_id, "reports": post["reports"], "duplicate": True, "status": post["status"]}
+            seen.add(reporter_hash)
             post["reports"] += 1
             if post["reports"] >= 3:
                 post["status"] = "hidden"
-            return post
+            return {"id": post_id, "reports": post["reports"], "duplicate": False, "status": post["status"]}
 
 
 class PrismaStore:
@@ -258,11 +264,21 @@ class PrismaStore:
         )
         return {"id": post_id, "status": status} if count else None
 
-    async def report_community_post(self, post_id: str) -> dict | None:
+    async def report_community_post(self, post_id: str, reporter_hash: str) -> dict | None:
         row = await self._db.communitypost.find_unique(where={"id": post_id})
         if row is None:
             return None
+        try:
+            await self._db.communityreport.create(data={"postId": post_id, "reporterHash": reporter_hash})
+        except Exception:
+            # A unique (postId, reporterHash) row means this reporter is counted once.
+            duplicate = await self._db.communityreport.find_unique(
+                where={"postId_reporterHash": {"postId": post_id, "reporterHash": reporter_hash}}
+            )
+            if duplicate is not None:
+                return {"id": post_id, "reports": row.reports, "duplicate": True, "status": row.status}
+            raise
         reports = row.reports + 1
         status = "hidden" if reports >= 3 else row.status
         await self._db.communitypost.update_many(where={"id": post_id}, data={"reports": reports, "status": status})
-        return {"id": post_id, "reports": reports}
+        return {"id": post_id, "reports": reports, "duplicate": False, "status": status}

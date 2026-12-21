@@ -1,11 +1,12 @@
 from contextlib import asynccontextmanager
 
-from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Response
+from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import Settings
 from .push import SYNC_BODY, SYNC_TITLE, fcm_sender_from_settings, notify_best_effort
 from .moderation import screen_post_text
+from .ratelimit import RateLimiter
 from .schemas import CommunityPostIn, ModerationIn, OfficeCheckInIn, PushTokenIn, VaultPush
 from .security import require_token, validate_ciphertext
 from .store import PrismaStore
@@ -15,6 +16,29 @@ def create_app(store=None, push_sender=None, settings: Settings | None = None) -
     config = settings or Settings.from_env()
     vault_store = store if store is not None else PrismaStore(config.database_url)
     sender = push_sender if push_sender is not None else fcm_sender_from_settings(config)
+    limiter = RateLimiter(config.rate_limit_window_seconds)
+
+    def request_identity(request: Request) -> str:
+        # The nearest proxy appends the client address as the last X-Forwarded-For entry.
+        forwarded = request.headers.get("x-forwarded-for", "")
+        if forwarded.strip():
+            return forwarded.split(",")[-1].strip()
+        return request.client.host if request.client else "unknown"
+
+    def check_limit(request: Request, bucket: str, limit: int, identity: str | None = None) -> None:
+        who = identity or request_identity(request)
+        allowed, retry_after = limiter.hit(f"{bucket}:{who}", limit)
+        if not allowed:
+            raise HTTPException(
+                status_code=429,
+                detail={"code": "RATE_LIMITED"},
+                headers={"Retry-After": str(retry_after)},
+            )
+
+    def sync_auth(request: Request, authorization: str | None = Header(default=None)) -> str:
+        # Cap bad-token floods by client address before checking the bearer token.
+        check_limit(request, "sync-ip", config.sync_ip_rate_limit)
+        return require_token(authorization)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
@@ -41,7 +65,8 @@ def create_app(store=None, push_sender=None, settings: Settings | None = None) -
         return {"status": "ok"}
 
     @app.post("/v1/sync/register")
-    async def register(auth_hash: str = Depends(require_token)) -> dict:
+    async def register(request: Request, auth_hash: str = Depends(sync_auth)) -> dict:
+        check_limit(request, "sync", config.sync_rate_limit, identity=auth_hash)
         space, created = await vault_store.create_or_get_space(auth_hash)
         return {
             "created": created,
@@ -50,7 +75,8 @@ def create_app(store=None, push_sender=None, settings: Settings | None = None) -
         }
 
     @app.get("/v1/sync/vault")
-    async def pull_vault(auth_hash: str = Depends(require_token)) -> dict:
+    async def pull_vault(request: Request, auth_hash: str = Depends(sync_auth)) -> dict:
+        check_limit(request, "sync", config.sync_rate_limit, identity=auth_hash)
         space = await vault_store.get_space(auth_hash)
         if space is None or space.ciphertext is None:
             raise HTTPException(status_code=404, detail={"code": "NOT_FOUND"})
@@ -62,10 +88,12 @@ def create_app(store=None, push_sender=None, settings: Settings | None = None) -
 
     @app.put("/v1/sync/vault")
     async def push_vault(
+        request: Request,
         payload: VaultPush,
         background: BackgroundTasks,
-        auth_hash: str = Depends(require_token),
+        auth_hash: str = Depends(sync_auth),
     ) -> dict:
+        check_limit(request, "sync", config.sync_rate_limit, identity=auth_hash)
         try:
             validate_ciphertext(payload.ciphertext, config.max_ciphertext_chars)
         except ValueError:
@@ -93,18 +121,21 @@ def create_app(store=None, push_sender=None, settings: Settings | None = None) -
         return {"revision": updated.revision, "updatedAt": updated.updated_at.isoformat()}
 
     @app.delete("/v1/sync/vault", status_code=204)
-    async def delete_vault(auth_hash: str = Depends(require_token)) -> Response:
+    async def delete_vault(request: Request, auth_hash: str = Depends(sync_auth)) -> Response:
+        check_limit(request, "sync", config.sync_rate_limit, identity=auth_hash)
         await vault_store.delete_space(auth_hash)
         return Response(status_code=204)
 
     @app.post("/v1/office/checkins", status_code=201)
-    async def office_checkin(payload: OfficeCheckInIn) -> dict:
+    async def office_checkin(request: Request, payload: OfficeCheckInIn) -> dict:
+        check_limit(request, "office-write", config.office_rate_limit)
         # Anonymous pulse: no token, no IP, no text. Only two numbers are stored.
         await vault_store.add_office_checkin(payload.orgId, payload.mood, payload.stress)
         return {"accepted": True}
 
     @app.get("/v1/office/{org_id}/aggregate")
-    async def office_aggregate(org_id: str) -> dict:
+    async def office_aggregate(request: Request, org_id: str) -> dict:
+        check_limit(request, "office-read", config.office_rate_limit)
         if not org_id or len(org_id) > 40 or not all(c.isalnum() or c == "-" for c in org_id):
             raise HTTPException(status_code=422, detail={"code": "INVALID_ORG"})
         summary = await vault_store.office_aggregate(org_id, config.k_anonymity)
@@ -118,7 +149,8 @@ def create_app(store=None, push_sender=None, settings: Settings | None = None) -
         return 3 <= len(circle_id) <= 40 and all(c.isalnum() or c == "-" for c in circle_id)
 
     @app.post("/v1/community/posts", status_code=201)
-    async def create_community_post(payload: CommunityPostIn) -> dict:
+    async def create_community_post(request: Request, payload: CommunityPostIn) -> dict:
+        check_limit(request, "community-post", config.community_post_rate_limit)
         # The age gate is enforced on the server: this space is for adults 18+ only.
         allowed, reason = screen_post_text(payload.text)
         if not allowed:
@@ -128,18 +160,28 @@ def create_app(store=None, push_sender=None, settings: Settings | None = None) -
         return {"id": post["id"], "status": "pending"}
 
     @app.get("/v1/community/{circle_id}/posts")
-    async def list_community_posts(circle_id: str) -> dict:
+    async def list_community_posts(request: Request, circle_id: str) -> dict:
+        check_limit(request, "community-read", config.community_read_rate_limit)
         if not valid_circle(circle_id):
             raise HTTPException(status_code=422, detail={"code": "INVALID_CIRCLE"})
         posts = await vault_store.list_community_posts(circle_id)
         return {"posts": posts, "preModerated": True}
 
     @app.post("/v1/community/posts/{post_id}/report")
-    async def report_community_post(post_id: str) -> dict:
-        post = await vault_store.report_community_post(post_id)
+    async def report_community_post(
+        request: Request,
+        post_id: str,
+        auth_hash: str = Depends(sync_auth),
+    ) -> dict:
+        check_limit(request, "community-report", config.community_report_rate_limit, identity=auth_hash)
+        post = await vault_store.report_community_post(post_id, auth_hash)
         if post is None:
             raise HTTPException(status_code=404, detail={"code": "NOT_FOUND"})
-        return {"reported": True}
+        return {
+            "reported": True,
+            "duplicate": bool(post.get("duplicate", False)),
+            "reports": int(post.get("reports", 0)),
+        }
 
     @app.post("/v1/community/moderate/{post_id}")
     async def moderate_community_post(
@@ -157,7 +199,8 @@ def create_app(store=None, push_sender=None, settings: Settings | None = None) -
         return {"id": post.get("id", post_id), "status": post["status"]}
 
     @app.put("/v1/sync/push-tokens", status_code=204)
-    async def put_push_token(payload: PushTokenIn, auth_hash: str = Depends(require_token)) -> Response:
+    async def put_push_token(request: Request, payload: PushTokenIn, auth_hash: str = Depends(sync_auth)) -> Response:
+        check_limit(request, "sync", config.sync_rate_limit, identity=auth_hash)
         ok = await vault_store.put_device(auth_hash, payload.token, payload.platform)
         if not ok:
             raise HTTPException(status_code=404, detail={"code": "NOT_REGISTERED"})
