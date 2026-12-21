@@ -162,7 +162,7 @@ onboarding → Today → More → Sync → Doctor report). This does not cover p
 | Web build | PASS | `pnpm export:web` exit 0; 26 routes plus legal pages in `dist/`. |
 | Production web smoke | PASS | `e2e/production-flags.spec.ts` against `dist/`: 1 passed (4.6 s). |
 | Full Playwright suite | PASS | `./node_modules/.bin/playwright test --workers=1`: see the final line below; run on the committed tree with 24 dev tests plus 1 production-only test skipped in dev mode. |
-| Clean-checkout status | PASS (working tree) | `git status` clean after the final commit; checks above were run on this tree. A separate fresh clone with reinstall was NOT run. |
+| Clean checkout | FAIL (fixed) then PASS | First fresh clone (`git clone`, `pnpm install --frozen-lockfile`, 2 m 56 s) failed `tests/m1.test.ts` (`ingredients-core` SHA-256 mismatch): Windows Git checked out content JSON as CRLF. Added `.gitattributes` with `content/** text eol=lf`. Second fresh clone of commit `450c07a` + `.gitattributes`: install OK, `pnpm typecheck` exit 0, Vitest **27 files / 182 passed**, `pnpm check:release` passed, Pytest **42 passed**. Web export and Playwright were run on the main working tree, not repeated in the second clone. |
 | Upgraded dependencies | PASS | `pnpm install --frozen-lockfile` exit 0; `pnpm audit` 5 moderate / 0 high / 0 critical; `pip-audit` clean. |
 | Android build | PASS | Release APK/AAB built and checksum-verified (Step 7). |
 | Android monkey + smoke | PASS on emulator | 9,000 events, 0 crashes/ANRs (Step 5). |
