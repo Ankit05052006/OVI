@@ -48,7 +48,8 @@
     "eslint": "^9.39.5",
     "eslint-config-expo": "~59.0.0",
     "typescript": "~6.0.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "cross-env": "10.1.0"
   },
   "scripts": {
     "start": "expo start",
@@ -58,7 +59,7 @@
     "check:release": "node scripts/check-content-gate.mjs && node scripts/check-release-config.mjs",
     "content:review": "node scripts/check-content-gate.mjs --report",
     "preview:web": "node scripts/serve-dist.mjs",
-    "export:web": "node scripts/check-content-gate.mjs && expo export -p web",
+    "export:web": "node scripts/check-content-gate.mjs && cross-env EXPO_PUBLIC_API_URL=https://ovisphere-api.onrender.com expo export -p web",
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",

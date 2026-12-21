@@ -1,2 +1,5 @@
 minimumReleaseAgeExclude:
   - expo-sqlite@59.0.3
+permissions:
+  expo-sqlite:
+    skills: true
