@@ -14,8 +14,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY backend/app ./app
 COPY backend/prisma ./prisma
-
-RUN python -m prisma generate --schema ./prisma/schema.prisma
+RUN DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/placeholder" \
+    python -m prisma generate --schema ./prisma/schema.prisma
 
 EXPOSE 8000
 
