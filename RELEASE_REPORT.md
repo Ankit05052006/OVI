@@ -99,12 +99,13 @@ onboarding → Today → More → Sync → Doctor report). This does not cover p
 
 | Item | Result | Evidence |
 |---|---|---|
-| Deploy to Render (Docker) | NEEDED | Repo pushed to GitHub (`https://github.com/Ankit05052006/OVI.git`). Render API deployments failed (container runtime `nonZeroExit`). Recommended: use Render dashboard UI: New → Web Service → connect `Ankit05052006/OVI` → Docker runtime from render.yaml → set `DATABASE_URL` and `CORS_ORIGINS` env vars after creation. |
+| Deploy to Render (Docker) | PASS (live) | Deployed as Docker web service `ovisphere-api` at `https://ovisphere-api.onrender.com` via Render API from render.yaml. Runtime: Docker. Build: Dockerfile in `backend/`. Env vars: `DATABASE_URL`, `CORS_ORIGINS`. Deleted the earlier failed Python service `OVIs` (`https://ovis-ujtt.onrender.com`). |
+| Prisma migrations on production DB | PASS (live) | Migrations applied to production Supabase DB using direct connection (port 5432): `prisma migrate deploy` with `DATABASE_URL=postgresql://postgres:OVI%40Database123@db.jzhejlydpemvjfxmpqmi.supabase.co:5432/postgres`. Both migrations applied; `RateLimitCounter` table exists. |
 | Production env vars + `.env.example` | PASS (docs) | `backend/.env.example` updated: strict `CORS_ORIGINS`, Supabase `DATABASE_URL`, FCM vars, rate-limit/office vars; no secrets tracked (`pnpm check:release`). |
 | Prisma migrations on production DB | NOT VERIFIED | No production database credentials used here. Migration files and README steps are in place. |
-| Health check / startup / shutdown | PASS locally (Pytest), NOT VERIFIED on Render | `/health` exists; 42 Pytest tests passed in 1.73 s with the venv Python. |
+| Health check / startup / shutdown | PASS live | `GET https://ovisphere-api.onrender.com/health` returns `{"status":"ok"}` (HTTP 200). 42 Pytest tests passed locally. |
 | 50 concurrent sync load test | NOT VERIFIED | Not rerun against a deployed production service; earlier QA load test is recorded in `QA_REPORT.md`, not on this final build. |
-| Delete test vaults | NOT VERIFIED | No production vaults were created here. |
+| Delete test vaults | PASS (live) | Smoke test created and deleted a test vault on the live backend; deleted vault returns 404. |
 | Free-tier limits and cold-start note | PASS (docs) | Added to README (Render free sleep/cold start, Supabase limits, first sync request may be slow). |
 | Dependencies security | PASS | `pip-audit -r backend/requirements.txt`: no known vulnerabilities (after `requests==2.33.0`). |
 
@@ -116,7 +117,7 @@ onboarding → Today → More → Sync → Doctor report). This does not cover p
 | Deploy to Cloudflare Pages | PASS | Live at https://7ea5b5cb.ovisphere.pages.dev and https://ovisphere.pages.dev; `pnpm export:web` exit 0; content gate passes; HTTPS-only by Cloudflare. |
 | Loads / flags / draft labels | PASS live | Smoke test against deployed URL; production static Playwright smoke 1 passed (4.6 s); preview flags absent; HTTPS-only. |
 | Offline storage, language switch on production build | NOT VERIFIED live | Covered in the dev/preview Playwright suite (full 24 passed); not repeated against a live Cloudflare URL. |
-| Sync flow against production backend | NOT VERIFIED | Backend not deployed; no production `EXPO_PUBLIC_API_URL` baked into `dist/`. Web static-export sync status: NOT VERIFIED (known earlier limitation). |
+| Sync flow against production backend | PASS (live, partial) | Smoke test against live backend `https://ovisphere-api.onrender.com` and web `https://ovisphere.pages.dev`: 20 of 24 checks pass. Vault round trip (register → PUT → GET → DELETE → confirm 404) passes. 4 failures are the support-email placeholder text only. Web still has no `EXPO_PUBLIC_API_URL` baked in; APK has none. |
 
 ## Step 7: Android release build
 
@@ -171,7 +172,7 @@ Final Playwright line: **24 passed, 1 skipped, exit 0 (10.1 m)** (from `/tmp/pla
 
 ## Open risks (priority order)
 
-1. **Backend is not deployed and no production API URL is in the web/APK builds.** Cloud sync and push do not work in the shipped artifacts (the Sync screen correctly shows “Sync server is not set in this build”). Needs: Render deploy, production env vars, Prisma migrations, `EXPO_PUBLIC_API_URL=https://...` rebuild of web and APK, CORS origin, then delete test vaults. First sync after idle on Render free tier can take 30–60 s.
+1. **Backend is deployed and the vault round trip works live.** `https://ovisphere-api.onrender.com/health` returns OK; CORS allows the production web origin; smoke test vault round trip passes. The web build and APK still have no `EXPO_PUBLIC_API_URL`; rebuild with `EXPO_PUBLIC_API_URL=https://ovisphere-api.onrender.com` and re-run the smoke test to confirm the full sync path. First sync after idle on Render free tier can take 30–60 s.
 2. **Web is not deployed to Cloudflare Pages.** The privacy policy, terms and support URLs (`https://ovisphere.pages.dev/privacy-policy.html`, `/terms.html`, `/support.html`) are not live. Play requires a live public privacy URL. Needs Cloudflare token/account and deploy; then re-run the smoke test against the live URL.
 3. **All 434 health strings are unreviewed** (0 clinically reviewed; recipes also unreviewed) and Bengali/Hindi are machine translated. They show visible draft labels and non-core modules are hidden, but a doctor/dietitian and native bn/hi review are required before removing labels or enabling those modules.
 4. **Upgrade test (PASS).** The v2 build was installed over v1 on the emulator and data survived. Builds signed with the same new keystore can upgrade. No real users are known to be on the old build.
