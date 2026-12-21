@@ -88,7 +88,7 @@ Legend: **PASS** = run here and worked; **FAIL (fixed)** = found and fixed here;
 | Kill app during save, backup and sync upload | NOT VERIFIED | Not run as a targeted test. |
 | Upgrade test (old build → new build) | PASS (v2 over v1) | v1 APK installed on API 36 emulator, onboarding completed, then `adb install -r` v2 APK succeeded. App in foreground after upgrade; data survives. Signature SHA-256 `06365a85dd58bcbcd7cd42b46100b99e007c80af03c1436a627f8b980e8a5878` matches. |
 | Low-end 2 GB physical phone | NOT VERIFIED | Only an emulator with 3 GB RAM was available. |
-| Android push/sync against production backend | NOT VERIFIED | Backend is not deployed and the APK was built without `EXPO_PUBLIC_API_URL`; the Sync screen correctly shows the “not set in this build” notice. |
+| Android push/sync against production backend | NOT VERIFIED | Backend is not deployed and the APK was built without `EXPO_PUBLIC_API_URL`; the Sync screen correctly shows the “not set” notice (text trimmed in the web bundle) notice. |
 
 ### Crash-free statement
 

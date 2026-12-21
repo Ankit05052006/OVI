@@ -265,7 +265,7 @@
   "more.sync": "Sync and recovery code",
   "sync.title": "Sync and recovery code",
   "sync.intro": "Keep a private copy of your periods and check-ins in the cloud. Your phone encrypts the data before upload. The server cannot read it.",
-  "sync.noServer": "Sync server is not set in this build. Set EXPO_PUBLIC_API_URL to your API address.",
+  "sync.noServer": "The sync server is not set.",
   "sync.createTitle": "Start sync",
   "sync.createBody": "Create a recovery code. It locks your data and unlocks it on another phone. We never see the code.",
   "sync.create": "Create recovery code and sync",
