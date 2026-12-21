@@ -70,3 +70,13 @@ model CommunityReport {
   @@unique([postId, reporterHash])
   @@index([postId])
 }
+
+// Shared rate-limit counters. One row per bucket key with a fixed window.
+// PostgreSQL stores this, so every API worker shares the same limits.
+model RateLimitCounter {
+  key         String   @id
+  windowStart DateTime @default(now())
+  hits        Int      @default(0)
+
+  @@index([windowStart])
+}

@@ -171,6 +171,10 @@ class PrismaStore:
             await self._db.disconnect()
             self._db = None
 
+    async def query_raw(self, query: str, *args):
+        """Runs raw SQL for shared counters such as rate limits."""
+        return await self._db.query_raw(query, *args)
+
     @staticmethod
     def _to_space(row) -> Space:
         return Space(
