@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { StyleSheet, View } from 'react-native';
 
 import { AppButton } from '@/components/app-button';
@@ -9,11 +10,12 @@ import { Card } from '@/components/card';
 import { Screen } from '@/components/screen';
 import { OviMark } from '@/components/wordmark';
 import { useT } from '@/i18n/use-t';
+import { PRIVACY_POLICY_URL } from '@/lib/links';
 import { spacing } from '@/theme/tokens';
 
 export default function AboutScreen() {
   const t = useT();
-  const version = Constants.expoConfig?.version ?? '0.1.0';
+  const version = Constants.expoConfig?.version ?? '1.0.0';
 
   return (
     <Screen>
@@ -36,6 +38,13 @@ export default function AboutScreen() {
       <Card style={styles.card} tone="soft">
         <AppText variant="body">{t('about.body3')}</AppText>
       </Card>
+      <AppButton
+        variant="secondary"
+        label={t('privacy.policyLink')}
+        onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_POLICY_URL)}
+        testID="about-privacy-policy"
+        style={styles.backButton}
+      />
       <AppButton
         variant="secondary"
         label={t('about.back')}

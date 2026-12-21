@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { StyleSheet } from 'react-native';
 
 import { AppButton } from '@/components/app-button';
@@ -8,6 +9,7 @@ import { Card } from '@/components/card';
 import { Screen } from '@/components/screen';
 import type { TranslationKey } from '@/i18n';
 import { useT } from '@/i18n/use-t';
+import { PRIVACY_POLICY_URL } from '@/lib/links';
 import { spacing } from '@/theme/tokens';
 
 const POINTS: TranslationKey[] = ['privacy.point1', 'privacy.point2', 'privacy.point3', 'privacy.point4'];
@@ -28,6 +30,13 @@ export default function PrivacyScreen() {
           <AppText variant="body">{t(key)}</AppText>
         </Card>
       ))}
+      <AppButton
+        variant="secondary"
+        label={t('privacy.policyLink')}
+        onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_POLICY_URL)}
+        testID="open-privacy-policy"
+        style={styles.backButton}
+      />
       <AppButton
         variant="secondary"
         label={t('privacy.back')}

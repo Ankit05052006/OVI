@@ -129,6 +129,7 @@
   "privacy.point2": "Your notes stay on this phone unless you choose cloud sync. Cloud sync encrypts your data on the phone before upload; the server stores only encrypted text.",
   "privacy.point3": "If you forget your PIN, it cannot be recovered. The data stays locked on this phone.",
   "privacy.point4": "Backups are locked with your passphrase. Cloud sync is optional and uses a recovery code. Deleting the app or clearing browser data removes your notes from this phone unless you keep a backup or a cloud copy.",
+  "privacy.policyLink": "Open the privacy policy online",
   "privacy.back": "Back to More",
   "about.title": "About Ovisphere",
   "about.version": "Version {version}",

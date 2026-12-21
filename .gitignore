@@ -22,6 +22,9 @@ __pycache__/
 test-results/
 playwright-report/
 
+# Release signing secrets: never commit these
+/signing/
+
 # Native
 .kotlin/
 *.orig.*
