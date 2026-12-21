@@ -99,7 +99,7 @@ onboarding → Today → More → Sync → Doctor report). This does not cover p
 
 | Item | Result | Evidence |
 |---|---|---|
-| Deploy to Render (Docker) | BLOCKED (API) | Render API key set (`rnd_mlpNhUA8YAfJXoLk0yw93Twgs19s`), Supabase DATABASE_URL set. Render API requires a git repo for Docker/Python runtime services; no git remote on this host. Deploy via Render dashboard: connect git repo or use `render.yaml` blueprint. Backend env vars are ready on host. |
+| Deploy to Render (Docker) | READY TO DEPLOY | Repo pushed to GitHub (`https://github.com/Ankit05052006/OVI.git`). Render API key set (`rnd_mlpNhUA8YAfJXoLk0yw93Twgs19s`), Supabase DATABASE_URL set. Connect repo in Render dashboard: New → Web Service → Docker runtime from render.yaml. Set env vars: DATABASE_URL, CORS_ORIGINS, FCM vars. |
 | Production env vars + `.env.example` | PASS (docs) | `backend/.env.example` updated: strict `CORS_ORIGINS`, Supabase `DATABASE_URL`, FCM vars, rate-limit/office vars; no secrets tracked (`pnpm check:release`). |
 | Prisma migrations on production DB | NOT VERIFIED | No production database credentials used here. Migration files and README steps are in place. |
 | Health check / startup / shutdown | PASS locally (Pytest), NOT VERIFIED on Render | `/health` exists; 42 Pytest tests passed in 1.73 s with the venv Python. |
