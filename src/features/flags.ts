@@ -58,6 +58,9 @@ export const FEATURE_FLAGS: Readonly<Record<FeatureFlag, boolean>> = {
   warningSigns: true,
   shareSignal: true,
   oviGuide: true,
+  // Games are offline and non-clinical, so they ship on. Health text inside
+  // them still shows the draft label until a reviewer checks it.
+  games: true,
 
   // Off in production: unreviewed content, unfinished modules, voice on device.
   disguiseMode: false,
@@ -67,7 +70,6 @@ export const FEATURE_FLAGS: Readonly<Record<FeatureFlag, boolean>> = {
   weeklyRhythms: false,
   journeys: false,
   widgets: false,
-  games: false,
   dailyQuiz: false,
   lifeTrackers: false,
   office: false,

@@ -10,8 +10,10 @@ import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 import { MYTH_ITEMS, QUIZ_QUESTIONS, type QuizQuestion } from './content';
 import {
+  ALPONA_SIZE,
   buildMemoryDeck,
   formatClock,
+  paintAlpona,
   pickDailyQuestions,
   scoreQuiz,
   type MemoryCard,
@@ -319,21 +321,63 @@ export function MythBuster({ todayISO, onExit }: GameProps) {
   );
 }
 
-const ALPONA_COLORS = ['', '#8C2F55', '#1E7A70', '#D98E04', '#6B4FA0'];
+const ALPONA_COLORS = ['', '#8C2F55', '#D9485F', '#E08A1E', '#1E8A70', '#3F6BD9', '#7A4FC4'];
+const ALPONA_TOTAL = ALPONA_SIZE * ALPONA_SIZE;
+
+function emptyAlpona(): number[] {
+  return Array.from({ length: ALPONA_TOTAL }, () => 0);
+}
+
+function restoreAlpona(input: unknown): number[] | null {
+  if (!input || typeof input !== 'object') return null;
+  const raw = (input as { cells?: unknown }).cells;
+  if (!Array.isArray(raw)) return null;
+  return Array.from({ length: ALPONA_TOTAL }, (_, i) => {
+    const value = raw[i];
+    return typeof value === 'number' && value >= 0 && value < ALPONA_COLORS.length ? value : 0;
+  });
+}
 
 export function Alpona({ onExit }: GameProps) {
   const t = useT();
   const { colors } = useTheme();
-  const [cells, setCells] = useState<number[]>(() => Array.from({ length: 25 }, () => 0));
+  const [cells, setCells] = useState<number[]>(emptyAlpona);
+  const [color, setColor] = useState(1);
+  const [mirror, setMirror] = useState(true);
+  const [history, setHistory] = useState<number[][]>([]);
   const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    import('@/lib/secure-store')
+      .then(({ secureGetJson }) => secureGetJson<{ cells?: number[] }>('ovisphere.alpona.v1'))
+      .then((stored) => {
+        const restored = restoreAlpona(stored);
+        if (active && restored) setCells(restored);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const tap = (index: number) => {
     setSaved(false);
-    setCells((prev) => {
-      const next = [...prev];
-      next[index] = (next[index] + 1) % ALPONA_COLORS.length;
-      return next;
-    });
+    setHistory((prev) => [...prev.slice(-29), cells]);
+    setCells(paintAlpona(cells, index, color, { mirror, size: ALPONA_SIZE }));
+  };
+
+  const undo = () => {
+    if (history.length === 0) return;
+    setSaved(false);
+    setCells(history[history.length - 1]);
+    setHistory(history.slice(0, -1));
+  };
+
+  const clear = () => {
+    setSaved(false);
+    setHistory((prev) => [...prev.slice(-29), cells]);
+    setCells(emptyAlpona());
   };
 
   const save = async () => {
@@ -346,11 +390,47 @@ export function Alpona({ onExit }: GameProps) {
     setSaved(true);
   };
 
+  const painted = cells.filter((value) => value !== 0).length;
+
   return (
     <Card style={styles.card} testID="alpona-game">
       <AppText variant="body" color="textMuted">
         {t('games.alponaHint')}
       </AppText>
+      <AppText variant="smallStrong" color="primary">
+        {t('games.alponaColors')}
+      </AppText>
+      <View style={styles.row} accessibilityRole="radiogroup">
+        {ALPONA_COLORS.map((swatch, i) => {
+          const selected = color === i;
+          return (
+            <Pressable
+              key={i}
+              testID={`alpona-color-${i}`}
+              accessibilityRole="radio"
+              accessibilityState={{ selected }}
+              accessibilityLabel={i === 0 ? t('games.alponaErase') : `${t('games.alponaColors')} ${i}`}
+              onPress={() => {
+                setColor(i);
+                setSaved(false);
+              }}
+              style={[
+                styles.alponaSwatch,
+                {
+                  backgroundColor: i === 0 ? colors.surfaceAlt : swatch,
+                  borderColor: selected ? colors.text : colors.border,
+                  borderWidth: selected ? 3 : 1.5,
+                },
+              ]}>
+              {i === 0 ? (
+                <AppText variant="smallStrong" color="textMuted">
+                  ×
+                </AppText>
+              ) : null}
+            </Pressable>
+          );
+        })}
+      </View>
       <View style={styles.alponaGrid}>
         {cells.map((value, index) => (
           <Pressable
@@ -359,27 +439,40 @@ export function Alpona({ onExit }: GameProps) {
             accessibilityRole="button"
             accessibilityLabel={`${t('games.alpona')} ${index + 1}`}
             onPress={() => tap(index)}
-            style={[
+            style={({ pressed }) => [
               styles.alponaCell,
               {
                 backgroundColor: value === 0 ? colors.surfaceAlt : ALPONA_COLORS[value],
-                borderColor: colors.border,
-                borderRadius: 24,
+                borderColor: pressed ? colors.primary : colors.border,
+                opacity: pressed ? 0.75 : 1,
               },
             ]}
           />
         ))}
       </View>
+      <AppText variant="small" color="textMuted" center testID="alpona-painted">
+        {t('games.alponaPainted', { count: painted, total: ALPONA_TOTAL })}
+      </AppText>
       <View style={styles.row}>
         <AppButton
-          testID="alpona-clear"
-          label={t('games.alponaClear')}
-          variant="secondary"
+          testID="alpona-mirror"
+          label={mirror ? t('games.alponaMirrorOn') : t('games.alponaMirrorOff')}
+          variant={mirror ? 'primary' : 'secondary'}
           onPress={() => {
-            setCells(Array.from({ length: 25 }, () => 0));
+            setMirror((m) => !m);
             setSaved(false);
           }}
         />
+        <AppButton
+          testID="alpona-undo"
+          label={t('games.alponaUndo')}
+          variant="secondary"
+          disabled={history.length === 0}
+          onPress={undo}
+        />
+      </View>
+      <View style={styles.row}>
+        <AppButton testID="alpona-clear" label={t('games.alponaClear')} variant="secondary" onPress={clear} />
         <AppButton testID="alpona-save" label={t('games.alponaSave')} onPress={() => void save()} />
       </View>
       {saved ? (
@@ -579,8 +672,22 @@ export const gameViewStyles = StyleSheet.create({
     justifyContent: 'center',
   },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  alponaGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
-  alponaCell: { width: 52, height: 52, borderWidth: 1.5 },
+  alponaGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    justifyContent: 'center',
+    maxWidth: ALPONA_SIZE * 42 + (ALPONA_SIZE - 1) * 6,
+    alignSelf: 'center',
+  },
+  alponaCell: { width: 42, height: 42, borderWidth: 1.5, borderRadius: 21 },
+  alponaSwatch: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   memoryGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
   memoryCard: {
     width: '30%',

@@ -1,6 +1,6 @@
 {
   "schema": "ovisphere.health-text-review.v1",
-  "updated_on": "2026-12-21",
+  "updated_on": "2026-12-22",
   "policy": "Every health string starts as needs_review=true. A doctor or native speaker must set reviewed_by, reviewed_on and needs_review=false before the draft label and feature flags are removed.",
   "strings": {
     "checkin.cramps": {
@@ -1155,7 +1155,97 @@
         "reviewed_on": null
       }
     },
+    "games.alponaColors": {
+      "surface": "games",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "games.alponaErase": {
+      "surface": "games",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
     "games.alponaHint": {
+      "surface": "games",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "games.alponaMirrorOff": {
+      "surface": "games",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "games.alponaMirrorOn": {
+      "surface": "games",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "games.alponaPainted": {
       "surface": "games",
       "en": {
         "needs_review": true,
@@ -1192,6 +1282,24 @@
       }
     },
     "games.alponaSaved": {
+      "surface": "games",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "games.alponaUndo": {
       "surface": "games",
       "en": {
         "needs_review": true,
@@ -1858,6 +1966,60 @@
       }
     },
     "games.title": {
+      "surface": "games",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "games.todayBody": {
+      "surface": "games",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "games.todayCta": {
+      "surface": "games",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "games.todayTitle": {
       "surface": "games",
       "en": {
         "needs_review": true,

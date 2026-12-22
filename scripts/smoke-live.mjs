@@ -58,7 +58,15 @@ async function webChecks() {
   const home = await get(`${WEB}/`);
   const homeText = await home.text();
   check(home.status === 200, `GET / -> ${home.status}`);
-  check(/Ovisphere/i.test(homeText), 'Home page contains Ovisphere');
+  // The Expo web export is a client-rendered single-page app, so the raw
+  // index.html is an empty shell. Check the brand in the linked JS bundles.
+  const scriptSrcs = [...homeText.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]);
+  let bundleText = '';
+  for (const src of scriptSrcs) {
+    const res = await get(new URL(src, `${WEB}/`).toString());
+    if (res.status === 200) bundleText += await res.text();
+  }
+  check(scriptSrcs.length > 0 && /Ovisphere/i.test(bundleText), 'Home page bundle contains Ovisphere');
 
   const pages = [
     ['/privacy-policy.html', /privacy/i],

@@ -155,3 +155,38 @@ export function formatClock(totalSeconds: number): string {
   const seconds = safe % 60;
   return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 }
+
+export const ALPONA_SIZE = 7;
+
+export type AlponaOptions = { mirror?: boolean; size?: number };
+
+/** Cell indices changed by one tap. With mirror on, the tap blooms across all four sides. */
+export function alponaTargets(index: number, size = ALPONA_SIZE, mirror = true): number[] {
+  const total = size * size;
+  if (!Number.isInteger(index) || index < 0 || index >= total) return [];
+  if (!mirror) return [index];
+  const row = Math.floor(index / size);
+  const col = index % size;
+  const mirrored = new Set<number>([
+    row * size + col,
+    row * size + (size - 1 - col),
+    (size - 1 - row) * size + col,
+    (size - 1 - row) * size + (size - 1 - col),
+  ]);
+  return [...mirrored].sort((a, b) => a - b);
+}
+
+/** Paint one cell (and its mirror cells). Colour 0 erases a cell back to empty. */
+export function paintAlpona(
+  cells: ReadonlyArray<number>,
+  index: number,
+  color: number,
+  options: AlponaOptions = {},
+): number[] {
+  const size = options.size ?? ALPONA_SIZE;
+  const next = [...cells];
+  for (const target of alponaTargets(index, size, options.mirror ?? true)) {
+    if (target < next.length) next[target] = color;
+  }
+  return next;
+}

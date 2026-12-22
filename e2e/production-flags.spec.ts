@@ -35,21 +35,28 @@ test('production build hides unfinished modules and labels draft health text', a
 
   // Core Today screen: no recipe card, no garden card, draft notice present.
   await expect(page.getByTestId('draft-label')).toBeVisible();
-  await expect(page.getByTestId('today-recipe-card')).toHaveCount(0);
+        await expect(page.getByTestId('today-recipe-card')).toHaveCount(0);
   await expect(page.getByTestId('garden-card')).toHaveCount(0);
+  await expect(page.getByTestId('today-games-card')).toBeVisible();
   await expect(page.getByTestId('checkin-save')).toBeVisible();
 
-  // More shows the stable core and hides unfinished entries.
+  // More shows the stable core, games, and hides unfinished entries.
   await page.goto('/more');
-  for (const id of ['open-learn', 'open-report', 'open-warning-signs', 'open-share-signal', 'open-reminders', 'open-backup', 'open-sync', 'open-privacy', 'open-about', 'open-profiles']) {
+  for (const id of ['open-learn', 'open-report', 'open-warning-signs', 'open-share-signal', 'open-reminders', 'open-games', 'open-backup', 'open-sync', 'open-privacy', 'open-about', 'open-profiles']) {
     await expect(page.getByTestId(id), id).toBeVisible();
   }
-  for (const id of ['open-kitchen', 'open-games', 'open-trackers', 'open-planner', 'open-tools', 'open-office', 'open-community', 'disguise-switch']) {
+  for (const id of ['open-kitchen', 'open-trackers', 'open-planner', 'open-tools', 'open-office', 'open-community', 'disguise-switch']) {
     await expect(page.getByTestId(id), id).toHaveCount(0);
   }
 
+  // Games are on in production and still show the draft label.
+  await page.goto('/games');
+  await expect(page.getByText('Games for you')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId('draft-label')).toBeVisible();
+  await expect(page.getByTestId('game-alpona')).toBeVisible();
+
   // Disabled module routes are not reachable: they show Soon.
-  for (const route of ['/games', '/community', '/office', '/kitchen', '/trackers', '/planner', '/tools', '/tool/remedies', '/recipe/wb-shukto']) {
+  for (const route of ['/community', '/office', '/kitchen', '/trackers', '/planner', '/tools', '/tool/remedies', '/recipe/wb-shukto']) {
     await page.goto(route);
     await expect(page.getByTestId('coming-soon'), route).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('This part is not ready for release yet.'), route).toBeVisible();

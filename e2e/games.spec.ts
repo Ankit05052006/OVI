@@ -64,10 +64,19 @@ test('games: one for each age group, daily quiz and garden reward', async ({ pag
   await page.screenshot({ path: 'docs/screenshots/29-focus-break.png' });
   await backToGames(page);
 
-  // Alpona Designer (Homemakers).
+  // Alpona Designer (Homemakers): mirror painting, colour pick, undo and save.
   await page.getByTestId('game-alpona').click();
+  await expect(page.getByTestId('alpona-mirror')).toContainText('Mirror: on');
+  await page.getByTestId('alpona-color-2').click();
   await page.getByTestId('alpona-cell-0').click();
-  await page.getByTestId('alpona-cell-6').click();
+  await expect(page.getByTestId('alpona-painted')).toContainText('4 of 49');
+  await page.getByTestId('alpona-undo').click();
+  await expect(page.getByTestId('alpona-painted')).toContainText('0 of 49');
+  await page.getByTestId('alpona-cell-0').click();
+  await page.getByTestId('alpona-cell-24').click();
+  await expect(page.getByTestId('alpona-painted')).toContainText('5 of 49');
+  await page.getByTestId('alpona-mirror').click();
+  await expect(page.getByTestId('alpona-mirror')).toContainText('Mirror: off');
   await page.getByTestId('alpona-save').click();
   await expect(page.getByTestId('alpona-saved')).toBeVisible();
   await page.screenshot({ path: 'docs/screenshots/30-alpona.png' });

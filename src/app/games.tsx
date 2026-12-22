@@ -1,4 +1,4 @@
-import { Gamepad2 } from 'lucide-react-native';
+import { BookOpen, Gamepad2, LayoutGrid, Lightbulb, MessageCircle, Palette, Sparkles, Timer } from 'lucide-react-native';
 
 import { withFeatureGate } from '@/components/feature-gate';
 import { useState } from 'react';
@@ -7,6 +7,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/app-text';
 import { BackRow } from '@/components/back-row';
 import { Card } from '@/components/card';
+import { DraftNotice } from '@/components/draft-notice';
 import { Screen } from '@/components/screen';
 import type { TranslationKey } from '@/i18n';
 import { useT } from '@/i18n/use-t';
@@ -24,6 +25,16 @@ import { toISODate } from '@/lib/dates';
 import { useSettings } from '@/state/settings';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
+
+const GAME_ICONS: Record<GameId, typeof Gamepad2> = {
+  'daily-quiz': Sparkles,
+  'myth-buster': Lightbulb,
+  'focus-sprint': Timer,
+  alpona: Palette,
+  'memory-match': LayoutGrid,
+  'word-play': BookOpen,
+  proverb: MessageCircle,
+};
 
 function GamesScreen() {
   const t = useT();
@@ -48,6 +59,7 @@ function GamesScreen() {
           {t('games.disclaimer')}
         </AppText>
       </Card>
+      <DraftNotice />
 
       {game ? (
         <>
@@ -69,7 +81,9 @@ function GamesScreen() {
           <AppText variant="smallStrong" color="primary" style={styles.section}>
             {t('games.forYou')}
           </AppText>
-          {games.map((item) => (
+          {games.map((item) => {
+            const Icon = GAME_ICONS[item.id] ?? Gamepad2;
+            return (
             <Pressable
               key={item.id}
               testID={item.testID}
@@ -80,7 +94,7 @@ function GamesScreen() {
               <Card style={styles.gameCard}>
                 <View style={styles.gameRow}>
                   <View style={[styles.iconBox, { backgroundColor: colors.accentSoft }]}>
-                    <Gamepad2 size={22} color={colors.onAccentSoft} />
+                    <Icon size={22} color={colors.onAccentSoft} />
                   </View>
                   <View style={styles.flex}>
                     <AppText variant="bodyStrong">{t(item.titleKey as TranslationKey)}</AppText>
@@ -94,7 +108,8 @@ function GamesScreen() {
                 </View>
               </Card>
             </Pressable>
-          ))}
+            );
+          })}
         </>
       )}
     </Screen>

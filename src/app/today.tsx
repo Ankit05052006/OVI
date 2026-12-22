@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Check, ChefHat, Lock, Sparkles } from 'lucide-react-native';
+import { Check, ChefHat, Gamepad2, Lock, Sparkles } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
@@ -281,6 +281,25 @@ export default function TodayScreen() {
         hydrated={hydrated}
         onSaved={() => addAction('checkin', todayISO)}
       />
+
+      {isFeatureEnabled('games') ? (
+        <Card style={styles.card} tone="soft" testID="today-games-card">
+          <View style={styles.tipHeader}>
+            <Gamepad2 size={20} color={colors.primary} />
+            <AppText variant="smallStrong" color="primary">
+              {t('games.todayTitle')}
+            </AppText>
+          </View>
+          <AppText variant="body" color="textMuted">
+            {t('games.todayBody')}
+          </AppText>
+          <AppButton
+            label={t('games.todayCta')}
+            testID="today-games-open"
+            onPress={() => router.push('/games')}
+          />
+        </Card>
+      ) : null}
 
       <DraftNotice />
       <Card tone="accent">

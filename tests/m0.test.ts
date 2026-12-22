@@ -38,14 +38,14 @@ const entry: ContentPackEntry = {
 
 describe('feature flags', () => {
   it('enables only the stable core by default', () => {
-    for (const flag of ['sharedProfiles', 'learnCards', 'warningSigns', 'cloudSync', 'encryptedBackup', 'reminders', 'doctorReport'] as const) {
+    for (const flag of ['sharedProfiles', 'learnCards', 'warningSigns', 'cloudSync', 'encryptedBackup', 'reminders', 'doctorReport', 'games'] as const) {
       expect(isFeatureEnabled(flag), flag).toBe(true);
       expect(enabledFlags()).toContain(flag);
     }
   });
 
   it('keeps unfinished, unreviewed and voice modules off in production', () => {
-    for (const flag of ['recipeKitchen', 'office', 'community', 'games', 'lifeTrackers', 'moreTools', 'disguiseMode', 'audioLessons'] as const) {
+    for (const flag of ['recipeKitchen', 'office', 'community', 'lifeTrackers', 'moreTools', 'disguiseMode', 'audioLessons'] as const) {
       expect(isFeatureEnabled(flag), flag).toBe(false);
       expect(enabledFlags()).not.toContain(flag);
     }
