@@ -6,6 +6,7 @@ import * as Notifications from 'expo-notifications';
 import { fromISODate } from './dates';
 import {
   parseReminderTime,
+  scheduledDailyTimes,
   type ReminderContent,
   type ReminderPermission,
   type ReminderPlan,
@@ -37,14 +38,21 @@ export async function applyReminders(plan: ReminderPlan, content: ReminderConten
   await Notifications.cancelAllScheduledNotificationsAsync();
   if ((await getReminderPermission()) !== 'granted') return;
 
-  const { hours, minutes } = parseReminderTime(plan.time);
-
   if (plan.dailyEnabled) {
-    await Notifications.scheduleNotificationAsync({
-      content: { title: content.dailyTitle, body: content.dailyBody },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: hours, minute: minutes },
-    });
+    for (const time of scheduledDailyTimes(plan)) {
+      const slot = parseReminderTime(time);
+      await Notifications.scheduleNotificationAsync({
+        content: { title: content.dailyTitle, body: content.dailyBody },
+        trigger: {
+          type: Notifications.SchedulableTriggerInputTypes.DAILY,
+          hour: slot.hours,
+          minute: slot.minutes,
+        },
+      });
+    }
   }
+
+  const { hours, minutes } = parseReminderTime(plan.time);
 
   if (plan.periodDateISO) {
     const at = fromISODate(plan.periodDateISO);

@@ -2217,6 +2217,42 @@
         "reviewed_on": null
       }
     },
+    "kitchen.cooked": {
+      "surface": "kitchen",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "kitchen.cookedSaved": {
+      "surface": "kitchen",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
     "kitchen.diet.egg": {
       "surface": "kitchen",
       "en": {

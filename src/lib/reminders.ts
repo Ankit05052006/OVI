@@ -5,6 +5,7 @@ import { fromISODate } from './dates';
 import {
   nextReminderAt,
   parseReminderTime,
+  scheduledDailyTimes,
   type ReminderContent,
   type ReminderPlan,
 } from './reminders-core';
@@ -44,13 +45,15 @@ export async function applyReminders(plan: ReminderPlan, content: ReminderConten
   };
 
   if (plan.dailyEnabled) {
-    const scheduleDaily = () => {
-      scheduleAt(nextReminderAt(new Date(), plan.time).getTime(), () => {
-        new Notification(content.dailyTitle, { body: content.dailyBody });
-        scheduleDaily();
-      });
-    };
-    scheduleDaily();
+    for (const time of scheduledDailyTimes(plan)) {
+      const scheduleDaily = () => {
+        scheduleAt(nextReminderAt(new Date(), time).getTime(), () => {
+          new Notification(content.dailyTitle, { body: content.dailyBody });
+          scheduleDaily();
+        });
+      };
+      scheduleDaily();
+    }
   }
 
   if (plan.periodDateISO) {

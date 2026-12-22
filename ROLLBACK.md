@@ -4,7 +4,7 @@ Last updated: 21 December 2026.
 
 ## 1. Disable a feature with a flag
 
-1. Edit `src/features/flags.ts`: set the feature flag to `false`. This hides the entry in More and makes the route show the "Soon" screen.
+1. Edit `src/config/flags.ts`: set the feature flag to `false`. This hides the entry in More and makes the route show the "Soon" screen.
 2. Run checks and rebuild:
    ```bash
    pnpm typecheck && pnpm check:release && pnpm test

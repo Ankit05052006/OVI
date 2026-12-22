@@ -19,6 +19,7 @@ export const LIFE_STAGE_OPTIONS: LifeStageOption[] = [
   { code: 'mother', titleKey: 'onboarding.lifeMother' },
   { code: 'midlife', titleKey: 'onboarding.lifeMidlife' },
   { code: 'senior', titleKey: 'onboarding.lifeSenior' },
+  { code: 'village', titleKey: 'onboarding.lifeVillage' },
   { code: 'none', titleKey: 'onboarding.lifeNone', extra: 'onboarding.lifeNoneNote' },
 ];
 

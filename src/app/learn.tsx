@@ -10,6 +10,8 @@ import { BackRow } from '@/components/back-row';
 import { Screen } from '@/components/screen';
 import type { TranslationKey } from '@/i18n';
 import { useT } from '@/i18n/use-t';
+import { toISODate } from '@/lib/dates';
+import { useGarden } from '@/state/garden';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
@@ -25,6 +27,7 @@ const CARDS: { id: string; titleKey: TranslationKey; bodyKey: TranslationKey }[]
 function LearnScreen() {
   const t = useT();
   const { colors, minTap } = useTheme();
+  const { addAction } = useGarden();
   const [openId, setOpenId] = useState<string | null>(null);
   const [speaking, setSpeaking] = useState<string | null>(null);
 
@@ -72,7 +75,10 @@ function LearnScreen() {
               accessibilityLabel={t(card.titleKey)}
               accessibilityState={{ expanded: open }}
               testID={`learn-card-${card.id}`}
-              onPress={() => setOpenId(open ? null : card.id)}
+              onPress={() => {
+                if (!open) addAction('learn', toISODate(new Date()));
+                setOpenId(open ? null : card.id);
+              }}
               style={({ pressed }) => [{ opacity: pressed ? 0.85 : 1, gap: spacing.sm }]}>
               <AppText variant="heading">{t(card.titleKey)}</AppText>
               {open ? (

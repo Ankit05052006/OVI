@@ -72,6 +72,8 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
           <Stack.Screen name="index" />
           <Stack.Screen name="onboarding" options={{ animation: 'fade' }} />
           <Stack.Screen name="today" options={{ animation: 'fade' }} />
+          <Stack.Screen name="explore" options={{ animation: 'fade' }} />
+          <Stack.Screen name="garden" />
           <Stack.Screen name="calendar" options={{ animation: 'fade' }} />
           <Stack.Screen name="more" options={{ animation: 'fade' }} />
           <Stack.Screen name="kitchen" />

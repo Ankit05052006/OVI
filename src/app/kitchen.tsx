@@ -9,6 +9,7 @@ import { AppText } from '@/components/app-text';
 import { BackRow } from '@/components/back-row';
 import { Card } from '@/components/card';
 import { ChoiceChip } from '@/components/choice-chip';
+import { DraftNotice } from '@/components/draft-notice';
 import { Screen } from '@/components/screen';
 import type { TranslationKey } from '@/i18n';
 import { useT } from '@/i18n/use-t';
@@ -195,6 +196,7 @@ function KitchenScreen() {
           {t('kitchen.disclaimer')}
         </AppText>
       </Card>
+      <DraftNotice />
 
       {tab === 'recipes' ? (
         <>

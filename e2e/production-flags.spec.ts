@@ -33,30 +33,42 @@ test('production build hides unfinished modules and labels draft health text', a
   });
   await onboard(page);
 
-  // Core Today screen: no recipe card, no garden card, draft notice present.
+    // Today: the M1 loop is on (recipe card, garden nudge, daily quiz, My Time) with the draft label.
   await expect(page.getByTestId('draft-label')).toBeVisible();
-        await expect(page.getByTestId('today-recipe-card')).toHaveCount(0);
-  await expect(page.getByTestId('garden-card')).toHaveCount(0);
-  await expect(page.getByTestId('today-games-card')).toBeVisible();
+  await expect(page.getByTestId('today-recipe-card')).toBeVisible();
+  await expect(page.getByTestId('garden-card')).toBeVisible();
+  await expect(page.getByTestId('loop-card-quiz')).toBeVisible();
+  await expect(page.getByTestId('mytime-card')).toBeVisible();
+  await expect(page.getByTestId('winddown-card')).toBeVisible();
   await expect(page.getByTestId('checkin-save')).toBeVisible();
 
-  // More shows the stable core, games, and hides unfinished entries.
+  // Explore hub is a tab and lists the M1 modules.
+  await expect(page.getByTestId('tab-explore')).toBeVisible();
+  await page.getByTestId('tab-explore').click();
+  await expect(page.getByTestId('explore-garden')).toBeVisible();
+  await expect(page.getByTestId('explore-kitchen')).toBeVisible();
+  await expect(page.getByTestId('explore-games')).toBeVisible();
+
+  // More shows the stable core, games and kitchen, and hides the unreviewed extras.
   await page.goto('/more');
-  for (const id of ['open-learn', 'open-report', 'open-warning-signs', 'open-share-signal', 'open-reminders', 'open-games', 'open-backup', 'open-sync', 'open-privacy', 'open-about', 'open-profiles']) {
+  for (const id of ['open-learn', 'open-report', 'open-warning-signs', 'open-share-signal', 'open-reminders', 'open-games', 'open-kitchen', 'open-backup', 'open-sync', 'open-privacy', 'open-about', 'open-profiles']) {
     await expect(page.getByTestId(id), id).toBeVisible();
   }
-  for (const id of ['open-kitchen', 'open-trackers', 'open-planner', 'open-tools', 'open-office', 'open-community', 'disguise-switch']) {
+  for (const id of ['open-trackers', 'open-planner', 'open-tools', 'open-office', 'open-community', 'disguise-switch']) {
     await expect(page.getByTestId(id), id).toHaveCount(0);
   }
 
-  // Games are on in production and still show the draft label.
+  // Games and Recipe Kitchen are on in production and still show the draft label.
   await page.goto('/games');
   await expect(page.getByText('Games for you')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId('draft-label')).toBeVisible();
-  await expect(page.getByTestId('game-alpona')).toBeVisible();
+  await expect(page.getByTestId('game-daily-quiz')).toBeVisible();
+  await page.goto('/kitchen');
+  await expect(page.getByTestId('kitchen-results')).toContainText('120 recipes', { timeout: 30_000 });
+  await expect(page.getByTestId('draft-label')).toBeVisible();
 
   // Disabled module routes are not reachable: they show Soon.
-  for (const route of ['/community', '/office', '/kitchen', '/trackers', '/planner', '/tools', '/tool/remedies', '/recipe/wb-shukto']) {
+  for (const route of ['/community', '/office', '/trackers', '/planner', '/tools', '/tool/remedies']) {
     await page.goto(route);
     await expect(page.getByTestId('coming-soon'), route).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('This part is not ready for release yet.'), route).toBeVisible();

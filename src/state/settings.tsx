@@ -110,6 +110,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         pinFailures: 0,
         pinLockedUntil: null,
         easyMode: prev.easyMode || lifeStage.includes('senior'),
+        // Village / low-literacy profiles start with big buttons and simpler screens.
+        lowLiteracy: prev.lowLiteracy || lifeStage.includes('village'),
       }),
     );
     setUnlocked(true);

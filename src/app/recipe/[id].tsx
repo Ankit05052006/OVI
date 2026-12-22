@@ -8,6 +8,7 @@ import { AppButton } from '@/components/app-button';
 import { AppText } from '@/components/app-text';
 import { BackRow } from '@/components/back-row';
 import { Card } from '@/components/card';
+import { DraftNotice } from '@/components/draft-notice';
 import { Screen } from '@/components/screen';
 import type { TranslationKey } from '@/i18n';
 import { useT } from '@/i18n/use-t';
@@ -15,6 +16,8 @@ import { isCommunityDraft } from '@/i18n/meta';
 import { findRecipe, ingredientName } from '@/features/kitchen/data';
 import { localize } from '@/features/kitchen/filters';
 import { describeMeasure } from '@/features/kitchen/units';
+import { toISODate } from '@/lib/dates';
+import { useGarden } from '@/state/garden';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
@@ -50,6 +53,8 @@ function RecipeScreen() {
   const [stepIndex, setStepIndex] = useState(0);
   const [timerLeft, setTimerLeft] = useState<number | null>(null);
   const [timerRunning, setTimerRunning] = useState(false);
+  const [cookedNote, setCookedNote] = useState<string | null>(null);
+  const { addAction } = useGarden();
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const step = recipe?.steps[stepIndex];
@@ -218,6 +223,7 @@ function RecipeScreen() {
           {t('kitchen.disclaimer')}
         </AppText>
       </Card>
+      <DraftNotice />
 
       <AppButton
         testID="recipe-cook-mode"
@@ -225,6 +231,21 @@ function RecipeScreen() {
         onPress={startCookMode}
         style={styles.mt}
       />
+      <AppButton
+        testID="recipe-cooked"
+        label={t('kitchen.cooked')}
+        variant="secondary"
+        onPress={() => {
+          const reward = addAction('recipe', toISODate(new Date()));
+          setCookedNote(reward.awarded > 0 ? t('kitchen.cookedSaved') : t('garden.done'));
+        }}
+        style={styles.mb}
+      />
+      {cookedNote ? (
+        <AppText variant="smallStrong" color="primary" testID="recipe-cooked-note" style={styles.mb}>
+          {cookedNote}
+        </AppText>
+      ) : null}
 
       <Card style={styles.card}>
         <AppText variant="heading">{t('kitchen.ingredients')}</AppText>
@@ -273,6 +294,7 @@ export default withFeatureGate('recipeKitchen', RecipeScreen);
 const styles = StyleSheet.create({
   card: { gap: spacing.xs, marginBottom: spacing.md, marginTop: spacing.sm },
   mt: { marginTop: spacing.md, marginBottom: spacing.md },
+  mb: { marginBottom: spacing.md },
   tagRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: spacing.sm },
   tag: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.pill },
   metaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md, marginTop: spacing.sm },

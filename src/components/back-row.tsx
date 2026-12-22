@@ -7,7 +7,7 @@ import { spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 import { AppText } from './app-text';
 
-export function BackRow({ fallbackHref = '/more' }: { fallbackHref?: '/more' | '/kitchen' }) {
+export function BackRow({ fallbackHref = '/more' }: { fallbackHref?: '/more' | '/kitchen' | '/today' | '/explore' | '/garden' }) {
   const t = useT();
   const { colors, minTap } = useTheme();
   return (

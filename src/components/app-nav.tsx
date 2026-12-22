@@ -1,5 +1,5 @@
 import { router, usePathname } from 'expo-router';
-import { CalendarDays, Lock, Menu, Sun } from 'lucide-react-native';
+import { CalendarDays, Compass, Lock, Menu, Sun } from 'lucide-react-native';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -10,10 +10,11 @@ import { useTheme } from '@/theme/use-theme';
 import { AppText } from './app-text';
 import { OviMark } from './wordmark';
 
-type NavHref = '/today' | '/calendar' | '/more';
+type NavHref = '/today' | '/explore' | '/calendar' | '/more';
 
 export const NAV_TABS: { href: NavHref; labelKey: TranslationKey; Icon: typeof Sun }[] = [
   { href: '/today', labelKey: 'tabs.today', Icon: Sun },
+  { href: '/explore', labelKey: 'tabs.explore', Icon: Compass },
   { href: '/calendar', labelKey: 'tabs.calendar', Icon: CalendarDays },
   { href: '/more', labelKey: 'tabs.more', Icon: Menu },
 ];

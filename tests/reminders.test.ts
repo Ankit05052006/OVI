@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildReminderPlan, isReminderTime, nextReminderAt, parseReminderTime } from '../src/lib/reminders-core';
+import {
+  buildReminderPlan,
+  clampDailyTimes,
+  isReminderTime,
+  nextReminderAt,
+  notificationsOn,
+  parseReminderTime,
+  scheduledDailyTimes,
+} from '../src/lib/reminders-core';
 import type { Prediction } from '../src/lib/prediction';
 
 const learning: Prediction = { status: 'learning', periodsLogged: 1, periodsNeeded: 2 };
@@ -43,7 +51,31 @@ describe('reminder plan', () => {
       prediction: ready,
       todayISO: '2026-12-17',
     });
-    expect(plan).toEqual({ dailyEnabled: true, time: '18:00', periodDateISO: '2027-01-12' });
+    expect(plan).toEqual({ dailyEnabled: true, time: '18:00', times: ['18:00'], periodDateISO: '2027-01-12' });
+  });
+
+  it('keeps the daily reminder budget at 3 notifications or fewer', () => {
+    expect(clampDailyTimes(['18:00', '18:00', 'bad', '09:00', '12:00', '20:00'])).toEqual([
+      '09:00',
+      '12:00',
+      '18:00',
+    ]);
+    const plan = buildReminderPlan({
+      remindersEnabled: true,
+      reminderTime: '09:00',
+      reminderTimes: ['09:00', '13:00', '20:00'],
+      periodReminderEnabled: true,
+      prediction: ready,
+      todayISO: '2026-12-17',
+    });
+    expect(plan.times).toEqual(['09:00', '13:00', '20:00']);
+    // On a normal day all 3 slots fire. On the heads-up day the last slot is held for it.
+    expect(notificationsOn(plan, '2026-12-20')).toHaveLength(3);
+    const headsUpDay = notificationsOn(plan, '2027-01-12');
+    expect(headsUpDay).toHaveLength(3);
+    expect(headsUpDay.filter((n) => n.kind === 'period')).toHaveLength(1);
+    expect(scheduledDailyTimes(plan)).toEqual(['09:00', '13:00']);
+    expect(scheduledDailyTimes({ times: ['09:00', '13:00', '20:00'], periodDateISO: null })).toHaveLength(3);
   });
 
   it('skips the period heads-up without a prediction or when it is too late', () => {

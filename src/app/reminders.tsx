@@ -14,7 +14,7 @@ import { useT } from '@/i18n/use-t';
 import { toISODate } from '@/lib/dates';
 import { predictNextPeriod } from '@/lib/prediction';
 import { applyReminders, askReminderPermission } from '@/lib/reminders';
-import { REMINDER_TIMES, buildReminderPlan } from '@/lib/reminders-core';
+import { MAX_DAILY_NOTIFICATIONS, REMINDER_TIMES, buildReminderPlan, clampDailyTimes } from '@/lib/reminders-core';
 import { useCycleData } from '@/state/cycle-data';
 import { useSettings } from '@/state/settings';
 import { spacing } from '@/theme/tokens';
@@ -34,10 +34,25 @@ function RemindersScreen() {
   const plan = buildReminderPlan({
     remindersEnabled: settings.remindersEnabled,
     reminderTime: settings.reminderTime,
+    reminderTimes: settings.reminderTimes,
     periodReminderEnabled: settings.periodReminderEnabled,
     prediction,
     todayISO,
   });
+
+  const toggleTime = (time: string) => {
+    const current = settings.reminderTimes;
+    let next: string[];
+    if (current.includes(time)) {
+      if (current.length === 1) return;
+      next = current.filter((item) => item !== time);
+    } else {
+      if (current.length >= MAX_DAILY_NOTIFICATIONS) return;
+      next = clampDailyTimes([...current, time]);
+    }
+    update({ reminderTimes: next, reminderTime: next[0] });
+    changed();
+  };
 
   useEffect(() => {
     const content = {
@@ -49,7 +64,7 @@ function RemindersScreen() {
     applyReminders(plan, content).catch(() => {});
     // The plan fields and the language are the real inputs. `t` is recreated on each render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plan.dailyEnabled, plan.time, plan.periodDateISO, language]);
+  }, [plan.dailyEnabled, plan.times.join(','), plan.periodDateISO, language]);
 
   const askPermission = async (): Promise<boolean> => {
     const ok = await askReminderPermission();
@@ -102,7 +117,7 @@ function RemindersScreen() {
           }
         />
         <AppText variant="smallStrong" color="primary" style={styles.label}>
-          {t('reminders.time')}
+          {t('reminders.times')}
         </AppText>
         <View style={styles.chips}>
           {REMINDER_TIMES.map((time) => (
@@ -110,14 +125,14 @@ function RemindersScreen() {
               key={time}
               testID={`reminder-time-${time}`}
               label={time}
-              selected={settings.reminderTime === time}
-              onPress={() => {
-                update({ reminderTime: time });
-                changed();
-              }}
+              selected={settings.reminderTimes.includes(time)}
+              onPress={() => toggleTime(time)}
             />
           ))}
         </View>
+        <AppText variant="small" color="textMuted" testID="reminders-budget-note">
+          {t('reminders.budgetNote')}
+        </AppText>
       </Card>
 
       <Card style={styles.card}>

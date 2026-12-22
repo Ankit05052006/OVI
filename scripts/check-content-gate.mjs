@@ -75,10 +75,10 @@ function readText(relativePath) {
 }
 
 function productionFlags(errors) {
-  const source = readText('src/features/flags.ts');
+  const source = readText('src/config/flags.ts');
   const block = source.match(/export const FEATURE_FLAGS[\s\S]*?=\s*\{([\s\S]*?)\};/);
   if (!block) {
-    fail(errors, 'Cannot read FEATURE_FLAGS from src/features/flags.ts');
+    fail(errors, 'Cannot read FEATURE_FLAGS from src/config/flags.ts');
     return {};
   }
   const flags = {};
@@ -217,7 +217,7 @@ function writeReport(healthKeys, entries, locales) {
     '## Option chosen for unreviewed text',
     '',
     '1. Screens kept in the production core (Today, Learn, Warning signs, Doctor report, Share a signal) show English text plus a visible draft label: "Draft: not yet reviewed. This health text has not been checked by a doctor or a native speaker. Consider talking to a doctor." The label is translated for Bengali and Hindi, so the screen states that the translation is not yet reviewed.',
-    '2. Screens that depend on unreviewed health content and are not in the stable core (Recipe Kitchen, Trackers, Tools, Games, Office, Community, Disguise mode recipes) are hidden behind feature flags (`src/features/flags.ts`) in production. Opening their routes shows "Soon".',
+    '2. Screens that depend on unreviewed health content are either shown with the draft label (Today, Learn, Recipe Kitchen, Games) or hidden behind feature flags (`src/config/flags.ts`) in production (Trackers, Tools, Office, Community, Disguise mode recipes). Opening a hidden route shows "Soon". Development and demo builds turn every flag on.',
     '3. A doctor/dietitian and native Bengali and Hindi speakers must review each string and update `content/health-text.json` with `reviewed_by`, `reviewed_on` and `needs_review: false` before the draft label and flags are removed.',
     '',
     '## Wording rules checked by the gate',
@@ -249,7 +249,7 @@ function writeReport(healthKeys, entries, locales) {
     '|---|---|---|---|---|---|---|---|---|',
   ];
   const flags = {};
-  const source = readText('src/features/flags.ts');
+  const source = readText('src/config/flags.ts');
   const block = source.match(/export const FEATURE_FLAGS[\s\S]*?=\s*\{([\s\S]*?)\};/);
   for (const match of block[1].matchAll(/^\s*(\w+):\s*(true|false),?/gm)) flags[match[1]] = match[2] === 'true';
   const cell = (info) =>

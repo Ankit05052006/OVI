@@ -1,7 +1,6 @@
 import { Volume2 } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { isFeatureEnabled } from '@/features/flags';
 import { useT } from '@/i18n/use-t';
 import type { TranslationKey } from '@/i18n';
 import { spacing, radius } from '@/theme/tokens';
@@ -15,10 +14,19 @@ type Props = {
   testID?: string;
 };
 
+function speechSynth(): SpeechSynthesis | null {
+  if (typeof globalThis === 'undefined') return null;
+  return (globalThis as { speechSynthesis?: SpeechSynthesis }).speechSynthesis ?? null;
+}
+
+/** True when this device has a text-to-speech engine (web browsers on web). */
+export function canSpeak(): boolean {
+  return Boolean(speechSynth()) && typeof SpeechSynthesisUtterance !== 'undefined';
+}
+
 function speak(text: string, language: string) {
-  if (typeof globalThis === 'undefined') return;
-  const synth = (globalThis as { speechSynthesis?: SpeechSynthesis }).speechSynthesis;
-  if (!synth) return;
+  const synth = speechSynth();
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return;
   synth.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = language === 'bn' ? 'bn-IN' : language === 'hi' ? 'hi-IN' : 'en-IN';
@@ -38,7 +46,7 @@ export function OviGuide({ messageKey, quiet = false, testID = 'ovi-guide' }: Pr
         <AppText variant="body" color="onAccentSoft">
           {text}
         </AppText>
-        {isFeatureEnabled('audioLessons') ? (
+        {canSpeak() ? (
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('ovi.listen')}

@@ -18,6 +18,7 @@ export const ALL_LIFE_STAGES: ReadonlyArray<LifeStage> = [
   'mother',
   'midlife',
   'senior',
+  'village',
 ];
 
 export const GAMES: ReadonlyArray<GameDef> = [
@@ -80,9 +81,12 @@ export const GAMES: ReadonlyArray<GameDef> = [
 ];
 
 /** Shows games that fit at least one selected life stage. No stage means all games. */
+/** Low-literacy and village players can open every game: icons, big taps and audio help. */
 export function gamesForLifeStage(stages: ReadonlyArray<LifeStage>): GameDef[] {
   if (stages.length === 0) return [...GAMES];
-  return GAMES.filter((game) => stages.some((stage) => game.lifeStages.includes(stage)));
+  return GAMES.filter((game) =>
+    stages.some((stage) => stage === 'village' || game.lifeStages.includes(stage)),
+  );
 }
 
 export function findGame(id: string): GameDef | undefined {

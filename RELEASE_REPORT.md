@@ -39,21 +39,21 @@ Legend: **PASS** = run here and worked; **FAIL (fixed)** = found and fixed here;
 
 ## Step 2: Feature-flag matrix
 
-- Single flag file: `src/features/flags.ts`.
+- Single flag file: `src/config/flags.ts` (re-exported by `src/features/flags.ts`). Development and demo builds (`__DEV__`, `EXPO_PUBLIC_PREVIEW_FEATURES=1`, `EXPO_PUBLIC_DEMO=1`) turn every flag on.
 - Production defaults: **on** = `lifeStage`, `sharedProfiles`, `lowLiteracy`, `pinLock`, `encryptedBackup`, `cloudSync`, `reminders`, `doctorReport`, `learnCards`, `warningSigns`, `shareSignal`, `oviGuide` (text only; voice button hidden).
-- Production defaults: **on** = stable core plus `games` (offline, non-clinical, with the draft label and no voice). **off** = `disguiseMode`, `recipeKitchen`, `wellnessGarden`, `dailyLoop`, `weeklyRhythms`, `journeys`, `widgets`, `dailyQuiz`, `lifeTrackers`, `office`, `community`, `moreTools`, `remedyChecker`, `bazaarCalendar`, `budgetHelper`, `schemeFinder`, `sakhiSavings`, `healthPassport`, `productGuide`, `mentalWellbeing`, `festivalHelper`, `giftMonth`, `audioLessons`, `microRoutines`.
+- Production defaults: **on** = stable core plus `games`, `recipeKitchen`, `wellnessGarden` and `dailyLoop` (offline; health text shows the draft label). **off** = `disguiseMode`, `weeklyRhythms`, `journeys`, `widgets`, `dailyQuiz`, `lifeTrackers`, `office`, `community`, `moreTools`, `remedyChecker`, `bazaarCalendar`, `budgetHelper`, `schemeFinder`, `sakhiSavings`, `healthPassport`, `productGuide`, `mentalWellbeing`, `festivalHelper`, `giftMonth`, `audioLessons`, `microRoutines`.
 - Preview/test builds set `EXPO_PUBLIC_PREVIEW_FEATURES=1` (Playwright config only). Release checks fail if it is set.
 - Disabled routes show the "Soon" screen (`src/components/feature-gate.tsx`, `withFeatureGate`); More hides disabled entries; Today hides recipe, garden and voice buttons.
 - Tests: flag unit tests in `tests/m0.test.ts` updated to the new production matrix and preview override; production static export smoke `e2e/production-flags.spec.ts` passed (1 passed, 4.6 s): disabled entries absent from More, direct routes show "Soon", Learn has no Listen button.
 
 ## Step 3: Content release gate
 
-- Metadata: `content/health-text.json` with 443 health keys (learn, warning, checkin, today, report, signal, kitchen, trackers, tools, games, office, community), each with `needs_review`, `reviewed_by`, `reviewed_on` for en, bn and hi. **0 strings are reviewed yet.**
+- Metadata: `content/health-text.json` with 445 health keys (learn, warning, checkin, today, report, signal, kitchen, trackers, tools, games, office, community), each with `needs_review`, `reviewed_by`, `reviewed_on` for en, bn and hi. **0 strings are reviewed yet.**
 - Gate script: `scripts/check-content-gate.mjs`; run before `pnpm export:web`, in CI (`pnpm check:release`) and standalone `pnpm gate:content`. It fails on: missing/malformed metadata, unreviewed health text visible without a `<DraftNotice` label, disabled module not gated, cure/treat/prevent claims in English, warning signs not saying "consider talking to a doctor".
 - Negative check: deleting one metadata entry made the gate exit 1 (`Missing review metadata for learn.cycle.body`); restored file exits 0.
 - Chosen option for unreviewed text: keep core screens visible with a **visible draft label** in all 3 languages ("Draft: not yet reviewed..." / "খসড়া..." / "मसौदा...") stating that a doctor or native speaker has not checked it; hide unreviewed non-core modules behind flags. Details in `CONTENT_REVIEW.md`.
 - Wording audit: warning signs now say "Consider talking to a doctor"; Learn cramp/iron/doctor text softened to avoid treatment claims; About/Onboarding/Legal contain the medical disclaimer.
-- Gate result: `434 health strings checked (0 fully reviewed), 127 shown in production with draft labels, 307 hidden by feature flags`.
+- Gate result (22 Dec 2026): `445 health strings checked (0 fully reviewed), 254 shown in production with draft labels, 191 hidden by feature flags`.
 
 ## Step 4: Stability and safety hardening
 

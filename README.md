@@ -2,7 +2,7 @@
 
 Your cycle. Your space.
 
-> Release status: see `RELEASE_REPORT.md` (checks, open risks and launch verdicts), `CONTENT_REVIEW.md` (health text review status), `HUMAN_CHECKLIST.md`, `DATA_INVENTORY.md`, `PLAY_CHECKLIST.md` and `ROLLBACK.md`. Production builds enable only the stable core via `src/features/flags.ts`; unfinished modules are hidden with a "Soon" screen. Health text shows a visible draft label until reviewed.
+> Release status: see `RELEASE_REPORT.md` (checks, open risks and launch verdicts), `CONTENT_REVIEW.md` (health text review status), `HUMAN_CHECKLIST.md`, `DATA_INVENTORY.md`, `PLAY_CHECKLIST.md` and `ROLLBACK.md`. Feature flags live in `src/config/flags.ts`. Development and demo builds turn every module on. Release builds enable the stable core plus the M1 loop, Wellness Garden, Ovi, Recipe Kitchen and Games, and hide unreviewed extras with a "Soon" screen. Health text shows a visible draft label until reviewed.
 
 A free, private period and wellbeing app for Android, iOS and web. Built from scratch with the stack in `docs/STACK.md`.
 
@@ -149,7 +149,7 @@ The Android project is generated with `npx expo prebuild` and is gitignored. To 
 
 ## Companion milestones (M0 to M5)
 
-- **M0 Life-stage onboarding, flags, i18n review metadata, content loader**: life-stage step in onboarding and in More; feature flag registry (`src/features/flags.ts`); `needs_review` metadata helper; content pack loader with SHA-256 integrity check and offline cache; recipe schema validator. Verified: Vitest tests for flags, loader, schema and string metadata.
+- **M0 Life-stage onboarding, flags, i18n review metadata, content loader**: life-stage step in onboarding and in More; feature flag registry (`src/config/flags.ts`); `needs_review` metadata helper; content pack loader with SHA-256 integrity check and offline cache; recipe schema validator. Verified: Vitest tests for flags, loader, schema and string metadata.
 - **M1 Recipe Kitchen**: 120 seeded recipes (50 West Bengal, 10 each for Odisha, Assam, Kerala, Maharashtra, Mediterranean, Japanese and Middle Eastern), all marked `needs_review: true` and `reviewed_by: null` (shown as "Community draft"). Ingredient catalog with aliases; Indian kitchen units with metric conversion; filters, pantry matching ("What's in my kitchen?"), daily "What to cook today?" card on Today, recipe screen and cooking mode (large steps, timers, read-aloud via browser speech). Verified: Vitest (schema, hashes, filters, pantry, daily pick, units) and Playwright (`e2e/kitchen.spec.ts`, including cooking mode).
 - **M2 Wellness Garden, Ovi, daily loop**: Garden points, plants unlock through use, rest blooms, water glasses; encrypted local storage for new personal data (device-key AES-256-GCM); Ovi text guide with read-aloud and quiet mode; Today water/stretch/rest/quiz actions; daily notification budget helper. Verified: Vitest and Playwright flows (Today renders Ovi and Garden).
 - **M3 Games**: games framework (age/life-stage fit, kind scoring, daily quiz rotation, memory deck); Daily Quiz, Myth Buster Swipe, Focus Sprint, Alpona Designer and Memory Match; Garden reward on play. Verified: Vitest and Playwright (`e2e/games.spec.ts`).

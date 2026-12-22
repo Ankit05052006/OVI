@@ -1,10 +1,10 @@
 import { isLanguage, type Language } from '@/i18n/languages';
 import { addDays, toISODate, type DateChoice } from './dates';
-import { DEFAULT_REMINDER_TIME, isReminderTime } from './reminders-core';
+import { DEFAULT_REMINDER_TIME, clampDailyTimes, isReminderTime } from './reminders-core';
 import { normalizeRecoveryCode } from './sync-code';
 
 // Life-stage values (user can pick multiple, stored as array of codes)
-export type LifeStage = 'girl' | 'woman' | 'homemaker' | 'mother' | 'midlife' | 'senior';
+export type LifeStage = 'girl' | 'woman' | 'homemaker' | 'mother' | 'midlife' | 'senior' | 'village';
 
 const LIFE_STAGES: ReadonlyArray<LifeStage> = [
   'girl',
@@ -13,6 +13,7 @@ const LIFE_STAGES: ReadonlyArray<LifeStage> = [
   'mother',
   'midlife',
   'senior',
+  'village',
 ];
 
 export type SettingsState = {
@@ -33,6 +34,8 @@ export type SettingsState = {
   decoyPinSalt: string | null;
   remindersEnabled: boolean;
   reminderTime: string;
+  /** Up to 3 chosen reminder times a day. reminderTime stays as the first time. */
+  reminderTimes: string[];
   periodReminderEnabled: boolean;
   syncCode: string | null;
 };
@@ -57,6 +60,7 @@ export const DEFAULT_SETTINGS: SettingsState = {
   decoyPinSalt: null,
   remindersEnabled: false,
   reminderTime: DEFAULT_REMINDER_TIME,
+  reminderTimes: [DEFAULT_REMINDER_TIME],
   periodReminderEnabled: false,
   syncCode: null,
 };
@@ -116,6 +120,12 @@ export function sanitizeSettings(input: unknown): SettingsState {
       : null;
   const syncCode =
     typeof raw.syncCode === 'string' ? normalizeRecoveryCode(raw.syncCode) : null;
+  const rawTimes = Array.isArray(raw.reminderTimes)
+    ? raw.reminderTimes.filter((item): item is string => typeof item === 'string')
+    : [];
+  const fromList = clampDailyTimes(rawTimes);
+  const fallbackTime = isReminderTime(raw.reminderTime) ? raw.reminderTime : defaults.reminderTime;
+  const reminderTimes = fromList.length > 0 ? fromList : [fallbackTime];
   return {
     version: 1,
     language: isLanguage(raw.language) ? raw.language : defaults.language,
@@ -134,7 +144,8 @@ export function sanitizeSettings(input: unknown): SettingsState {
     decoyPinSalt: hasDecoy ? (raw.decoyPinSalt as string) : null,
     remindersEnabled:
       typeof raw.remindersEnabled === 'boolean' ? raw.remindersEnabled : defaults.remindersEnabled,
-    reminderTime: isReminderTime(raw.reminderTime) ? raw.reminderTime : defaults.reminderTime,
+    reminderTime: reminderTimes[0],
+    reminderTimes,
     periodReminderEnabled:
       typeof raw.periodReminderEnabled === 'boolean'
         ? raw.periodReminderEnabled
@@ -176,6 +187,7 @@ export function lifeStageFromChoice(choice: string): ReadonlyArray<LifeStage> {
     mother: 'mother',
     midlife: 'midlife',
     senior: 'senior',
+    village: 'village',
   };
   const picked: LifeStage[] = [];
   for (const key of Object.keys(mapping)) {

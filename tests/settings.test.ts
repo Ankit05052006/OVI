@@ -27,6 +27,7 @@ describe('settings', () => {
       decoyPinSalt: null,
       remindersEnabled: false,
       reminderTime: '09:00',
+      reminderTimes: ['09:00'],
       periodReminderEnabled: false,
       syncCode: null,
     });
@@ -63,6 +64,7 @@ describe('settings', () => {
       'woman',
       'mother',
     ]);
+    expect(sanitizeSettings({ lifeStage: ['village', 'village'] }).lifeStage).toEqual(['village']);
     expect(sanitizeSettings({ lifeStage: 'girl' }).lifeStage).toEqual([]);
     expect(sanitizeSettings({}).lifeStage).toEqual([]);
   });
@@ -127,8 +129,17 @@ describe('settings', () => {
     expect(sanitizeSettings({ remindersEnabled: true, reminderTime: '18:30', periodReminderEnabled: true })).toMatchObject({
       remindersEnabled: true,
       reminderTime: '18:30',
+      reminderTimes: ['18:30'],
       periodReminderEnabled: true,
     });
+  });
+
+  it('keeps at most 3 sorted reminder times', () => {
+    const cleaned = sanitizeSettings({
+      reminderTimes: ['18:00', '09:00', 'bad', '12:00', '08:00', '18:00'],
+    });
+    expect(cleaned.reminderTimes).toEqual(['08:00', '09:00', '12:00']);
+    expect(cleaned.reminderTime).toBe('08:00');
   });
 
   it('turns the last-period choice into an ISO date', () => {
