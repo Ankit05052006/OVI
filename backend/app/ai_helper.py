@@ -129,8 +129,9 @@ def ask_helper(question: str) -> dict[str, Any]:
         return {
             "status": "emergency",
             "answer": (
-                "This sounds urgent. Please call an emergency number now or go to the "
-                "nearest health centre. Ovisphere cannot help with emergencies."
+                "This sounds urgent. Call 112 (emergency), 181 (women helpline) or "
+                "14416 (mental health helpline) now, or go to the nearest health centre. "
+                "Ovisphere cannot help with emergencies."
             ),
             "helplines": HELPLINES,
         }

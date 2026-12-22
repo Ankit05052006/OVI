@@ -80,6 +80,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
           <Stack.Screen name="recipe/[id]" />
           <Stack.Screen name="games" />
           <Stack.Screen name="care" />
+          <Stack.Screen name="health-import" />
           <Stack.Screen name="trackers" />
           <Stack.Screen name="planner" />
           <Stack.Screen name="tools" />

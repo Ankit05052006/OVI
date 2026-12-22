@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import {
+  Activity,
   Bell,
   BookOpen,
   CalendarRange,
@@ -44,6 +45,7 @@ const ICONS: Record<ExploreModuleId, typeof Leaf> = {
   garden: Leaf,
   games: Gamepad2,
   care: Heart,
+  'health-import': Activity,
   learn: BookOpen,
   trackers: HeartPulse,
   planner: CalendarRange,

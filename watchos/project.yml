@@ -1,0 +1,20 @@
+name: OvisphereWatch
+options:
+  bundleIdPrefix: app.ovisphere
+  deploymentTarget:
+    watchOS: "10.0"
+targets:
+  OvisphereWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: "OvisphereWatch Watch App"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.ovisphere.watch
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Ovisphere
+        INFOPLIST_KEY_WKWatchOnly: YES
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: "4"
+        CODE_SIGN_STYLE: Automatic

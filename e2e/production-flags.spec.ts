@@ -67,8 +67,13 @@ test('production build hides unfinished modules and labels draft health text', a
   await expect(page.getByTestId('kitchen-results')).toContainText('132 recipes', { timeout: 30_000 });
   await expect(page.getByTestId('draft-label')).toBeVisible();
 
+  // Care & Calm is on in production and shows the draft health label.
+  await page.goto('/care');
+  await expect(page.getByTestId('care-tab-ritu')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId('draft-label')).toBeVisible();
+
   // Disabled module routes are not reachable: they show Soon.
-  for (const route of ['/community', '/office', '/trackers', '/planner', '/tools', '/tool/remedies']) {
+  for (const route of ['/community', '/office', '/trackers', '/planner', '/tools', '/tool/remedies', '/health-import']) {
     await page.goto(route);
     await expect(page.getByTestId('coming-soon'), route).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('This part is not ready for release yet.'), route).toBeVisible();

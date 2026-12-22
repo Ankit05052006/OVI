@@ -43,8 +43,16 @@ device.
 ## Status
 
 - W1 (compatibility check): done in this note.
-- W2 (Health data import screen), W3 (Wear OS app), W4 (watchOS app): not built.
-  They are **NOT VERIFIED**; no phone, watch or Mac was available.
+- W2 (Health data import screen): built at `/health-import` with manual entry,
+  encrypted local storage, summary and delete. The native device bridge
+  (`OvisphereHealth`) is not built; the screen reports when it is missing. See
+  `docs/HEALTH_IMPORT.md`. Not verified on a phone.
+- W3 (Wear OS starter): `wear-os/` (Kotlin + Jetpack Compose, mood check-in,
+  Wear Data Layer sender). Not built or run; no Android SDK for Wear OS here.
+- W4 (watchOS starter): `watchos/` (SwiftUI + WatchConnectivity, mood
+  check-in). Not built or run; no Mac or Xcode here.
+- The phone-side listeners for data from the Wear OS Data Layer and from
+  WatchConnectivity are not built yet. All watch items are **NOT VERIFIED**.
 
 ## Sources read
 

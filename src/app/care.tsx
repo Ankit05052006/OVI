@@ -6,6 +6,7 @@ import { AppButton } from '@/components/app-button';
 import { AppText } from '@/components/app-text';
 import { BackRow } from '@/components/back-row';
 import { Card } from '@/components/card';
+import { DraftNotice } from '@/components/draft-notice';
 import { Screen } from '@/components/screen';
 import type { TranslationKey } from '@/i18n';
 import { useT } from '@/i18n/use-t';
@@ -49,6 +50,7 @@ export default function CareScreen() {
       <AppText variant="body" color="textMuted" style={styles.subtitle}>
         {t('care.intro')}
       </AppText>
+      <DraftNotice />
 
       <View style={styles.tabs}>
         {TABS.map((item) => {

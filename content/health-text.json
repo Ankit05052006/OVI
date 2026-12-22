@@ -8318,6 +8318,1230 @@
         "reviewed_by": null,
         "reviewed_on": null
       }
+    },
+    "care.open": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.openBody": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.intro": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.note": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.tabRitu": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.tabRescue": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.tabPeriod": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.tabTutor": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.tabDaily": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.rituTitle": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.rituBody": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.phase.menstrual": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.phase.follicular": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.phase.ovulation": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.phase.luteal": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.allSeasons": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.rescueTitle": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.rescueBody": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.start": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.pause": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.restart": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.reset": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.timerDone": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.severeNote": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.periodTitle": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.periodBody": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.codeWord": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.codeWordPlaceholder": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.packList": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.packedCount": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.tutorTitle": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.tutorBody": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.dailyTitle": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "care.anotherLine": {
+      "surface": "care",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.open": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.openBody": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.title": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.intro": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.privacy": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.deviceTitle": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.deviceBody": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.connect": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.reasonWeb": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.reasonMissing": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.reasonDenied": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.reasonEmpty": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.imported": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.importError": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.manualTitle": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.manualBody": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.metric.steps": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.metric.sleep": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.metric.heartRate": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.metric.exercise": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.valuePlaceholder": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.add": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.invalid": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.saved": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.summaryTitle": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.sumSteps": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.sumSleep": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.sumHeart": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.sumExercise": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.empty": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.readingsTitle": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.clear": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.cleared": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.notMedical": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
     }
   }
 }

@@ -9,13 +9,16 @@
 //   and office stay off until a moderator is assigned and the backend review is done;
 // - needs a device speech engine or hardware: audioLessons stays off until voice
 //   is tested on a phone;
+// - needs the device health module in a development build: healthImport stays off
+//   in release until the Health Connect and HealthKit bridge is built and tested on
+//   a phone. Manual entry in that screen does not need hardware;
 // - content that still needs doctor/reviewer sign-off: trackers, tools, planner,
 //   journeys, widgets, disguiseMode, remedyChecker, bazaarCalendar, budgetHelper,
 //   schemeFinder, sakhiSavings, healthPassport, productGuide, mentalWellbeing,
 //   festivalHelper, giftMonth, microRoutines.
-// The M1 core (Explore, life stages, Wellness Garden, Ovi, daily loop) and the
-// Recipe Kitchen and Games are on in release. Their health text shows the
-// "draft, not medically reviewed" label until a reviewer signs it off.
+// The M1 core (Explore, life stages, Wellness Garden, Ovi, daily loop), the
+// Recipe Kitchen, Games and Care & Calm are on in release. Their health text
+// shows the "draft, not medically reviewed" label until a reviewer signs it off.
 
 export type FeatureFlag =
   | 'lifeStage'
@@ -39,6 +42,7 @@ export type FeatureFlag =
   | 'widgets'
   | 'games'
   | 'careHub'
+  | 'healthImport'
   | 'dailyQuiz'
   | 'lifeTrackers'
   | 'office'
@@ -100,6 +104,7 @@ export const FEATURE_FLAGS: Readonly<Record<FeatureFlag, boolean>> = {
   giftMonth: false,
   audioLessons: false,
   microRoutines: false,
+  healthImport: false,
 };
 
 export type FeatureOverrides = Partial<Record<FeatureFlag, boolean>>;

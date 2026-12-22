@@ -1,13 +1,13 @@
 # Ovisphere Content Review
 
 - Generated: 2026-12-21 by `node scripts/check-content-gate.mjs --report`
-- Scope: health strings in English, Bengali and Hindi (prefixes: learn, warning, checkin, today, report, signal, kitchen, trackers, tools, games, office, community).
+- Scope: health strings in English, Bengali and Hindi (prefixes: learn, warning, checkin, today, report, signal, kitchen, trackers, tools, games, office, community, care, healthImport).
 - Current state: **no health text has clinical or native-speaker review yet.** Every entry starts with `needs_review: true`, `reviewed_by: null`, `reviewed_on: null`.
 
 ## Option chosen for unreviewed text
 
 1. Screens kept in the production core (Today, Learn, Warning signs, Doctor report, Share a signal) show English text plus a visible draft label: "Draft: not yet reviewed. This health text has not been checked by a doctor or a native speaker. Consider talking to a doctor." The label is translated for Bengali and Hindi, so the screen states that the translation is not yet reviewed.
-2. Screens that depend on unreviewed health content are either shown with the draft label (Today, Learn, Recipe Kitchen, Games) or hidden behind feature flags (`src/config/flags.ts`) in production (Trackers, Tools, Office, Community, Disguise mode recipes). Opening a hidden route shows "Soon". Development and demo builds turn every flag on.
+2. Screens that depend on unreviewed health content are either shown with the draft label (Today, Learn, Recipe Kitchen, Games, Care & Calm) or hidden behind feature flags (`src/config/flags.ts`) in production (Trackers, Tools, Office, Community, Health import, Disguise mode recipes). Opening a hidden route shows "Soon". Development and demo builds turn every flag on.
 3. A doctor/dietitian and native Bengali and Hindi speakers must review each string and update `content/health-text.json` with `reviewed_by`, `reviewed_on` and `needs_review: false` before the draft label and flags are removed.
 
 ## Wording rules checked by the gate
@@ -37,6 +37,40 @@ Status values: `NEEDS REVIEW` (draft, not checked), `REVIEWED` (reviewer and dat
 
 | Key | Surface | Shown in production? | English status | Reviewer / date | Bengali status | Reviewer / date | Hindi status | Reviewer / date |
 |---|---|---|---|---|---|---|---|---|
+| `care.allSeasons` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.anotherLine` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.codeWord` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.codeWordPlaceholder` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.dailyTitle` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.intro` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.note` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.open` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.openBody` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.packList` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.packedCount` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.pause` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.periodBody` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.periodTitle` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.phase.follicular` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.phase.luteal` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.phase.menstrual` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.phase.ovulation` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.rescueBody` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.rescueTitle` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.reset` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.restart` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.rituBody` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.rituTitle` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.severeNote` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.start` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.tabDaily` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.tabPeriod` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.tabRescue` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.tabRitu` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.tabTutor` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.timerDone` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.tutorBody` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `care.tutorTitle` | care | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `checkin.cramps` | checkin | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `checkin.cramps.medium` | checkin | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `checkin.cramps.mild` | checkin | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
@@ -143,8 +177,24 @@ Status values: `NEEDS REVIEW` (draft, not checked), `REVIEWED` (reviewer and dat
 | `games.question` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `games.reset` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `games.score` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.spice` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.spiceBody` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `games.start` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `games.subtitle` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.thali` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.thaliBody` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.thaliCheck` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.thaliCovered` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.thaliFruit` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.thaliGood` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.thaliGrain` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.thaliGreat` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.thaliHint` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.thaliMissing` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.thaliProtein` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.thaliReset` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.thaliStart` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.thaliVeg` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `games.thanksForPlaying` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `games.title` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `games.todayBody` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
@@ -153,6 +203,40 @@ Status values: `NEEDS REVIEW` (draft, not checked), `REVIEWED` (reviewer and dat
 | `games.wellDone` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `games.wordPlay` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `games.wordPlayBody` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.add` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.clear` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.cleared` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.connect` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.deviceBody` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.deviceTitle` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.empty` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.importError` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.imported` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.intro` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.invalid` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.manualBody` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.manualTitle` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.metric.exercise` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.metric.heartRate` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.metric.sleep` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.metric.steps` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.notMedical` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.open` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.openBody` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.privacy` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.readingsTitle` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.reasonDenied` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.reasonEmpty` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.reasonMissing` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.reasonWeb` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.saved` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.sumExercise` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.sumHeart` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.sumSleep` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.sumSteps` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.summaryTitle` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.title` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `healthImport.valuePlaceholder` | healthImport | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `kitchen.all` | kitchen | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `kitchen.back` | kitchen | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `kitchen.backToKitchen` | kitchen | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
@@ -362,6 +446,7 @@ Status values: `NEEDS REVIEW` (draft, not checked), `REVIEWED` (reviewer and dat
 | `tools.dataNote` | tools | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `tools.disclaimer` | tools | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `tools.evidence` | tools | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `tools.exportFhir` | tools | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `tools.exportPassport` | tools | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `tools.festivalTips` | tools | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `tools.flow` | tools | no (flag off) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
@@ -483,4 +568,4 @@ Status values: `NEEDS REVIEW` (draft, not checked), `REVIEWED` (reviewer and dat
 | `warning.signsTitle` | warning | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `warning.title` | warning | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 
-Total health strings: 445.
+Total health strings: 530.

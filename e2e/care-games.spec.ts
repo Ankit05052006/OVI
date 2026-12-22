@@ -44,6 +44,8 @@ test('M2/M3/M7/M8: new kitchen packs, Care hub and new games', async ({ page }) 
   await expect(page.getByTestId('explore-care')).toBeVisible({ timeout: 60_000 });
   await page.getByTestId('explore-care').click();
   await expect(page.getByTestId('care-tab-ritu')).toBeVisible({ timeout: 60_000 });
+  // Care & Calm health text shows the draft label until a reviewer signs it off.
+  await expect(page.getByTestId('draft-label')).toBeVisible();
   // In December the menstrual phase pairs with Shit (deep winter).
   await expect(page.getByTestId('care-season-card')).toContainText('Shit');
   await page.getByTestId('care-phase-ovulation').click();

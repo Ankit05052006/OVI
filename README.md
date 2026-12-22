@@ -254,3 +254,12 @@ Added and checked:
 Verified: `pnpm typecheck`, `pnpm test` (29 files, 202 tests), `pnpm gate:content`, `pnpm export:web`, Playwright `e2e/care-games.spec.ts`, backend `pytest tests/test_ai_helper.py`.
 
 Not verified: Health Connect/HealthKit import, Wear OS/watchOS apps, PaddleOCR lab scanner, LlamaIndex/ChromaDB vector search, native review of new bn/hi text, on-device speech.
+
+## Update: 22 December 2026 (Care draft label, AI ask tests, M9 health import, wear starters)
+
+- Care & Calm now shows the draft health label (`<DraftNotice>`), and all 34 `care.*` strings have draft review metadata in `content/health-text.json` (surface `care`). The content gate now checks the `care.` and `healthImport.` prefixes.
+- `/v1/ai/ask` tests now cover 11 refusal phrases, 13 emergency phrases (including case and spacing), emergency-before-refusal order, the three helplines (112, 181, 14416), the adult gate, length limits and dropped extra fields. The emergency reply now names the helpline numbers.
+- `/health-import` screen (flag `healthImport`, off in release until the device health bridge is built and tested; on in dev/demo builds): manual readings for steps, sleep, heart rate and exercise, encrypted local storage, summary, delete all, and a device import button that calls the `OvisphereHealth` native module when linked. Details in `docs/HEALTH_IMPORT.md`.
+- `wear-os/` Wear OS starter (Kotlin + Jetpack Compose mood check-in, Wear Data Layer sender) and `watchos/` watchOS starter (SwiftUI + WatchConnectivity mood check-in). Both are starter code and were not built or run.
+- Verified: `pnpm typecheck`, `pnpm test` (30 files, 211 tests), `pnpm gate:content` (530 strings), `pnpm export:web`, Playwright `e2e/health-import.spec.ts`, `e2e/care-games.spec.ts`, `e2e/production-flags.spec.ts`, and backend `pytest` (30 tests).
+- Not verified: Health Connect/HealthKit reads on a phone, the `OvisphereHealth` native bridge (not written), Wear OS and watchOS builds (no Android SDK/emulator, Mac or Xcode here), phone-side listeners for data from the watch apps.

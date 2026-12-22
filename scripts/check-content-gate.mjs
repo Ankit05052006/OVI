@@ -30,6 +30,8 @@ const HEALTH_PREFIXES = [
   'games.',
   'office.',
   'community.',
+  'care.',
+  'healthImport.',
 ];
 
 const SURFACES = {
@@ -45,6 +47,8 @@ const SURFACES = {
   tools: { routes: ['src/app/tools.tsx', 'src/app/tool/[section].tsx'], flag: 'moreTools' },
   office: { routes: ['src/app/office.tsx'], flag: 'office' },
   community: { routes: ['src/app/community.tsx'], flag: 'community' },
+  care: { routes: ['src/app/care.tsx'], flag: 'careHub' },
+  healthImport: { routes: ['src/app/health-import.tsx'], flag: 'healthImport' },
 };
 
 const PREFIX_TO_SURFACE = {
@@ -60,6 +64,8 @@ const PREFIX_TO_SURFACE = {
   games: 'games',
   office: 'office',
   community: 'community',
+  care: 'care',
+  healthImport: 'healthImport',
 };
 
 function fail(errors, message) {
@@ -211,13 +217,13 @@ function writeReport(healthKeys, entries, locales) {
     '# Ovisphere Content Review',
     '',
     '- Generated: 2026-12-21 by `node scripts/check-content-gate.mjs --report`',
-    '- Scope: health strings in English, Bengali and Hindi (prefixes: learn, warning, checkin, today, report, signal, kitchen, trackers, tools, games, office, community).',
+    '- Scope: health strings in English, Bengali and Hindi (prefixes: learn, warning, checkin, today, report, signal, kitchen, trackers, tools, games, office, community, care, healthImport).',
     '- Current state: **no health text has clinical or native-speaker review yet.** Every entry starts with `needs_review: true`, `reviewed_by: null`, `reviewed_on: null`.',
     '',
     '## Option chosen for unreviewed text',
     '',
     '1. Screens kept in the production core (Today, Learn, Warning signs, Doctor report, Share a signal) show English text plus a visible draft label: "Draft: not yet reviewed. This health text has not been checked by a doctor or a native speaker. Consider talking to a doctor." The label is translated for Bengali and Hindi, so the screen states that the translation is not yet reviewed.',
-    '2. Screens that depend on unreviewed health content are either shown with the draft label (Today, Learn, Recipe Kitchen, Games) or hidden behind feature flags (`src/config/flags.ts`) in production (Trackers, Tools, Office, Community, Disguise mode recipes). Opening a hidden route shows "Soon". Development and demo builds turn every flag on.',
+    '2. Screens that depend on unreviewed health content are either shown with the draft label (Today, Learn, Recipe Kitchen, Games, Care & Calm) or hidden behind feature flags (`src/config/flags.ts`) in production (Trackers, Tools, Office, Community, Health import, Disguise mode recipes). Opening a hidden route shows "Soon". Development and demo builds turn every flag on.',
     '3. A doctor/dietitian and native Bengali and Hindi speakers must review each string and update `content/health-text.json` with `reviewed_by`, `reviewed_on` and `needs_review: false` before the draft label and flags are removed.',
     '',
     '## Wording rules checked by the gate',
