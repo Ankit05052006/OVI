@@ -1,9 +1,10 @@
-// Device health adapter. It looks for a linked native module `OvisphereHealth`
-// (Android Health Connect or iOS HealthKit). The module is not shipped in this
-// starter. When it is missing, the screen says so and manual entry still works.
-// The native contract is described in docs/HEALTH_IMPORT.md.
-import { NativeModules, Platform } from 'react-native';
+// Device health adapter. It calls the local Expo module `OvisphereHealth`
+// (modules/ovisphere-health: Android Health Connect, iOS HealthKit).
+// On web, or in a build without the native module, it reports `module-missing`
+// and the screen says so; manual entry still works.
+import { Platform } from 'react-native';
 
+import { getOvisphereHealthNativeModule } from '../../../modules/ovisphere-health';
 import { isHealthMetric, isValidDateISO, isValidReadingValue, sevenDaysBefore } from './health-import';
 
 export type DeviceHealthReason =
@@ -24,17 +25,8 @@ export type DeviceImportResult =
   | { ok: true; readings: DeviceReading[] }
   | { ok: false; reason: Exclude<DeviceHealthReason, 'ok'> };
 
-type NativeHealthModule = {
-  isAvailable?: () => Promise<boolean>;
-  requestPermissions?: () => Promise<boolean>;
-  readReadings?: (sinceISO: string) => Promise<Array<{ metric: string; dateISO: string; value: number }>>;
-};
-
-function nativeHealth(): NativeHealthModule | null {
-  const modules = NativeModules as Record<string, unknown>;
-  const mod = modules.OvisphereHealth as NativeHealthModule | undefined;
-  if (!mod || typeof mod.readReadings !== 'function') return null;
-  return mod;
+function nativeHealth() {
+  return getOvisphereHealthNativeModule();
 }
 
 export function deviceHealthStatus(): DeviceHealthReason {
@@ -48,16 +40,13 @@ export async function requestDeviceImport(todayISO: string): Promise<DeviceImpor
   const status = deviceHealthStatus();
   if (status !== 'ok') return { ok: false, reason: status as Exclude<DeviceHealthReason, 'ok'> };
   const mod = nativeHealth();
-  if (!mod || typeof mod.readReadings !== 'function') return { ok: false, reason: 'module-missing' };
+  if (!mod) return { ok: false, reason: 'module-missing' };
   try {
-    if (mod.isAvailable) {
-      const available = await mod.isAvailable();
-      if (!available) return { ok: false, reason: 'module-missing' };
-    }
-    if (mod.requestPermissions) {
-      const granted = await mod.requestPermissions();
-      if (!granted) return { ok: false, reason: 'permission-denied' };
-    }
+    const available = await mod.isAvailable();
+    if (!available) return { ok: false, reason: 'module-missing' };
+    // Read-only permission request (steps, sleep, heart rate, exercise).
+    const granted = await mod.requestPermissions();
+    if (!granted) return { ok: false, reason: 'permission-denied' };
     const sinceISO = sevenDaysBefore(todayISO);
     const raw = await mod.readReadings(sinceISO);
     const readings: DeviceReading[] = [];

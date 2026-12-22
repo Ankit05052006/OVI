@@ -1,7 +1,10 @@
 # M9 wearable compatibility check (22 December 2026)
 
 This note records the library check for Health Connect (Android) and HealthKit
-(iOS) before any watch code is written. It is based on public library and Expo
+(iOS) before any watch code is written. The phone bridge now uses a local Expo
+module with the official Health Connect client and HealthKit directly, instead
+of `react-native-health-connect` and `@kingstinct/react-native-healthkit`
+(see `docs/HEALTH_IMPORT.md`). It is based on public library and Expo
 documentation read on 22 December 2026. Nothing here was built or run on a
 device.
 
@@ -44,9 +47,12 @@ device.
 
 - W1 (compatibility check): done in this note.
 - W2 (Health data import screen): built at `/health-import` with manual entry,
-  encrypted local storage, summary and delete. The native device bridge
-  (`OvisphereHealth`) is not built; the screen reports when it is missing. See
-  `docs/HEALTH_IMPORT.md`. Not verified on a phone.
+  encrypted local storage, summary, delete and a read-only device bridge.
+  `OvisphereHealth` is now a local Expo module (`modules/ovisphere-health/`):
+  Android Health Connect (`androidx.health.connect:connect-client:1.1.0`) and
+  iOS HealthKit, wired by `plugins/with-ovisphere-health.js`. Android Kotlin
+  compiles and a debug APK builds. Not verified on a phone or emulator; iOS was
+  not compiled (no Mac). See `docs/HEALTH_IMPORT.md`.
 - W3 (Wear OS starter): `wear-os/` (Kotlin + Jetpack Compose, mood check-in,
   Wear Data Layer sender). Not built or run; no Android SDK for Wear OS here.
 - W4 (watchOS starter): `watchos/` (SwiftUI + WatchConnectivity, mood

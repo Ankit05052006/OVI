@@ -59,6 +59,7 @@
       "expo-router",
       "./plugins/with-release-signing",
       "./plugins/with-flag-secure",
+      "./plugins/with-ovisphere-health",
       [
         "expo-notifications",
         {

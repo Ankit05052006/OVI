@@ -142,6 +142,48 @@ describe('M9 health import logic', () => {
   });
 });
 
+describe('native OvisphereHealth bridge wiring', () => {
+  const root = join(__dirname, '..');
+  const read = (path: string) => readFileSync(join(root, path), 'utf8');
+
+  it('registers the local Expo module for Android and Apple', () => {
+    const config = JSON.parse(read('modules/ovisphere-health/expo-module.config.json'));
+    expect(config.platforms).toEqual(['android', 'ios']);
+    expect(config.android.modules).toEqual(['app.ovisphere.health.OvisphereHealthModule']);
+    expect(config.apple.modules).toEqual(['OvisphereHealthModule']);
+    expect(read('modules/ovisphere-health/index.ts')).toContain("requireOptionalNativeModule<OvisphereHealthNativeModule>('OvisphereHealth')");
+    expect(JSON.parse(read('app.json')).expo.plugins).toContain('./plugins/with-ovisphere-health');
+  });
+
+  it('uses read-only Health Connect and HealthKit permissions only', () => {
+    const manifest = read('modules/ovisphere-health/android/src/main/AndroidManifest.xml');
+    expect(manifest).toContain('android.permission.health.READ_STEPS');
+    expect(manifest).toContain('android.permission.health.READ_SLEEP');
+    expect(manifest).toContain('android.permission.health.READ_HEART_RATE');
+    expect(manifest).toContain('android.permission.health.READ_EXERCISE');
+    expect(manifest).not.toMatch(/WRITE_(STEPS|SLEEP|HEART_RATE|EXERCISE)/);
+    const reader = read('modules/ovisphere-health/android/src/main/java/app/ovisphere/health/HealthConnectReader.kt');
+    expect(reader).toContain('HealthPermission.getReadPermission');
+    expect(reader).not.toContain('getWritePermission');
+    const swift = read('modules/ovisphere-health/ios/OvisphereHealthModule.swift');
+    expect(swift).toContain('requestAuthorization(toShare: [], read: self.readTypes)');
+    const plugin = read('plugins/with-ovisphere-health.js');
+    expect(plugin).toContain('com.apple.developer.healthkit');
+    expect(plugin).toContain('NSHealthShareUsageDescription');
+    expect(plugin).toContain('android.minSdkVersion');
+    expect(plugin).not.toContain('NSHealthUpdateUsageDescription = \'');
+    expect(plugin).not.toContain('WRITE_STEPS');
+  });
+
+  it('connects the health adapter to the local native module', () => {
+    const adapter = read('src/features/health-import/health-adapter.ts');
+    expect(adapter).toContain("from '../../../modules/ovisphere-health'");
+    expect(adapter).toContain('mod.requestPermissions()');
+    expect(adapter).toContain('mod.readReadings(sinceISO)');
+    expect(adapter).not.toContain('NativeModules');
+  });
+});
+
 describe('health text metadata coverage', () => {
   const root = join(__dirname, '..');
   const en = JSON.parse(readFileSync(join(root, 'src/i18n/locales/en.json'), 'utf8')) as Record<string, string>;

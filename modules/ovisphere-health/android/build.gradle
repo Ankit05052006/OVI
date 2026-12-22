@@ -1,0 +1,20 @@
+plugins {
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'app.ovisphere.health'
+version = '1.0.0'
+
+android {
+  namespace "app.ovisphere.health"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}
+
+dependencies {
+  // Read-only Health Connect client. No write permission is declared or requested.
+  implementation 'androidx.health.connect:connect-client:1.1.0'
+  implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+}

@@ -19,6 +19,7 @@
     "expo-haptics": "~59.0.0",
     "expo-image": "~59.0.0",
     "expo-linking": "~59.0.0",
+    "expo-modules-core": "~59.0.2",
     "expo-notifications": "~59.0.2",
     "expo-router": "~59.0.0",
     "expo-splash-screen": "~59.0.0",
@@ -45,11 +46,11 @@
     "@playwright/test": "1.65.1",
     "@types/node": "^26.6.12",
     "@types/react": "~19.3.0",
+    "cross-env": "10.1.0",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~59.0.0",
     "typescript": "~6.0.3",
-    "vitest": "^5.1.2",
-    "cross-env": "10.1.0"
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "start": "expo start",

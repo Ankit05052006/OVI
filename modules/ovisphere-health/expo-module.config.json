@@ -1,0 +1,9 @@
+{
+  "platforms": ["android", "ios"],
+  "android": {
+    "modules": ["app.ovisphere.health.OvisphereHealthModule"]
+  },
+  "apple": {
+    "modules": ["OvisphereHealthModule"]
+  }
+}
