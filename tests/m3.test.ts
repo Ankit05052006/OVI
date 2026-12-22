@@ -19,7 +19,7 @@ describe('games framework', () => {
     expect(senior).toContain('memory-match');
     expect(senior).toContain('daily-quiz');
     expect(senior).not.toContain('focus-sprint');
-    expect(gamesForLifeStage([])).toHaveLength(7);
+    expect(gamesForLifeStage([])).toHaveLength(9);
     expect(findGame('alpona')?.lifeStages).toContain('homemaker');
   });
 

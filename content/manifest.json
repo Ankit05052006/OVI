@@ -91,6 +91,26 @@
       "file": "content/recipes/middle-eastern.json",
       "sha256": "0cd353e9020368839c792e21bd457fab2bb0d117a0f6aa17e931b5b945edf8b6",
       "bytes": 41014
+    },
+    {
+      "id": "recipes-gujarat",
+      "kind": "recipes",
+      "version": 1,
+      "language": "multi",
+      "region": "gujarat",
+      "file": "content/recipes/gujarat.json",
+      "sha256": "9971a55c461481146af8ef0717cf2da3958dceb9f408020a67d2464d34e8b69b",
+      "bytes": 24278
+    },
+    {
+      "id": "recipes-punjab",
+      "kind": "recipes",
+      "version": 1,
+      "language": "multi",
+      "region": "punjab",
+      "file": "content/recipes/punjab.json",
+      "sha256": "04b940a675b36252cf77095e0519800146a9e32b642316359b409e20284c6d58",
+      "bytes": 24046
     }
   ]
 }

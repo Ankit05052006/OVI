@@ -1,4 +1,4 @@
-import { BookOpen, Gamepad2, LayoutGrid, Lightbulb, MessageCircle, Palette, Sparkles, Timer } from 'lucide-react-native';
+import { BookOpen, ChefHat, Gamepad2, LayoutGrid, Lightbulb, MessageCircle, Palette, Search, Sparkles, Timer } from 'lucide-react-native';
 
 import { withFeatureGate } from '@/components/feature-gate';
 import { useState } from 'react';
@@ -18,8 +18,9 @@ import {
   MemoryMatch,
   MythBuster,
   PoolQuiz,
+  ThaliBuilder,
 } from '@/features/games/game-views';
-import { WORD_POOLS } from '@/features/games/content-extra';
+import { SPICE_QUESTIONS, WORD_POOLS } from '@/features/games/content-extra';
 import { findGame, gamesForLifeStage, type GameId } from '@/features/games/framework';
 import { toISODate } from '@/lib/dates';
 import { useSettings } from '@/state/settings';
@@ -34,6 +35,8 @@ const GAME_ICONS: Record<GameId, typeof Gamepad2> = {
   'memory-match': LayoutGrid,
   'word-play': BookOpen,
   proverb: MessageCircle,
+  'thali-builder': ChefHat,
+  'name-spice': Search,
 };
 
 function GamesScreen() {
@@ -74,6 +77,10 @@ function GamesScreen() {
           ) : null}
           {game.id === 'proverb' ? (
             <PoolQuiz pool={WORD_POOLS.proverb} todayISO={todayISO} onExit={exit} testID="proverb-quiz" />
+          ) : null}
+          {game.id === 'thali-builder' ? <ThaliBuilder todayISO={todayISO} onExit={exit} /> : null}
+          {game.id === 'name-spice' ? (
+            <PoolQuiz pool={SPICE_QUESTIONS} todayISO={todayISO} onExit={exit} testID="spice-quiz" />
           ) : null}
         </>
       ) : (

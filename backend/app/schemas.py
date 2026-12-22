@@ -34,3 +34,11 @@ class CommunityPostIn(BaseModel):
 
 class ModerationIn(BaseModel):
     action: Literal["approve", "reject"]
+
+
+class AiAskIn(BaseModel):
+    # Only the question text is read. Extra fields such as logs are dropped.
+    model_config = ConfigDict(extra="ignore")
+
+    question: str = Field(min_length=3, max_length=400)
+    ageGate: Literal["adult"]

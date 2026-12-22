@@ -26,11 +26,11 @@ test('recipe kitchen: daily card, filters, pantry match and cooking mode', async
   // Go to the Kitchen through More.
   await page.goto('/kitchen');
   await expect(page.getByText('Recipe Kitchen')).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByTestId('kitchen-results')).toContainText('120 recipes');
+  await expect(page.getByTestId('kitchen-results')).toContainText('132 recipes');
 
   // Filter to fish recipes.
   await page.getByTestId('kitchen-filter-fish').click();
-  await expect(page.getByTestId('kitchen-results')).not.toContainText('120 recipes');
+  await expect(page.getByTestId('kitchen-results')).not.toContainText('132 recipes');
 
   // Find Shukto and open cooking mode.
   await page.getByTestId('kitchen-filter-all').first().click();

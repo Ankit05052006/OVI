@@ -9,6 +9,7 @@ import { useGarden } from '@/state/garden';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 import { MYTH_ITEMS, QUIZ_QUESTIONS, type QuizQuestion } from './content';
+import { THALI_ITEMS } from './content-extra';
 import {
   ALPONA_SIZE,
   buildMemoryDeck,
@@ -16,7 +17,10 @@ import {
   paintAlpona,
   pickDailyQuestions,
   scoreQuiz,
+  scoreThali,
+  THALI_GROUPS,
   type MemoryCard,
+  type ThaliGroup,
 } from './framework';
 
 type GameProps = { todayISO: string; onExit: () => void };
@@ -698,5 +702,125 @@ export const gameViewStyles = StyleSheet.create({
     borderRadius: radius.md,
   },
 });
+
+export function ThaliBuilder({ todayISO, onExit }: GameProps) {
+  const t = useT();
+  const { language, colors } = useTheme();
+  const [picked, setPicked] = useState<string[]>([]);
+  const [result, setResult] = useState<ReturnType<typeof scoreThali> | null>(null);
+  const reward = useGameReward(todayISO);
+
+  const groups = picked
+    .map((id) => THALI_ITEMS.find((item) => item.id === id)?.group)
+    .filter((group): group is ThaliGroup => Boolean(group));
+
+  const toggle = (id: string) => {
+    setResult(null);
+    setPicked((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
+  };
+
+  const check = () => {
+    setResult(scoreThali(groups));
+    reward.award();
+  };
+
+  return (
+    <Card style={styles.card} testID="thali-builder">
+      <AppText variant="small" color="textMuted">
+        {t('games.thaliHint')}
+      </AppText>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        {THALI_ITEMS.map((item) => {
+          const on = picked.includes(item.id);
+          return (
+            <Pressable
+              key={item.id}
+              testID={`thali-item-${item.id}`}
+              accessibilityRole="button"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={item.label[language]}
+              onPress={() => toggle(item.id)}
+              style={{
+                width: '31%',
+                alignItems: 'center',
+                paddingVertical: 10,
+                paddingHorizontal: 4,
+                borderRadius: radius.md,
+                borderWidth: 2,
+                minHeight: 76,
+                justifyContent: 'center',
+                backgroundColor: on ? colors.accentSoft : colors.surfaceAlt,
+                borderColor: on ? colors.primary : colors.border,
+              }}>
+              <AppText variant="heading">{item.icon}</AppText>
+              <AppText variant="small" style={{ textAlign: 'center' }}>
+                {item.label[language]}
+              </AppText>
+            </Pressable>
+          );
+        })}
+      </View>
+      <AppText variant="smallStrong" color="primary" testID="thali-covered">
+        {t('games.thaliCovered')}
+      </AppText>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+        {THALI_GROUPS.map((group) => {
+          const on = groups.includes(group);
+          return (
+            <View
+              key={group}
+              style={{
+                paddingVertical: 4,
+                paddingHorizontal: 10,
+                borderRadius: radius.pill,
+                borderWidth: 1,
+                borderColor: colors.border,
+                backgroundColor: on ? colors.accentSoft : colors.surfaceAlt,
+              }}>
+              <AppText variant="small" color={on ? 'primary' : 'textMuted'}>
+                {on ? '✓ ' : ''}
+                {t(`games.thali${group.charAt(0).toUpperCase()}${group.slice(1)}` as 'games.thaliGrain')}
+              </AppText>
+            </View>
+          );
+        })}
+      </View>
+      <AppButton testID="thali-check" label={t('games.thaliCheck')} onPress={check} />
+      {result ? (
+        <View testID="thali-result" style={{ gap: 4 }}>
+          <AppText variant="heading">{t(result.messageKey)}</AppText>
+          <AppText variant="body" color="primary">
+            {'★'.repeat(result.stars)}
+          </AppText>
+          {result.missing.length > 0 ? (
+            <AppText variant="small" color="textMuted" testID="thali-missing">
+              {t('games.thaliMissing')}:{' '}
+              {result.missing
+                .map((group) =>
+                  t(`games.thali${group.charAt(0).toUpperCase()}${group.slice(1)}` as 'games.thaliGrain'),
+                )
+                .join(', ')}
+            </AppText>
+          ) : null}
+          {reward.message ? (
+            <AppText variant="small" color="textMuted">
+              {reward.message}
+            </AppText>
+          ) : null}
+        </View>
+      ) : null}
+      <AppButton
+        testID="thali-reset"
+        label={t('games.thaliReset')}
+        variant="secondary"
+        onPress={() => {
+          setPicked([]);
+          setResult(null);
+        }}
+      />
+      <AppButton label={t('games.backToGames')} variant="ghost" onPress={onExit} />
+    </Card>
+  );
+}
 
 const styles = gameViewStyles;

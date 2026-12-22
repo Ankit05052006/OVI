@@ -1,0 +1,808 @@
+{
+  "schema": "ovisphere.recipe-pack.v1",
+  "pack_id": "recipes-punjab",
+  "version": 1,
+  "region": "punjab",
+  "cuisine": "punjabi",
+  "generated_on": "2026-12-22",
+  "needs_review": true,
+  "recipes": [
+    {
+      "id": "pb-sarson-saag",
+      "title": {
+        "en": "Sarson ka Saag",
+        "bn": "সরষে শাক",
+        "hi": "सरसों का साग"
+      },
+      "cuisine": "punjabi",
+      "region": "punjab",
+      "course": "main",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 45,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "spinach",
+          "qty": 400,
+          "unit": "g",
+          "notes": "mustard greens if available"
+        },
+        {
+          "name_key": "onion",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "ginger",
+          "qty": 20,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "garlic",
+          "qty": 10,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "ghee",
+          "qty": 20,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "atta",
+          "qty": 20,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the greens and boil with ginger, garlic and chilli until soft.",
+            "bn": "শাক ধুয়ে আদা, রসুন ও লঙ্কার সঙ্গে সেদ্ধ করুন।",
+            "hi": "साग धोकर अदरक, लहसुन और मिर्च के साथ नरम होने तक उबालें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Mash well and stir in atta to thicken.",
+            "bn": "ভালো করে ম্যাশ করে আটা দিয়ে ঘন করুন।",
+            "hi": "अच्छी तरह मैश करें और आटा डालकर गाढ़ा करें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Fry onion in ghee and mix in before serving.",
+            "bn": "ঘিয়ে পেঁয়াজ ভেজে মিশিয়ে পরিবেশন করুন।",
+            "hi": "घी में प्याज़ भूनकर मिलाएँ और परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps the body carry oxygen.",
+            "bn": "আয়রন শরীরে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन शरीर में ऑक्सीजन पहुँचाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion stay comfortable.",
+            "bn": "ফাইবার হজম আরামদায়ক রাখে।",
+            "hi": "फ़ाइबर पाचन आरामदायक रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "winter"
+      ],
+      "festival": [
+        "lohri",
+        "baisakhi"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "pb-makki-roti",
+      "title": {
+        "en": "Makki di Roti",
+        "bn": "মাক্কি দি রুটি",
+        "hi": "मक्की दी रोटी"
+      },
+      "cuisine": "punjabi",
+      "region": "punjab",
+      "course": "bread",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-gluten"
+      ],
+      "time_minutes": 25,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "atta",
+          "qty": 200,
+          "unit": "g",
+          "notes": "makki atta if available"
+        },
+        {
+          "name_key": "water",
+          "qty": 150,
+          "unit": "ml",
+          "notes": ""
+        },
+        {
+          "name_key": "oil",
+          "qty": 10,
+          "unit": "ml",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Mix flour with warm water and a little oil into a soft dough.",
+            "bn": "গরম জল ও অল্প তেলে নরম ময়দা মাখান।",
+            "hi": "गरम पानी और थोड़े तेल से नरम आटा गूँथें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Pat into flat rounds with wet hands.",
+            "bn": "ভেজা হাতে চ্যাপ্টা গোল রুটি বানান।",
+            "hi": "गीले हाथों से चपटी गोल रोटियाँ बनाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on a hot pan until both sides have brown spots.",
+            "bn": "গরম তাওয়ায় দুই দিকে হালকা বাদামি ছোপ পড়া পর্যন্ত সেঁকুন।",
+            "hi": "गरम तवे पर दोनों ओर हल्के भूरे दाग आने तक सेंकें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion stay comfortable.",
+            "bn": "ফাইবার হজম আরামদায়ক রাখে।",
+            "hi": "फ़ाइबर पाचन आरामदायक रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-gluten",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "winter"
+      ],
+      "festival": [
+        "lohri",
+        "baisakhi"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "pb-dal-makhani",
+      "title": {
+        "en": "Dal Makhani",
+        "bn": "ডাল মাখানি",
+        "hi": "दाल मखनी"
+      },
+      "cuisine": "punjabi",
+      "region": "punjab",
+      "course": "main",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 50,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "masoor",
+          "qty": 150,
+          "unit": "g",
+          "notes": "whole urad if available"
+        },
+        {
+          "name_key": "rajma",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 80,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "ginger",
+          "qty": 10,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "garlic",
+          "qty": 10,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "ghee",
+          "qty": 20,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "milk",
+          "qty": 100,
+          "unit": "ml",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Soak the dals for 6 hours and boil until very soft.",
+            "bn": "ডাল ৬ ঘণ্টা ভিজিয়ে খুব নরম করে সেদ্ধ করুন।",
+            "hi": "दालें 6 घंटे भिगोकर बहुत नरम होने तक उबालें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook onion, tomato, ginger and garlic into a soft masala.",
+            "bn": "পেঁয়াজ, টমেটো, আদা ও রসুন নরম মসলা করে রাঁধুন।",
+            "hi": "प्याज़, टमाटर, अदरक और लहसुन को नरम मसाला बनाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add the dals and milk, simmer for 20 minutes on low heat.",
+            "bn": "ডাল ও দুধ দিয়ে কম আঁচে ২০ মিনিট ফুটিয়ে নিন।",
+            "hi": "दालें और दूध डालकर धीमी आँच पर 20 मिनट पकाएँ।"
+          },
+          "timer_seconds": 1200
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps the body carry oxygen.",
+            "bn": "আয়রন শরীরে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन शरीर में ऑक्सीजन पहुँचाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "pb-chole",
+      "title": {
+        "en": "Chole",
+        "bn": "ছোলে",
+        "hi": "छोले"
+      },
+      "cuisine": "punjabi",
+      "region": "punjab",
+      "course": "main",
+      "diet_tags": [
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 45,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "chickpea",
+          "qty": 200,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "onion",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "tomato",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "ginger",
+          "qty": 10,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "garlic",
+          "qty": 10,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "cumin",
+          "qty": 5,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "coriander",
+          "qty": 5,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "tamarind",
+          "qty": 10,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "oil",
+          "qty": 15,
+          "unit": "ml",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Soak chickpeas overnight and boil until soft.",
+            "bn": "ছোলা সারারাত ভিজিয়ে নরম করে সেদ্ধ করুন।",
+            "hi": "छोले रातभर भिगोकर नरम होने तक उबालें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Fry onion, ginger, garlic and tomato with cumin and coriander.",
+            "bn": "পেঁয়াজ, আদা, রসুন ও টমেটো জিরে-ধনে দিয়ে ভাজুন।",
+            "hi": "प्याज़, अदरक, लहसुन और टमाटर को जीरा-धनिया के साथ भूनें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add chickpeas, water and tamarind, then simmer for 15 minutes.",
+            "bn": "ছোলা, জল ও তেঁতুল দিয়ে ১৫ মিনিট ফুটিয়ে নিন।",
+            "hi": "छोले, पानी और इमली डालकर 15 मिनट पकाएँ।"
+          },
+          "timer_seconds": 900
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion stay comfortable.",
+            "bn": "ফাইবার হজম আরামদায়ক রাখে।",
+            "hi": "फ़ाइबर पाचन आरामदायक रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps the body carry oxygen.",
+            "bn": "আয়রন শরীরে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन शरीर में ऑक्सीजन पहुँचाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "pb-lassi",
+      "title": {
+        "en": "Sweet Lassi",
+        "bn": "মিষ্টি লassi",
+        "hi": "मीठी लस्सी"
+      },
+      "cuisine": "punjabi",
+      "region": "punjab",
+      "course": "drink",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 5,
+      "budget_level": 1,
+      "serves": 2,
+      "ingredients": [
+        {
+          "name_key": "curd",
+          "qty": 200,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "milk",
+          "qty": 100,
+          "unit": "ml",
+          "notes": ""
+        },
+        {
+          "name_key": "sugar",
+          "qty": 15,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "dates",
+          "qty": 20,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Blend curd, milk and sugar until frothy.",
+            "bn": "দই, দুধ ও চিনি ফেনাযুক্ত করে ব্লেন্ড করুন।",
+            "hi": "दही, दूध और चीनी को झागदार होने तक ब्लेंड करें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add soft dates for a gentle sweetness if you like.",
+            "bn": "চাইলে নরম খেজুর দিয়ে হালকা মিষ্টি করুন।",
+            "hi": "चाहें तो नरम खजूर डालकर हल्की मिठास दें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Serve chilled in a tall glass.",
+            "bn": "লম্বা গ্লাসে ঠান্ডা পরিবেশন করুন।",
+            "hi": "लंबे गिलास में ठंडा परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "summer"
+      ],
+      "festival": [
+        "baisakhi",
+        "lohri"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "pb-aloo-paratha",
+      "title": {
+        "en": "Aloo Paratha",
+        "bn": "আলু পরোটা",
+        "hi": "आलू पराठा"
+      },
+      "cuisine": "punjabi",
+      "region": "punjab",
+      "course": "breakfast",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 30,
+      "budget_level": 1,
+      "serves": 3,
+      "ingredients": [
+        {
+          "name_key": "atta",
+          "qty": 200,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "potato",
+          "qty": 200,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "coriander",
+          "qty": 15,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "ghee",
+          "qty": 20,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "curd",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Boil and mash potatoes with coriander and chilli.",
+            "bn": "আলু সেদ্ধ করে ধনে ও লঙ্কার সঙ্গে ম্যাশ করুন।",
+            "hi": "आलू उबालकर धनिया और मिर्च के साथ मैश करें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Fill the dough balls with potato and roll gently.",
+            "bn": "ময়দার বলের ভিতর আলু ভরে আস্তে বেলে নিন।",
+            "hi": "आटे की लोई में आलू भरकर धीरे बेलें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook on a pan with a little ghee. Serve with curd.",
+            "bn": "প্যানে অল্প ঘি দিয়ে সেঁকুন। দইয়ের সঙ্গে পরিবেশন করুন।",
+            "hi": "पैन में थोड़े घी से सेंकें। दही के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    }
+  ]
+}

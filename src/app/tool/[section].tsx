@@ -28,6 +28,7 @@ import {
   bazaarForMonth,
   budgetBasket,
   buildPassport,
+  fhirPassportBundle,
   createSavingsGroup,
   guidesForMonth,
   moodAverage,
@@ -357,6 +358,17 @@ function ToolSectionScreen() {
                   `<!doctype html><html><body><h1>${t('tools.passportBuild')}</h1>${passportLines(passport, passportLabels)
                     .map((line) => `<p>${line}</p>`)
                     .join('')}<p>${t('tools.passportNote')}</p></body></html>`,
+                )
+              }
+            />
+            <AppButton
+              testID="passport-export-fhir"
+              label={t('tools.exportFhir')}
+              variant="secondary"
+              onPress={() =>
+                downloadHtml(
+                  'ovisphere-passport.fhir.json',
+                  JSON.stringify(fhirPassportBundle(passport), null, 2),
                 )
               }
             />

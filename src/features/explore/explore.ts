@@ -7,6 +7,7 @@ export type ExploreModuleId =
   | 'kitchen'
   | 'garden'
   | 'games'
+  | 'care'
   | 'learn'
   | 'trackers'
   | 'planner'
@@ -37,6 +38,7 @@ export const EXPLORE_MODULES: ReadonlyArray<ExploreModule> = [
   { id: 'kitchen', href: '/kitchen', titleKey: 'kitchen.open', bodyKey: 'kitchen.openBody', flag: 'recipeKitchen', lifeStages: EVERYONE },
   { id: 'garden', href: '/garden', titleKey: 'garden.title', bodyKey: 'garden.subtitle', flag: 'wellnessGarden', lifeStages: EVERYONE },
   { id: 'games', href: '/games', titleKey: 'games.open', bodyKey: 'games.openBody', flag: 'games', lifeStages: EVERYONE },
+  { id: 'care', href: '/care', titleKey: 'care.open', bodyKey: 'care.openBody', flag: 'careHub', lifeStages: EVERYONE },
   { id: 'learn', href: '/learn', titleKey: 'more.learn', bodyKey: 'learn.intro', flag: 'learnCards', lifeStages: EVERYONE },
   { id: 'reminders', href: '/reminders', titleKey: 'more.reminders', bodyKey: 'reminders.intro', flag: 'reminders', lifeStages: EVERYONE },
   { id: 'warning-signs', href: '/warning-signs', titleKey: 'more.warningSigns', bodyKey: 'explore.warningSignsBody', flag: 'warningSigns', lifeStages: EVERYONE },

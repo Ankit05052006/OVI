@@ -28,7 +28,9 @@ describe('recipe content packs', () => {
     expect(byId['recipes-mediterranean']).toBe(10);
     expect(byId['recipes-japanese']).toBe(10);
     expect(byId['recipes-middle-eastern']).toBe(10);
-    expect(allRecipes.length).toBe(120);
+    expect(byId['recipes-gujarat']).toBe(6);
+    expect(byId['recipes-punjab']).toBe(6);
+    expect(allRecipes.length).toBe(132);
   });
 
   it('validates every recipe against the schema', () => {

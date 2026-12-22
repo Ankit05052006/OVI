@@ -6,6 +6,8 @@ import maharashtraRecipes from '../../../content/recipes/maharashtra.json';
 import mediterraneanRecipes from '../../../content/recipes/mediterranean.json';
 import japaneseRecipes from '../../../content/recipes/japanese.json';
 import middleEasternRecipes from '../../../content/recipes/middle-eastern.json';
+import gujaratRecipes from '../../../content/recipes/gujarat.json';
+import punjabRecipes from '../../../content/recipes/punjab.json';
 import ingredientCatalog from '../../../content/ingredients/catalog.json';
 import type { Recipe, RecipePack } from '@/features/content/recipe-schema';
 
@@ -18,6 +20,8 @@ export const RECIPE_PACKS: ReadonlyArray<RecipePack> = [
   mediterraneanRecipes,
   japaneseRecipes,
   middleEasternRecipes,
+  gujaratRecipes,
+  punjabRecipes,
 ] as unknown as RecipePack[];
 
 export const ALL_RECIPES: ReadonlyArray<Recipe> = RECIPE_PACKS.flatMap((pack) => pack.recipes);

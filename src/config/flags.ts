@@ -38,6 +38,7 @@ export type FeatureFlag =
   | 'journeys'
   | 'widgets'
   | 'games'
+  | 'careHub'
   | 'dailyQuiz'
   | 'lifeTrackers'
   | 'office'
@@ -75,6 +76,7 @@ export const FEATURE_FLAGS: Readonly<Record<FeatureFlag, boolean>> = {
   wellnessGarden: true,
   dailyLoop: true,
   games: true,
+  careHub: true,
 
   // Off in release (see the note at the top of this file).
   disguiseMode: false,

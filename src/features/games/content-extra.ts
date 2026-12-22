@@ -145,3 +145,150 @@ export const WORD_POOLS: Record<string, ReadonlyArray<QuizQuestion>> = {
   'word-play': WORD_QUESTIONS,
   proverb: PROVERB_QUESTIONS,
 };
+
+export const SPICE_QUESTIONS: ReadonlyArray<QuizQuestion> = [
+  {
+    id: 's-turmeric',
+    question: { en: 'Which spice gives curry its bright yellow colour?', bn: 'কোন মশলা তরকারিকে উজ্জ্বল হলুদ রং দেয়?', hi: 'कौन सा मसाला सब्ज़ी को चमकीला पीला रंग देता है?' },
+    options: [
+      { en: 'Turmeric (haldi)', bn: 'হলুদ', hi: 'हल्दी' },
+      { en: 'Cumin (jeera)', bn: 'জিরে', hi: 'जीरा' },
+      { en: 'Clove (laung)', bn: 'লবঙ্গ', hi: 'लौंग' },
+    ],
+    answer: 0,
+    why: {
+      en: 'Turmeric, or haldi, is the yellow spice in almost every Indian kitchen.',
+      bn: 'হলুদ প্রায় প্রতিটি ভারতীয় রান্নাঘরের হলুদ মশলা।',
+      hi: 'हल्दी लगभग हर भारतीय रसोई का पीला मसाला है।',
+    },
+  },
+  {
+    id: 's-cumin',
+    question: { en: 'Which small seeds are roasted for dal tadka?', bn: 'ডালের তড়কায় কোন ছোট দানা ভাজা হয়?', hi: 'दाल के तड़के में कौन से छोटे दाने भुने जाते हैं?' },
+    options: [
+      { en: 'Cumin (jeera)', bn: 'জিরে', hi: 'जीरा' },
+      { en: 'Cardamom (elaichi)', bn: 'এলাচ', hi: 'इलायची' },
+      { en: 'Cinnamon (dalchini)', bn: 'দারচিনি', hi: 'दालचीनी' },
+    ],
+    answer: 0,
+    why: {
+      en: 'Cumin seeds sizzle in hot ghee or oil and smell warm and nutty.',
+      bn: 'জিরে গরম ঘি বা তেলে ফুটে ওঠে এবং উষ্ণ সুগন্ধ দেয়।',
+      hi: 'जीरा गरम घी या तेल में चटकता है और गरम सुगंध देता है।',
+    },
+  },
+  {
+    id: 's-cardamom',
+    question: { en: 'Which green pods make kheer and chai smell sweet?', bn: 'কোন সবুজ ফল কheer ও চায়ে মিষ্টি সুগন্ধ দেয়?'.replace('kheer', 'ক্ষীর'), hi: 'कौन सी हरी फली खीर और चाय में मीठी महक देती है?' },
+    options: [
+      { en: 'Cardamom (elaichi)', bn: 'এলাচ', hi: 'इलायची' },
+      { en: 'Black pepper (kali mirch)', bn: 'গোলমরিচ', hi: 'काली मिर्च' },
+      { en: 'Mustard seeds (rai)', bn: 'রাই', hi: 'राई' },
+    ],
+    answer: 0,
+    why: {
+      en: 'Elaichi pods are opened and crushed for sweets and milk drinks.',
+      bn: 'মিষ্টি ও দুধের পানীয়ে এলাচ ভেঙে ব্যবহার করা হয়।',
+      hi: 'मिठाई और दूध के पेय में इलायची तोड़कर डाली जाती है।',
+    },
+  },
+  {
+    id: 's-clove',
+    question: { en: 'Which dried flower buds go into garam masala?', bn: 'গরম মসলায় কোন শুকনো ফুলের কুঁড়ি থাকে?', hi: 'गरम मसाले में कौन सी सूखी फूल-कली होती है?' },
+    options: [
+      { en: 'Clove (laung)', bn: 'লবঙ্গ', hi: 'लौंग' },
+      { en: 'Fenugreek (methi)', bn: 'মেথি', hi: 'मेथी' },
+      { en: 'Turmeric (haldi)', bn: 'হলুদ', hi: 'हल्दी' },
+    ],
+    answer: 0,
+    why: {
+      en: 'Cloves are dried flower buds with a strong, warm taste.',
+      bn: 'লবঙ্গ শুকনো ফুলের কুঁড়ি, স্বাদে গরম ও তীব্র।',
+      hi: 'लौंग सूखी फूल-कली है, स्वाद में गरम और तेज़।',
+    },
+  },
+  {
+    id: 's-cinnamon',
+    question: { en: 'Which rolled bark is used in sweet and spicy dishes?', bn: 'কোন গড়ানো ছাল মিষ্টি ও ঝাল খাবারে ব্যবহার হয়?', hi: 'कौन सी लिपटी छाल मीठे और मसालेदार भोजन में उपयोग होती है?' },
+    options: [
+      { en: 'Cinnamon (dalchini)', bn: 'দারচিনি', hi: 'दालचीनी' },
+      { en: 'Mustard seeds (rai)', bn: 'রাই', hi: 'राई' },
+      { en: 'Asafoetida (hing)', bn: 'হিং', hi: 'हींग' },
+    ],
+    answer: 0,
+    why: {
+      en: 'Dalchini is tree bark that curls into sticks when dried.',
+      bn: 'দারচিনি গাছের ছাল, শুকালে কাঠির মতো গড়িয়ে যায়।',
+      hi: 'दालचीनी पेड़ की छाल है, सूखने पर कड़ी बन जाती है।',
+    },
+  },
+  {
+    id: 's-pepper',
+    question: { en: 'Which spice is called kali mirch?', bn: 'কোন মশলাকে কালো মরিচ বলা হয়?', hi: 'किस मसाले को काली मिर्च कहते हैं?' },
+    options: [
+      { en: 'Black pepper (kali mirch)', bn: 'গোলমরিচ', hi: 'काली मिर्च' },
+      { en: 'Cumin (jeera)', bn: 'জিরে', hi: 'जीरा' },
+      { en: 'Turmeric (haldi)', bn: 'হলুদ', hi: 'हल्दी' },
+    ],
+    answer: 0,
+    why: {
+      en: 'Black pepper is a dried berry, used on eggs, soup and warm drinks.',
+      bn: 'গোলমরিচ শুকনো ফল, ডিম, স্যুপ ও গরম পানীয়ে ব্যবহার হয়।',
+      hi: 'काली मिर्च सूखा फल है, अंडे, सूप और गरम पेय में उपयोग होती है।',
+    },
+  },
+  {
+    id: 's-fenugreek',
+    question: { en: 'Which tiny seeds taste a little bitter and go in methi dishes?', bn: 'কোন ছোট দানার স্বাদ একটু তেতো ও মেথির রান্নায় থাকে?', hi: 'कौन से छोटे दाने थोड़े कड़वे होते हैं और मेथी के खाने में जाते हैं?' },
+    options: [
+      { en: 'Fenugreek seeds (methi)', bn: 'মেথি', hi: 'मेथी' },
+      { en: 'Sesame seeds (til)', bn: 'তিল', hi: 'तिल' },
+      { en: 'Cardamom (elaichi)', bn: 'এলাচ', hi: 'इलायची' },
+    ],
+    answer: 0,
+    why: {
+      en: 'Methi seeds are small and bitter; soaking them softens the taste.',
+      bn: 'মেথি ছোট ও তেতো; ভিজিয়ে রাখলে স্বাদ নরম হয়।',
+      hi: 'मेथी छोटी और कड़वी है; भिगोने से स्वाद हल्का होता है।',
+    },
+  },
+  {
+    id: 's-mustard',
+    question: { en: 'Which tiny round seeds are fried in hot oil to temper a dish?', bn: 'কোন ছোট গোল দানা গরম তেলে ফোড়ন দিতে ভাজা হয়?', hi: 'कौन से छोटे गोल दाने गरम तेल में तड़के के लिए भुने जाते हैं?' },
+    options: [
+      { en: 'Mustard seeds (rai)', bn: 'রাই', hi: 'राई' },
+      { en: 'Clove (laung)', bn: 'লবঙ্গ', hi: 'लौंग' },
+      { en: 'Cinnamon (dalchini)', bn: 'দারচিনি', hi: 'दालचीनी' },
+    ],
+    answer: 0,
+    why: {
+      en: 'Rai seeds pop in hot oil and give a nutty taste to the dish.',
+      bn: 'রাই গরম তেলে ফাটে ও খাবারে বাদামি স্বাদ দেয়।',
+      hi: 'राई गरम तेल में चटकती है और खाने को स्वाद देती है।',
+    },
+  },
+];
+
+WORD_POOLS['name-spice'] = SPICE_QUESTIONS;
+
+export type ThaliItem = {
+  id: string;
+  group: 'grain' | 'protein' | 'veg' | 'fruit';
+  icon: string;
+  label: { en: string; bn: string; hi: string };
+};
+
+export const THALI_ITEMS: ReadonlyArray<ThaliItem> = [
+  { id: 'rice', group: 'grain', icon: '🍚', label: { en: 'Rice', bn: 'ভাত', hi: 'चावल' } },
+  { id: 'roti', group: 'grain', icon: '🫓', label: { en: 'Roti', bn: 'রুটি', hi: 'रोटी' } },
+  { id: 'poha', group: 'grain', icon: '🥣', label: { en: 'Poha', bn: 'পোহা', hi: 'पोहा' } },
+  { id: 'dal', group: 'protein', icon: '🥘', label: { en: 'Dal', bn: 'ডাল', hi: 'दाल' } },
+  { id: 'curd', group: 'protein', icon: '🥛', label: { en: 'Curd', bn: 'দই', hi: 'दही' } },
+  { id: 'egg', group: 'protein', icon: '🥚', label: { en: 'Egg', bn: 'ডিম', hi: 'अंडा' } },
+  { id: 'greens', group: 'veg', icon: '🥬', label: { en: 'Greens', bn: 'শাক', hi: 'साग' } },
+  { id: 'tomato', group: 'veg', icon: '🍅', label: { en: 'Tomato', bn: 'টমেটো', hi: 'टमाटर' } },
+  { id: 'carrot', group: 'veg', icon: '🥕', label: { en: 'Carrot', bn: 'গাজর', hi: 'गाजर' } },
+  { id: 'banana', group: 'fruit', icon: '🍌', label: { en: 'Banana', bn: 'কলা', hi: 'केला' } },
+  { id: 'papaya', group: 'fruit', icon: '🍈', label: { en: 'Papaya', bn: 'পেঁপে', hi: 'पपीता' } },
+  { id: 'lemon', group: 'fruit', icon: '🍋', label: { en: 'Lemon', bn: 'লেবু', hi: 'नींबू' } },
+];

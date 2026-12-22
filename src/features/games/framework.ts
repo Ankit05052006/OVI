@@ -1,6 +1,15 @@
 import type { LifeStage } from '@/lib/settings';
 
-export type GameId = 'daily-quiz' | 'myth-buster' | 'alpona' | 'memory-match' | 'focus-sprint' | 'word-play' | 'proverb';
+export type GameId =
+  | 'daily-quiz'
+  | 'myth-buster'
+  | 'alpona'
+  | 'memory-match'
+  | 'focus-sprint'
+  | 'word-play'
+  | 'proverb'
+  | 'thali-builder'
+  | 'name-spice';
 
 export type GameDef = {
   id: GameId;
@@ -77,6 +86,22 @@ export const GAMES: ReadonlyArray<GameDef> = [
     lifeStages: ['homemaker', 'midlife', 'senior'],
     minutes: '2',
     testID: 'game-proverb',
+  },
+  {
+    id: 'thali-builder',
+    titleKey: 'games.thali',
+    bodyKey: 'games.thaliBody',
+    lifeStages: ALL_LIFE_STAGES,
+    minutes: '3',
+    testID: 'game-thali-builder',
+  },
+  {
+    id: 'name-spice',
+    titleKey: 'games.spice',
+    bodyKey: 'games.spiceBody',
+    lifeStages: ALL_LIFE_STAGES,
+    minutes: '2',
+    testID: 'game-name-spice',
   },
 ];
 
@@ -193,4 +218,24 @@ export function paintAlpona(
     if (target < next.length) next[target] = color;
   }
   return next;
+}
+
+export const THALI_GROUPS = ['grain', 'protein', 'veg', 'fruit'] as const;
+export type ThaliGroup = (typeof THALI_GROUPS)[number];
+
+export type ThaliResult = {
+  stars: 1 | 2 | 3;
+  covered: ThaliGroup[];
+  missing: ThaliGroup[];
+  messageKey: 'games.thaliGreat' | 'games.thaliGood' | 'games.thaliStart';
+};
+
+/** Kind plate scoring: any food choice is welcome, more food groups add stars. */
+export function scoreThali(groups: ReadonlyArray<ThaliGroup>): ThaliResult {
+  const covered = THALI_GROUPS.filter((group) => groups.includes(group));
+  const missing = THALI_GROUPS.filter((group) => !groups.includes(group));
+  const stars = covered.length >= 3 ? 3 : covered.length === 2 ? 2 : 1;
+  const messageKey =
+    stars === 3 ? 'games.thaliGreat' : stars === 2 ? 'games.thaliGood' : 'games.thaliStart';
+  return { stars, covered, missing, messageKey };
 }

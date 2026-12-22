@@ -33,6 +33,7 @@ class Settings:
     community_read_rate_limit: int = 120
     community_post_rate_limit: int = 10
     community_report_rate_limit: int = 10
+    ai_rate_limit: int = 20
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -56,4 +57,5 @@ class Settings:
             community_read_rate_limit=_env_int("COMMUNITY_READ_RATE_LIMIT", 120),
             community_post_rate_limit=_env_int("COMMUNITY_POST_RATE_LIMIT", 10),
             community_report_rate_limit=_env_int("COMMUNITY_REPORT_RATE_LIMIT", 10),
+            ai_rate_limit=_env_int("AI_RATE_LIMIT", 20),
         )

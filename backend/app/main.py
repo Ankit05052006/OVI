@@ -3,11 +3,12 @@ from contextlib import asynccontextmanager
 from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
+from .ai_helper import ask_helper
 from .config import Settings
 from .push import SYNC_BODY, SYNC_TITLE, fcm_sender_from_settings, notify_best_effort
 from .moderation import screen_post_text
 from .ratelimit import MemoryRateLimitStore, PrismaRateLimitStore, RateLimiter
-from .schemas import CommunityPostIn, ModerationIn, OfficeCheckInIn, PushTokenIn, VaultPush
+from .schemas import AiAskIn, CommunityPostIn, ModerationIn, OfficeCheckInIn, PushTokenIn, VaultPush
 from .security import require_token, validate_ciphertext
 from .store import PrismaStore
 
@@ -207,6 +208,12 @@ def create_app(
         if post is None:
             raise HTTPException(status_code=404, detail={"code": "NOT_FOUND"})
         return {"id": post.get("id", post_id), "status": post["status"]}
+
+    @app.post("/v1/ai/ask")
+    async def ai_ask(request: Request, payload: AiAskIn) -> dict:
+        # The helper gets only the question text. Personal logs are not in the schema.
+        await check_limit(request, "ai-ask", config.ai_rate_limit)
+        return ask_helper(payload.question)
 
     @app.put("/v1/sync/push-tokens", status_code=204)
     async def put_push_token(request: Request, payload: PushTokenIn, auth_hash: str = Depends(sync_auth)) -> Response:

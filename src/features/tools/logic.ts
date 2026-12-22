@@ -204,3 +204,79 @@ export function recommendProduct(input: {
   }
   return 'pad';
 }
+
+export type FhirBundle = {
+  resourceType: 'Bundle';
+  type: 'collection';
+  timestamp: string;
+  meta: { tag: Array<{ system: string; code: string; display: string }> };
+  entry: Array<{ resource: Record<string, unknown> }>;
+};
+
+const FHIR_SYSTEM = 'https://ovisphere.app/fhir/CodeSystem/passport';
+
+/** FHIR R4 collection bundle with the same summary as the Health Passport. Draft only. */
+export function fhirPassportBundle(
+  passport: Passport,
+  patientLabel: string = 'Ovisphere user',
+): FhirBundle {
+  const entry: FhirBundle['entry'] = [
+    {
+      resource: {
+        resourceType: 'Patient',
+        id: 'ovisphere-user',
+        name: [{ text: patientLabel.slice(0, 80) || 'Ovisphere user' }],
+      },
+    },
+  ];
+  const observation = (id: string, code: string, display: string, value: Record<string, unknown>) => {
+    entry.push({
+      resource: {
+        resourceType: 'Observation',
+        id,
+        status: 'final',
+        code: {
+          coding: [
+            code === '8665-2'
+              ? { system: 'http://loinc.org', code, display }
+              : { system: FHIR_SYSTEM, code, display },
+          ],
+        },
+        subject: { reference: 'Patient/ovisphere-user' },
+        effectiveDateTime: passport.generatedOn,
+        ...value,
+      },
+    });
+  };
+  observation('period-starts', 'period-starts', 'Period starts logged', {
+    valueInteger: passport.periodStarts,
+  });
+  if (passport.lastPeriodStart) {
+    observation('last-period-start', '8665-2', 'Last menstrual period start date', {
+      valueDateTime: passport.lastPeriodStart,
+    });
+  }
+  if (passport.averageMood !== null) {
+    observation('avg-mood-14d', 'avg-mood-14d', 'Average mood score over 14 days (1-4)', {
+      valueQuantity: { value: passport.averageMood, unit: 'score' },
+    });
+  }
+  observation('symptoms-logged', 'symptoms-logged', 'Days with symptoms logged', {
+    valueInteger: passport.symptomsLogged,
+  });
+  return {
+    resourceType: 'Bundle',
+    type: 'collection',
+    timestamp: `${passport.generatedOn}T00:00:00.000Z`,
+    meta: {
+      tag: [
+        {
+          system: 'https://ovisphere.app/fhir/Tags',
+          code: 'draft-not-medically-reviewed',
+          display: 'Draft summary from Ovisphere. Not medically reviewed.',
+        },
+      ],
+    },
+    entry,
+  };
+}

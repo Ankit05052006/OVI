@@ -64,7 +64,7 @@ test('production build hides unfinished modules and labels draft health text', a
   await expect(page.getByTestId('draft-label')).toBeVisible();
   await expect(page.getByTestId('game-daily-quiz')).toBeVisible();
   await page.goto('/kitchen');
-  await expect(page.getByTestId('kitchen-results')).toContainText('120 recipes', { timeout: 30_000 });
+  await expect(page.getByTestId('kitchen-results')).toContainText('132 recipes', { timeout: 30_000 });
   await expect(page.getByTestId('draft-label')).toBeVisible();
 
   // Disabled module routes are not reachable: they show Soon.

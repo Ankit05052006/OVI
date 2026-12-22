@@ -1,0 +1,832 @@
+{
+  "schema": "ovisphere.recipe-pack.v1",
+  "pack_id": "recipes-gujarat",
+  "version": 1,
+  "region": "gujarat",
+  "cuisine": "gujarati",
+  "generated_on": "2026-12-22",
+  "needs_review": true,
+  "recipes": [
+    {
+      "id": "guj-dhokla",
+      "title": {
+        "en": "Khaman Dhokla",
+        "bn": "খামান ঢোকলা",
+        "hi": "खमण ढोकला"
+      },
+      "cuisine": "gujarati",
+      "region": "gujarat",
+      "course": "snack",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [],
+      "time_minutes": 25,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "besan",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "ginger",
+          "qty": 10,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardseed",
+          "qty": 5,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "oil",
+          "qty": 15,
+          "unit": "ml",
+          "notes": ""
+        },
+        {
+          "name_key": "coriander",
+          "qty": 10,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "water",
+          "qty": 120,
+          "unit": "ml",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Mix besan, water, lemon juice, ginger and chilli into a smooth batter.",
+            "bn": "বেসন, জল, লেবুর রস, আদা ও লঙ্কা মিশিয়ে মসৃণ ব্যাটার বানান।",
+            "hi": "बेसन, पानी, नींबू का रस, अदरक और मिर्च मिलाकर चिकना घोल बनाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Steam the batter in a greased dish for 15 minutes.",
+            "bn": "তেল মাখানো পাত্রে ব্যাটার ঢেলে ১৫ মিনিট ভাপ দিন।",
+            "hi": "तेल लगी कटोरी में घोल डालकर 15 मिनट भाप दें।"
+          },
+          "timer_seconds": 900
+        },
+        {
+          "text": {
+            "en": "Heat oil with mustard seeds, pour on top and finish with coriander.",
+            "bn": "তেলে রাই ফোড়ন দিয়ে উপরে ঢালুন ও ধনে পাতা ছড়ান।",
+            "hi": "तेल में राई तड़का लगाकर ऊपर डालें और धनिया छिड़कें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion stay comfortable.",
+            "bn": "ফাইবার হজম আরামদায়ক রাখে।",
+            "hi": "फ़ाइबर पाचन आरामदायक रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "all-season"
+      ],
+      "festival": [
+        "uttrayan",
+        "navratri"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "guj-methi-thepla",
+      "title": {
+        "en": "Methi Thepla",
+        "bn": "মেথি থেপলা",
+        "hi": "मेथी थेपला"
+      },
+      "cuisine": "gujarati",
+      "region": "gujarat",
+      "course": "bread",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 30,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "atta",
+          "qty": 200,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "besan",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "curd",
+          "qty": 50,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "turmeric",
+          "qty": 5,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "coriander",
+          "qty": 20,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "oil",
+          "qty": 15,
+          "unit": "ml",
+          "notes": ""
+        },
+        {
+          "name_key": "water",
+          "qty": 80,
+          "unit": "ml",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Knead atta, besan, curd, turmeric, coriander and oil into a soft dough.",
+            "bn": "আটা, বেসন, দই, হলুদ, ধনে ও তেল দিয়ে নরম ময়দা মাখান।",
+            "hi": "आटा, बेसन, दही, हल्दी, धनिया और तेल से नरम आटा गूँथें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Roll into thin rounds and cook on a hot pan.",
+            "bn": "পাতলা রুটি বেলে গরম তাওয়ায় সেঁকুন।",
+            "hi": "पतली रोटियाँ बेलकर गरम तवे पर सेंकें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Brush a little oil and serve warm with curd.",
+            "bn": "একটু তেল ব্রাশ করে দইয়ের সঙ্গে গরম পরিবেশন করুন।",
+            "hi": "थोड़ा तेल लगाकर दही के साथ गरम परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "guj-undhiyu",
+      "title": {
+        "en": "Undhiyu",
+        "bn": "উন্ধিয়ু",
+        "hi": "उंधियू"
+      },
+      "cuisine": "gujarati",
+      "region": "gujarat",
+      "course": "main",
+      "diet_tags": [
+        "vegan"
+      ],
+      "allergens": [],
+      "time_minutes": 45,
+      "budget_level": 2,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "potato",
+          "qty": 200,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "brinjal",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "sweetpotato",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "beans",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "peas",
+          "qty": 80,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "coconut",
+          "qty": 30,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardseed",
+          "qty": 5,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "turmeric",
+          "qty": 5,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "oil",
+          "qty": 20,
+          "unit": "ml",
+          "notes": ""
+        },
+        {
+          "name_key": "coriander",
+          "qty": 20,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Cut the vegetables into big pieces.",
+            "bn": "সবজিগুলো বড় টুকরো করে কাটুন।",
+            "hi": "सब्ज़ियों को बड़े टुकड़ों में काटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Heat oil, add mustard seeds, then the vegetables and turmeric.",
+            "bn": "তেলে রাই ফোড়ন দিয়ে সবজি ও হলুদ দিন।",
+            "hi": "तेल में राई तड़काकर सब्ज़ियाँ और हल्दी डालें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cover and cook on low heat for 25 minutes, then add coconut and coriander.",
+            "bn": "ঢেকে কম আঁচে ২৫ মিনিট রান্না করুন, শেষে নারকেল ও ধনে দিন।",
+            "hi": "ढककर धीमी आँच पर 25 मिनट पकाएँ, फिर नारियल और धनिया डालें।"
+          },
+          "timer_seconds": 1500
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion stay comfortable.",
+            "bn": "ফাইবার হজম আরামদায়ক রাখে।",
+            "hi": "फ़ाइबर पाचन आरामदायक रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "iron",
+          "why": {
+            "en": "Iron helps the body carry oxygen.",
+            "bn": "আয়রন শরীরে অক্সিজেন বহনে সাহায্য করে।",
+            "hi": "आयरन शरीर में ऑक्सीजन पहुँचाने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [],
+      "season": [
+        "winter"
+      ],
+      "festival": [
+        "uttrayan"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "guj-kadhi",
+      "title": {
+        "en": "Gujarati Kadhi",
+        "bn": "গুজরাটি কড়ি",
+        "hi": "गुजराती कढ़ी"
+      },
+      "cuisine": "gujarati",
+      "region": "gujarat",
+      "course": "side",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 25,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "curd",
+          "qty": 300,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "besan",
+          "qty": 40,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "ginger",
+          "qty": 10,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "cumin",
+          "qty": 5,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "turmeric",
+          "qty": 3,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "oil",
+          "qty": 10,
+          "unit": "ml",
+          "notes": ""
+        },
+        {
+          "name_key": "water",
+          "qty": 200,
+          "unit": "ml",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Whisk curd, besan, water, turmeric and ginger together.",
+            "bn": "দই, বেসন, জল, হলুদ ও আদা একসঙ্গে ফেটান।",
+            "hi": "दही, बेसन, पानी, हल्दी और अदरक को एक साथ फेंटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Simmer on low heat and stir so it stays smooth.",
+            "bn": "কম আঁচে ফুটিয়ে নাড়তে থাকুন যাতে মসৃণ থাকে।",
+            "hi": "धीमी आँच पर पकाएँ और चिकना रखने के लिए हिलाते रहें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add a cumin tempering and serve with rice.",
+            "bn": "জিরে ফোড়ন দিয়ে ভাতের সঙ্গে পরিবেশন করুন।",
+            "hi": "जीरे का तड़का लगाकर चावल के साथ परोसें।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "all-season"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "guj-handvo",
+      "title": {
+        "en": "Handvo",
+        "bn": "হান্ডভো",
+        "hi": "हांडवो"
+      },
+      "cuisine": "gujarati",
+      "region": "gujarat",
+      "course": "snack",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 40,
+      "budget_level": 1,
+      "serves": 4,
+      "ingredients": [
+        {
+          "name_key": "rice",
+          "qty": 150,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "moong",
+          "qty": 80,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "curd",
+          "qty": 100,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "ginger",
+          "qty": 10,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "chilli",
+          "qty": 2,
+          "unit": "pcs",
+          "notes": ""
+        },
+        {
+          "name_key": "mustardseed",
+          "qty": 5,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "oil",
+          "qty": 15,
+          "unit": "ml",
+          "notes": ""
+        },
+        {
+          "name_key": "coriander",
+          "qty": 15,
+          "unit": "g",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Soak rice and moong for 4 hours, then grind with curd into a batter.",
+            "bn": "চাল ও মুগ ৪ ঘণ্টা ভিজিয়ে দইয়ের সঙ্গে বেটে ব্যাটার বানান।",
+            "hi": "चावल और मूंग 4 घंटे भिगोकर दही के साथ पीसकर घोल बनाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Mix ginger, chilli and coriander into the batter.",
+            "bn": "ব্যাটারে আদা, লঙ্কা ও ধনে মেশান।",
+            "hi": "घोल में अदरक, मिर्च और धनिया मिलाएँ।"
+          }
+        },
+        {
+          "text": {
+            "en": "Cook in a covered pan on low heat until golden on both sides.",
+            "bn": "ঢাকা প্যানে কম আঁচে দুই দিক সোনালি করে রান্না করুন।",
+            "hi": "ढके पैन में धीमी आँच पर दोनों ओर सुनहरा होने तक पकाएँ।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "fibre",
+          "why": {
+            "en": "Fibre helps digestion stay comfortable.",
+            "bn": "ফাইবার হজম আরামদায়ক রাখে।",
+            "hi": "फ़ाइबर पाचन आरामदायक रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "monsoon"
+      ],
+      "festival": [
+        "navratri"
+      ],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    },
+    {
+      "id": "guj-chhaas",
+      "title": {
+        "en": "Masala Chhaas",
+        "bn": "মসলা ছাস",
+        "hi": "मसाला छास"
+      },
+      "cuisine": "gujarati",
+      "region": "gujarat",
+      "course": "drink",
+      "diet_tags": [
+        "veg"
+      ],
+      "allergens": [
+        "contains-dairy"
+      ],
+      "time_minutes": 5,
+      "budget_level": 1,
+      "serves": 2,
+      "ingredients": [
+        {
+          "name_key": "curd",
+          "qty": 200,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "water",
+          "qty": 300,
+          "unit": "ml",
+          "notes": ""
+        },
+        {
+          "name_key": "cumin",
+          "qty": 3,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "mint",
+          "qty": 10,
+          "unit": "g",
+          "notes": ""
+        },
+        {
+          "name_key": "lemon",
+          "qty": 1,
+          "unit": "pcs",
+          "notes": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "en": "Whisk curd and water until light and smooth.",
+            "bn": "দই ও জল হালকা ও মসৃণ করে ফেটান।",
+            "hi": "दही और पानी को हल्का और चिकना होने तक फेंटें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Add roasted cumin, mint and a squeeze of lemon.",
+            "bn": "ভাজা জিরে, পুদিনা ও লেবুর রস দিন।",
+            "hi": "भुना जीरा, पुदीना और नींबू का रस डालें।"
+          }
+        },
+        {
+          "text": {
+            "en": "Serve cool. It is a gentle summer drink.",
+            "bn": "ঠান্ডা পরিবেশন করুন। গরমে এটি হালকা পানীয়।",
+            "hi": "ठंडा परोसें। यह गर्मी का हल्का पेय है।"
+          }
+        }
+      ],
+      "nutrition_tags": [
+        {
+          "tag": "calcium",
+          "why": {
+            "en": "Calcium helps keep bones strong.",
+            "bn": "ক্যালসিয়াম হাড় মজবুত রাখে।",
+            "hi": "कैल्शियम हड्डियाँ मज़बूत रखता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        {
+          "tag": "protein",
+          "why": {
+            "en": "Protein helps build and repair the body.",
+            "bn": "প্রোটিন শরীর গড়তে ও মেরামত করতে সাহায্য করে।",
+            "hi": "प्रोटीन शरीर बनाने और ठीक करने में मदद करता है।"
+          },
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "life_stage_fit": [
+        "girl",
+        "woman",
+        "homemaker",
+        "mother",
+        "midlife",
+        "senior"
+      ],
+      "cycle_phase_fit": [
+        "any"
+      ],
+      "safety_flags": [
+        {
+          "flag": "contains-dairy",
+          "reviewed_by": null,
+          "reviewed_on": null
+        }
+      ],
+      "season": [
+        "summer"
+      ],
+      "festival": [],
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "needs_review": true
+    }
+  ]
+}

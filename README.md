@@ -239,3 +239,18 @@ The launch hardening pass (feature flags, content gate, strict CORS, legal pages
 - Compliance drafts: `CONTENT_REVIEW.md` (434 health strings, 0 reviewed yet), `DATA_INVENTORY.md`, `PLAY_CHECKLIST.md`, `HUMAN_CHECKLIST.md` and `ROLLBACK.md`.
 - Fix privacy-policy URL: `https://ovisphere.pages.dev/privacy-policy.html` (deploy `dist/` before release).
 - Not verified here: Cloudflare Pages deploy, Render backend deploy, production migrations and load test, Android monkey/ANR and device tests, live sync/push on the final APK, physical phones, iOS/APNs, Docker build, doctor/dietitian review, native Bengali/Hindi review, accessibility, Play Console submission and closed testing.
+
+## Update: 22 December 2026 (M2, M3, M7, M8, M9 check, M10 server helper)
+
+Added and checked:
+
+- Kitchen: Gujarat and Punjab recipe packs (6 recipes each, en/bn/hi, draft label). Total 132 recipes.
+- Games: Thali Builder (kind plate score) and Name That Spice (8-question pool). Total 9 games.
+- Care & Calm screen (`/care`, Explore card): Ritu seasons by cycle phase, Rescue Card with 20-minute heat timer, Unexpected Period code-word message and bag checklist, Phone Tutor (6 tips), original Daily Line.
+- Backend: `POST /v1/ai/ask` answers only from a small reviewed library, refuses diagnosis/dosage, returns helplines for emergency phrases, requires an adult gate, drops extra fields. Keyword retriever only; LlamaIndex/ChromaDB are not installed.
+- Health Passport: FHIR R4 draft bundle export button and tests.
+- M9 wearable check: see `docs/WATCH_COMPATIBILITY.md` (Expo SDK 59 beta, `react-native-health-connect` 6.x needs RN 0.89, `@kingstinct/react-native-healthkit` 16.x needs RN 0.79+/React 19, development build required).
+
+Verified: `pnpm typecheck`, `pnpm test` (29 files, 202 tests), `pnpm gate:content`, `pnpm export:web`, Playwright `e2e/care-games.spec.ts`, backend `pytest tests/test_ai_helper.py`.
+
+Not verified: Health Connect/HealthKit import, Wear OS/watchOS apps, PaddleOCR lab scanner, LlamaIndex/ChromaDB vector search, native review of new bn/hi text, on-device speech.
