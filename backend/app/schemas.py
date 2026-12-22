@@ -36,6 +36,14 @@ class ModerationIn(BaseModel):
     action: Literal["approve", "reject"]
 
 
+class LabScanIn(BaseModel):
+    # Only the photo and its mime type are read. Extra fields such as a name are dropped.
+    model_config = ConfigDict(extra="ignore")
+
+    imageBase64: str = Field(min_length=8, max_length=8_000_000)
+    mimeType: Literal["image/png", "image/jpeg", "image/webp"]
+
+
 class AiAskIn(BaseModel):
     # Only the question text is read. Extra fields such as logs are dropped.
     model_config = ConfigDict(extra="ignore")

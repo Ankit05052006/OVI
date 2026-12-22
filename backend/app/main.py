@@ -3,14 +3,23 @@ from contextlib import asynccontextmanager
 from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
-from .ai_helper import ask_helper
+from .ai_helper import TOPICS, ask_helper
+from .ai_retriever import build_semantic_retriever
 from .config import Settings
+from .lab_scanner import InvalidImage, OcrFailed, OcrUnavailable, default_ocr_engine, scan_lab_report
 from .push import SYNC_BODY, SYNC_TITLE, fcm_sender_from_settings, notify_best_effort
 from .moderation import screen_post_text
 from .ratelimit import MemoryRateLimitStore, PrismaRateLimitStore, RateLimiter
-from .schemas import AiAskIn, CommunityPostIn, ModerationIn, OfficeCheckInIn, PushTokenIn, VaultPush
+from .schemas import AiAskIn, CommunityPostIn, LabScanIn, ModerationIn, OfficeCheckInIn, PushTokenIn, VaultPush
 from .security import require_token, validate_ciphertext
 from .store import PrismaStore
+
+
+class _DefaultEngine:
+    """Sentinel: auto-detect PaddleOCR when the caller does not pass an engine."""
+
+
+_DEFAULT_ENGINE = _DefaultEngine()
 
 
 def create_app(
@@ -18,8 +27,16 @@ def create_app(
     push_sender=None,
     settings: Settings | None = None,
     rate_limit_store=None,
+    semantic_retriever=None,
+    ocr_engine=_DEFAULT_ENGINE,
 ) -> FastAPI:
     config = settings or Settings.from_env()
+    # Optional LlamaIndex + ChromaDB retriever. None means keyword only.
+    active_retriever = semantic_retriever
+    if active_retriever is None:
+        active_retriever = build_semantic_retriever(config.ai_retriever, TOPICS)
+    # Optional PaddleOCR engine. None means the lab scan endpoint returns 503.
+    lab_engine = default_ocr_engine() if ocr_engine is _DEFAULT_ENGINE else ocr_engine
     using_prisma = store is None
     vault_store = store if store is not None else PrismaStore(config.database_url)
     sender = push_sender if push_sender is not None else fcm_sender_from_settings(config)
@@ -213,7 +230,22 @@ def create_app(
     async def ai_ask(request: Request, payload: AiAskIn) -> dict:
         # The helper gets only the question text. Personal logs are not in the schema.
         await check_limit(request, "ai-ask", config.ai_rate_limit)
-        return ask_helper(payload.question)
+        return ask_helper(payload.question, retriever=active_retriever)
+
+    @app.post("/v1/labs/scan")
+    async def lab_scan(request: Request, payload: LabScanIn) -> dict:
+        # The photo is read into a draft and dropped. Nothing is stored or logged.
+        await check_limit(request, "lab-scan", config.lab_scan_rate_limit)
+        if lab_engine is None:
+            raise HTTPException(status_code=503, detail={"code": "OCR_NOT_CONFIGURED"})
+        try:
+            return scan_lab_report(payload.imageBase64, payload.mimeType, lab_engine)
+        except InvalidImage as exc:
+            raise HTTPException(status_code=exc.status_code, detail={"code": exc.code})
+        except OcrUnavailable:
+            raise HTTPException(status_code=503, detail={"code": "OCR_NOT_CONFIGURED"})
+        except OcrFailed:
+            raise HTTPException(status_code=500, detail={"code": "OCR_FAILED"})
 
     @app.put("/v1/sync/push-tokens", status_code=204)
     async def put_push_token(request: Request, payload: PushTokenIn, auth_hash: str = Depends(sync_auth)) -> Response:

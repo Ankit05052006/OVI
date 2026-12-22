@@ -4,8 +4,10 @@ The helper answers only from a small reviewed-content library. It never receives
 or stores personal logs, and it refuses diagnosis and dosage questions. When an
 emergency phrase is detected it returns helpline numbers instead of an answer.
 
-LlamaIndex + ChromaDB can replace the keyword retriever later; the public
-function signature stays the same.
+The keyword scorer is always the default. An optional LlamaIndex + ChromaDB
+retriever (``ai_retriever.py``, env ``AI_RETRIEVER=llamaindex``) can add recall
+when no keyword matches, but emergency and refusal rules always run first and
+answer text always comes from the reviewed cards below.
 """
 
 from __future__ import annotations
@@ -112,6 +114,8 @@ TOPICS: list[dict[str, Any]] = [
     },
 ]
 
+TOPICS_BY_ID: dict[str, dict[str, Any]] = {topic["id"]: topic for topic in TOPICS}
+
 
 def _matches(patterns: list[str], text: str) -> bool:
     return any(re.search(pattern, text) for pattern in patterns)
@@ -121,10 +125,11 @@ def _normalise(question: str) -> str:
     return re.sub(r"\s+", " ", question.lower()).strip()
 
 
-def ask_helper(question: str) -> dict[str, Any]:
+def ask_helper(question: str, retriever: Any | None = None) -> dict[str, Any]:
     """Return a safe reply for an adult question. Never stores or echoes logs."""
     text = _normalise(question)
 
+    # Safety rules always run first, before the keyword or semantic retriever.
     if _matches(EMERGENCY_PATTERNS, text):
         return {
             "status": "emergency",
@@ -155,7 +160,30 @@ def ask_helper(question: str) -> dict[str, Any]:
             best_score = score
 
     if best_topic is not None:
-        return {"status": "answer", "topic": best_topic["id"], "answer": best_topic["answer"], "helplines": []}
+        return {
+            "status": "answer",
+            "topic": best_topic["id"],
+            "answer": best_topic["answer"],
+            "helplines": [],
+            "retriever": "keyword",
+        }
+
+    # Optional semantic retriever: it returns a reviewed card id only, and the
+    # answer text still comes from the reviewed library above.
+    if retriever is not None:
+        try:
+            topic_id = retriever.search(text)
+        except Exception:
+            topic_id = None
+        card = TOPICS_BY_ID.get(topic_id) if isinstance(topic_id, str) else None
+        if card is not None:
+            return {
+                "status": "answer",
+                "topic": card["id"],
+                "answer": card["answer"],
+                "helplines": [],
+                "retriever": getattr(retriever, "name", "llamaindex"),
+            }
 
     return {
         "status": "fallback",
