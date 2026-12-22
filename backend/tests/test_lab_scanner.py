@@ -8,7 +8,6 @@ from app.lab_scanner import (
     MAX_IMAGE_BYTES,
     build_draft,
     decode_image,
-    default_ocr_engine,
     parse_line,
 )
 from app.main import create_app
@@ -85,6 +84,7 @@ def test_parse_line_reads_value_unit_and_range():
 def test_parse_line_reads_whole_numbers_and_other_tests():
     assert parse_line("Fasting Blood Sugar: 98 mg/dL")["value"] == 98
     assert parse_line("Fasting Blood Sugar: 98 mg/dL")["unit"] == "mg/dL"
+    assert parse_line("Hemoglobin (normal): 13.2 g/dL")["value"] == 13.2
     assert parse_line("TSH: 2.1 mIU/L")["testId"] == "tsh"
     assert parse_line("HBA1C 6.4 %")["testId"] == "hba1c"
     assert parse_line("Vitamin D 18 ng/mL")["testId"] == "vitamin-d"
@@ -188,6 +188,8 @@ def test_scan_endpoint_rejects_bad_images(scan_app):
 
         empty = client.post("/v1/labs/scan", json={"imageBase64": "", "mimeType": "image/png"})
         assert empty.status_code == 422
+        too_long = scan(client, image="A" * 8_000_001)
+        assert too_long.status_code == 422
         assert engine.calls == []
 
 
@@ -196,10 +198,8 @@ def test_scan_endpoint_returns_503_without_paddleocr(sender):
         store=InMemoryStore(),
         push_sender=sender,
         settings=Settings(),
+        ocr_engine=None,
     )
-    # No engine injected and PaddleOCR is not installed in the test environment.
-    if default_ocr_engine() is not None:
-        pytest.skip("PaddleOCR is installed here; the 503 path needs a missing engine.")
     with TestClient(app) as client:
         res = scan(client)
         assert res.status_code == 503

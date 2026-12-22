@@ -3,7 +3,7 @@
 Reads a lab report photo into a draft list of values. It never stores the image
 or the result, never gives advice, and marks every value for user confirmation.
 
-PaddleOCR is optional: install ``backend/requirements-ai.txt`` to enable it.
+PaddleOCR is optional: install ``backend/requirements-ocr.txt`` to enable it.
 Without it the endpoint returns 503 OCR_NOT_CONFIGURED. OCR runs locally on the
 server; no image leaves the server process, and no OCR text is logged.
 """
@@ -18,7 +18,6 @@ from typing import Any, Protocol
 
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 ALLOWED_MIME_TYPES = ("image/png", "image/jpeg", "image/webp")
-MAX_VALUES = 40
 LOW_CONFIDENCE = 0.75
 MAX_NUMBER = 100_000.0
 
@@ -63,12 +62,12 @@ TESTS: list[dict[str, Any]] = [
     {"id": "ferritin", "name": "Ferritin", "aliases": [r"ferritin"]},
     {"id": "fasting-glucose", "name": "Fasting blood sugar", "aliases": [r"fasting\s*(?:blood\s*)?(?:sugar|glucose)", r"\bfbs\b", r"\bfpg\b"]},
     {"id": "total-cholesterol", "name": "Total cholesterol", "aliases": [r"total\s*cholesterol", r"cholesterol\s*[-:]?\s*total"]},
-    {"id": "ldl", "name": "LDL cholesterol", "aliases": [r"\bldl(?:\s*[- ]?\s*c)?\b", r"\bldl\s*cholesterol\b"]},
-    {"id": "hdl", "name": "HDL cholesterol", "aliases": [r"\bhdl(?:\s*[- ]?\s*c)?\b", r"\bhdl\s*cholesterol\b"]},
+    {"id": "ldl", "name": "LDL cholesterol", "aliases": [r"\bldl(?:\s*[- ]?\s*c)?\b"]},
+    {"id": "hdl", "name": "HDL cholesterol", "aliases": [r"\bhdl(?:\s*[- ]?\s*c)?\b"]},
     {"id": "triglycerides", "name": "Triglycerides", "aliases": [r"triglycerides?", r"\btg\b"]},
     {"id": "creatinine", "name": "Creatinine", "aliases": [r"creatinine"]},
     {"id": "platelets", "name": "Platelet count", "aliases": [r"platelets?(?:\s*count)?", r"\bplt\b"]},
-    {"id": "wbc", "name": "White blood cells", "aliases": [r"white\s*blood\s*(?:cell|cells|count)", r"\bwbc\b", r"total\s*leu[ck]ocyte\s*count", r"\btlc\b"]},
+    {"id": "wbc", "name": "White blood cells", "aliases": [r"white\s*blood\s*(?:cells?|count)", r"\bwbc\b", r"total\s*leu[ck]ocyte\s*count", r"\btlc\b"]},
     {"id": "rbc", "name": "Red blood cells", "aliases": [r"red\s*blood\s*(?:cell|cells|count)", r"\brbc\b"]},
     {"id": "esr", "name": "ESR", "aliases": [r"\besr\b", r"erythrocyte\s*sedimentation"]},
 ]
@@ -81,7 +80,7 @@ _ALIAS_PATTERNS: list[tuple[dict[str, Any], re.Pattern[str]]] = [
 # Unit starts with a letter, %, µ or / (for "/uL"). Digits are allowed after that.
 _UNIT_RE = re.compile(r"\s*([a-zA-Zµμ/%^][a-zA-Z0-9µμ/%^.]*)")
 _RANGE_RE = re.compile(r"\(?\s*(\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*\)?")
-_RANGE_WORDS_RE = re.compile(r"\b(?:range|reference|normal)\b")
+_RANGE_WORDS_RE = re.compile(r"\b(?:range|reference)\b")
 
 
 def decode_image(image_base64: str, mime_type: str) -> bytes:
@@ -173,9 +172,6 @@ def build_draft(lines: list[dict[str, Any]], engine_name: str = "paddleocr") -> 
         except (TypeError, ValueError):
             confidence = 0.0
         confidence = max(0.0, min(1.0, confidence))
-        if confidence < LOW_CONFIDENCE:
-            # Low-confidence lines still make a draft, but they are flagged below.
-            pass
         parsed = parse_line(text)
         if parsed is None:
             continue
@@ -190,11 +186,8 @@ def build_draft(lines: list[dict[str, Any]], engine_name: str = "paddleocr") -> 
         if parsed["confidence"] > existing["confidence"]:
             entries[parsed["testId"]] = parsed
 
-    all_values = list(entries.values())
-    values = all_values[:MAX_VALUES]
+    values = list(entries.values())
     warnings = [DRAFT_WARNING]
-    if len(all_values) > MAX_VALUES:
-        warnings.append(f"Only the first {MAX_VALUES} values are shown. Check the full report.")
     for name in sorted(duplicates):
         warnings.append(f"More than one value was found for {name}. Check which one is right.")
     if any(value["lowConfidence"] for value in values):
@@ -267,9 +260,7 @@ def scan_lab_report(image_base64: str, mime_type: str, engine: OcrEngine | None)
     data = decode_image(image_base64, mime_type)
     try:
         lines = engine.recognize(data)
-    except OcrUnavailable:
-        raise
-    except InvalidImage:
+    except (OcrUnavailable, InvalidImage):
         raise
     except Exception as exc:
         raise OcrFailed("The OCR engine could not read the image.") from exc

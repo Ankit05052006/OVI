@@ -153,14 +153,14 @@ def test_missing_optional_packages_fall_back_to_keyword(monkeypatch):
         monkeypatch.setitem(sys.modules, name, None)
     assert build_semantic_retriever("keyword", TOPICS) is None
     assert build_semantic_retriever("llamaindex", TOPICS) is None
-    assert build_semantic_retriever("chroma", TOPICS) is None
+    assert build_semantic_retriever("other", TOPICS) is None
 
 
 def test_settings_retriever_mode_from_env(monkeypatch):
     assert Settings.from_env().ai_retriever == "keyword"
     monkeypatch.setenv("AI_RETRIEVER", " LlamaIndex ")
     assert Settings.from_env().ai_retriever == "llamaindex"
-    monkeypatch.setenv("AI_RETRIEVER", "other")
+    monkeypatch.setenv("AI_RETRIEVER", "chroma")
     assert Settings.from_env().ai_retriever == "keyword"
 
 
@@ -203,10 +203,14 @@ def test_real_llamaindex_chromadb_retriever_when_installed():
     assert isinstance(retriever, LlamaIndexChromaRetriever)
     # A question with no direct keyword hit still finds the reviewed iron card.
     assert retriever.search("I feel weak and dizzy") == "iron-foods"
-    # An unrelated question finds nothing.
+    assert retriever.search("I feel weak") == "iron-foods"
+    # Unrelated questions below the threshold find nothing.
     assert retriever.search("Tell me about moon gardening") is None
+    assert retriever.search("I have a headache and fever") is None
+    assert retriever.search("my hair is falling out") is None
     # The safety rules still run before the real retriever.
-    with TestClient(create_app(store=InMemoryStore(), push_sender=FakeSender(), settings=Settings(ai_retriever="llamaindex"))) as client:
+    app = create_app(store=InMemoryStore(), push_sender=FakeSender(), settings=Settings(ai_retriever="llamaindex"))
+    with TestClient(app) as client:
         answer = ask(client, "I feel weak and dizzy").json()
         assert answer["status"] == "answer"
         assert answer["topic"] == "iron-foods"

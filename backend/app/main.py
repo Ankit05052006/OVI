@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.concurrency import run_in_threadpool
 
 from .ai_helper import TOPICS, ask_helper
 from .ai_retriever import build_semantic_retriever
@@ -15,11 +16,8 @@ from .security import require_token, validate_ciphertext
 from .store import PrismaStore
 
 
-class _DefaultEngine:
-    """Sentinel: auto-detect PaddleOCR when the caller does not pass an engine."""
-
-
-_DEFAULT_ENGINE = _DefaultEngine()
+# Sentinel: auto-detect PaddleOCR when the caller does not pass an engine.
+_DEFAULT_ENGINE = object()
 
 
 def create_app(
@@ -239,7 +237,8 @@ def create_app(
         if lab_engine is None:
             raise HTTPException(status_code=503, detail={"code": "OCR_NOT_CONFIGURED"})
         try:
-            return scan_lab_report(payload.imageBase64, payload.mimeType, lab_engine)
+            # OCR is slow CPU work; run it in a worker thread so other requests are not blocked.
+            return await run_in_threadpool(scan_lab_report, payload.imageBase64, payload.mimeType, lab_engine)
         except InvalidImage as exc:
             raise HTTPException(status_code=exc.status_code, detail={"code": exc.code})
         except OcrUnavailable:

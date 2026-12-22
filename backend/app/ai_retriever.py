@@ -20,7 +20,6 @@ import re
 import uuid
 from typing import Any, Protocol
 
-RETRIEVER_MODES = ("keyword", "llamaindex", "chroma")
 # A large prime keeps unrelated words from landing in the same hashed bucket.
 EMBEDDING_DIM = 8191
 # Stemmed word overlap needed before a card counts as a match. A single shared
@@ -86,10 +85,7 @@ def card_text(topic: dict[str, Any]) -> str:
 
 
 def _build_hashing_embedding_class():
-    try:
-        from llama_index.core.embeddings import BaseEmbedding
-    except ImportError:
-        from llama_index.embeddings.base import BaseEmbedding  # older llama-index-core
+    from llama_index.core.embeddings import BaseEmbedding
 
     class OvisphereHashingEmbedding(BaseEmbedding):
         @classmethod
@@ -144,14 +140,13 @@ class LlamaIndexChromaRetriever:
             Document(text=card_text(topic), id_=topic["id"], metadata={"topic": topic["id"]})
             for topic in topics
         ]
-        self._index = VectorStoreIndex.from_documents(
+        index = VectorStoreIndex.from_documents(
             documents,
             storage_context=storage_context,
             embed_model=embedding_class(),
             show_progress=False,
         )
-        self._retriever = self._index.as_retriever(similarity_top_k=top_k)
-        self._known_ids = {topic["id"] for topic in topics}
+        self._retriever = index.as_retriever(similarity_top_k=top_k)
         self._card_vectors = {topic["id"]: hashing_embedding(card_text(topic)) for topic in topics}
         self._min_score = min_score
 
@@ -164,10 +159,8 @@ class LlamaIndexChromaRetriever:
         best_id: str | None = None
         best_score = 0.0
         for node in nodes or []:
-            source = getattr(node, "node", node)
-            metadata = getattr(node, "metadata", None) or getattr(source, "metadata", None) or {}
-            topic_id = metadata.get("topic")
-            if topic_id not in self._known_ids:
+            topic_id = getattr(node, "metadata", {}).get("topic")
+            if not isinstance(topic_id, str) or topic_id not in self._card_vectors:
                 continue
             # Re-score with the known local cosine so the threshold does not
             # depend on how a LlamaIndex or ChromaDB version scales scores.
@@ -182,7 +175,7 @@ class LlamaIndexChromaRetriever:
 
 def build_semantic_retriever(mode: str, topics: list[dict[str, Any]]) -> SemanticRetriever | None:
     """Build the optional retriever. Returns None (keyword only) when it is off or missing."""
-    if mode not in ("llamaindex", "chroma"):
+    if mode != "llamaindex":
         return None
     try:
         return LlamaIndexChromaRetriever(topics)

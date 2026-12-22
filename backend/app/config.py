@@ -34,8 +34,8 @@ class Settings:
     community_post_rate_limit: int = 10
     community_report_rate_limit: int = 10
     ai_rate_limit: int = 20
-    # "keyword" is always on. "llamaindex" or "chroma" adds the optional
-    # LlamaIndex + ChromaDB retriever when backend/requirements-ai.txt is installed.
+    # "keyword" is always on. "llamaindex" adds the optional LlamaIndex + ChromaDB
+    # retriever when backend/requirements-ai.txt is installed.
     ai_retriever: str = "keyword"
     lab_scan_rate_limit: int = 10
 
@@ -69,4 +69,4 @@ class Settings:
 
 def _retriever_mode(raw: str) -> str:
     mode = raw.strip().lower()
-    return mode if mode in ("llamaindex", "chroma") else "keyword"
+    return "llamaindex" if mode == "llamaindex" else "keyword"
