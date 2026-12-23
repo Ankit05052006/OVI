@@ -873,7 +873,7 @@
   "healthImport.scanBody": "Choose a clear photo of a printed lab report. Ovisphere reads common tests into a draft list to check.",
   "healthImport.scanPrivacy": "The photo goes to the Ovisphere server only to read the text. It is not stored. Nothing is kept on this phone.",
   "healthImport.scanChoose": "Choose a report photo",
-  "healthImport.scanNativeNote": "Photo scan works in the web app for now. Enter values by hand below.",
+  "healthImport.scanNativeNote": "Photo scan is not available here. Enter values by hand below.",
   "healthImport.scanReading": "Reading the photo…",
   "healthImport.scanDraftTitle": "Check these values",
   "healthImport.scanDraftNote": "Draft only. Check each value against your report and talk to a doctor or lab. This is not a diagnosis. These values are not saved.",

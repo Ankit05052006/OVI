@@ -329,3 +329,10 @@ Only the four lines that show a reference range in the image got `referenceRange
 - New text keys: 19 `healthImport.scan*` keys and 3 `games.*` keys (`pickOfDay`, `listen`, `stop`) in en/bn/hi with draft metadata in `content/health-text.json` (553 strings checked).
 - Verified: `pnpm typecheck`, `pnpm lint` (0 errors), `pnpm test` (31 files, 224 tests, including new `tests/lab-scan.test.ts`), `pnpm check:release`, `pnpm export:web`, Playwright `e2e/health-import.spec.ts` and `e2e/games.spec.ts` (2 passed, including the new lab scan browser test). Backend code was not changed.
 - Not verified: a scan against the live server with a real report photo (the browser test uses a fake scan reply), the photo picker on a phone, and speech output with real voices on a phone.
+
+## Update: 23 December 2026 (lab scan photo picker on phone)
+
+- The lab scan card now has a photo picker on Android and iOS through `expo-image-picker` (`launchImageLibraryAsync`, base64, quality 0.8). It uses the system photo picker and accepts PNG, JPEG or WebP up to 5 MB. The photo type is read from the base64 bytes first, because the picker can report the original type while the encoded photo is JPEG. The web file input stays as before, and manual entry stays below the card as the fallback.
+- `app.json` adds the `expo-image-picker` plugin with `photosPermission` text and turns off camera and microphone permissions. The app also blocks `CAMERA`, `RECORD_AUDIO`, `READ_EXTERNAL_STORAGE` and `WRITE_EXTERNAL_STORAGE` on Android. The fallback note now says photo scan is not available here.
+- Verified: `pnpm typecheck`, Vitest and the content gate.
+- Not verified: opening the system photo picker on a real Android or iOS phone, and a phone scan with a real report photo. No phone or emulator test was run.

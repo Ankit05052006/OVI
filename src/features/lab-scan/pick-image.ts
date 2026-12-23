@@ -1,19 +1,28 @@
-// Picks a lab report photo on web. The phone build has no photo picker yet,
-// so this reports that picking is not available and the screen asks for hand entry.
+// Picks a lab report photo: the web build uses a file input, and Android/iOS
+// use the system photo picker from expo-image-picker. When no picker is
+// available, picking is not offered and the screen asks for hand entry.
+import * as ImagePicker from 'expo-image-picker';
 import { Platform } from 'react-native';
 
-import { checkLabImageFile, type LabMimeType } from './lab-scan';
+import {
+  base64ByteLength,
+  checkLabImageFile,
+  isLabMimeType,
+  labMimeFromBase64,
+  labMimeFromFileName,
+  type LabMimeType,
+} from './lab-scan';
 
 export type LabPickResult =
   | { ok: true; imageBase64: string; mimeType: LabMimeType }
   | { ok: false; reason: 'cancelled' | 'type' | 'size' | 'read' };
 
 export function canPickLabImage(): boolean {
-  return Platform.OS === 'web' && typeof document !== 'undefined';
+  if (Platform.OS === 'web') return typeof document !== 'undefined';
+  return Platform.OS === 'android' || Platform.OS === 'ios';
 }
 
-export async function pickLabImage(): Promise<LabPickResult> {
-  if (!canPickLabImage()) return { ok: false, reason: 'read' };
+function pickWebLabImage(): Promise<LabPickResult> {
   return new Promise((resolve) => {
     const input = document.createElement('input');
     input.type = 'file';
@@ -52,4 +61,38 @@ export async function pickLabImage(): Promise<LabPickResult> {
     document.body.appendChild(input);
     input.click();
   });
+}
+
+async function pickNativeLabImage(): Promise<LabPickResult> {
+  let result: ImagePicker.ImagePickerResult;
+  try {
+    result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      allowsMultipleSelection: false,
+      base64: true,
+      quality: 0.8,
+    });
+  } catch {
+    return { ok: false, reason: 'read' };
+  }
+  if (result.canceled) return { ok: false, reason: 'cancelled' };
+  const asset = result.assets?.[0];
+  const base64 = asset?.base64?.trim() ?? '';
+  if (!base64) return { ok: false, reason: 'read' };
+  // The picker may report the original type while the base64 data is JPEG.
+  // The bytes decide the type first, then the picker fields.
+  const mimeType =
+    labMimeFromBase64(base64) ??
+    (isLabMimeType(asset?.mimeType) ? asset.mimeType : null) ??
+    labMimeFromFileName(asset?.fileName);
+  if (!mimeType) return { ok: false, reason: 'type' };
+  const check = checkLabImageFile({ type: mimeType, size: base64ByteLength(base64) });
+  if (check !== 'ok') return { ok: false, reason: check };
+  return { ok: true, imageBase64: base64, mimeType };
+}
+
+export async function pickLabImage(): Promise<LabPickResult> {
+  if (!canPickLabImage()) return { ok: false, reason: 'read' };
+  if (Platform.OS === 'web') return pickWebLabImage();
+  return pickNativeLabImage();
 }

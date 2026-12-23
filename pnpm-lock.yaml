@@ -227,6 +227,9 @@ importers:
       expo-image:
         specifier: ~59.0.0
         version: 59.0.1(expo@59.0.2)(react-native-web@0.22.0-rc.0(@types/react@19.3.4)(react-dom@19.3.0(react@19.3.0))(react-native@0.89.0(@babel/core@7.29.20(supports-color@8.1.1))(@react-native/metro-config@0.89.1(@babel/core@7.29.20(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.89.0(@babel/core@7.29.20(supports-color@8.1.1))(@react-native/metro-config@0.89.1(@babel/core@7.29.20(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+      expo-image-picker:
+        specifier: ~59.0.1
+        version: 59.0.1(expo@59.0.2)
       expo-linking:
         specifier: ~59.0.0
         version: 59.0.0(expo@59.0.2)(react-native@0.89.0(@babel/core@7.29.20(supports-color@8.1.1))(@react-native/metro-config@0.89.1(@babel/core@7.29.20(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3)
@@ -2484,6 +2487,16 @@ packages:
 
   expo-haptics@59.0.0:
     resolution: {integrity: sha512-WetyLkwWsXiPNzfyFQMP97TPOzKHoLPqDlvyW0d8Y809mjkb3ZneBBZI4j133g1VxxoE0hjsM4DkooKWVvXtdg==}
+    peerDependencies:
+      expo: '*'
+
+  expo-image-loader@59.0.0:
+    resolution: {integrity: sha512-qiA5sscufuzIdAskOZj8HFzUkA2cf8nuvNjzmbJgA/rMrCE1oY9SWsTFeZ7cSlSyzWtui5WMbe4EJyoRAbwR8A==}
+    peerDependencies:
+      expo: '*'
+
+  expo-image-picker@59.0.1:
+    resolution: {integrity: sha512-RheMIn7VbRaHjkkvps6XE7qC9eeUP1GlOK+gNZ/cQeecLU57o9wmx0Qd+AyHfanEOA9edjyA5xWixA/1NBH/aQ==}
     peerDependencies:
       expo: '*'
 
@@ -6894,6 +6907,15 @@ snapshots:
   expo-haptics@59.0.0(expo@59.0.2):
     dependencies:
       expo: 59.0.2(80102d24d3264e7b53131c5482553ff0)
+
+  expo-image-loader@59.0.0(expo@59.0.2):
+    dependencies:
+      expo: 59.0.2(80102d24d3264e7b53131c5482553ff0)
+
+  expo-image-picker@59.0.1(expo@59.0.2):
+    dependencies:
+      expo: 59.0.2(80102d24d3264e7b53131c5482553ff0)
+      expo-image-loader: 59.0.0(expo@59.0.2)
 
   expo-image@59.0.1(expo@59.0.2)(react-native-web@0.22.0-rc.0(@types/react@19.3.4)(react-dom@19.3.0(react@19.3.0))(react-native@0.89.0(@babel/core@7.29.20(supports-color@8.1.1))(@react-native/metro-config@0.89.1(@babel/core@7.29.20(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.89.0(@babel/core@7.29.20(supports-color@8.1.1))(@react-native/metro-config@0.89.1(@babel/core@7.29.20(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0):
     dependencies:

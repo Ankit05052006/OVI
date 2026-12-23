@@ -15,6 +15,14 @@ until the device health bridge is tested on a phone.
   `OvisphereHealth` module (read-only).
 - The screen shows the draft health label because its text is not reviewed by a
   doctor or native speaker yet.
+- Lab report scan: a photo picker for PNG, JPEG or WebP up to 5 MB. Web uses a
+  file input; Android and iOS use `expo-image-picker` (`launchImageLibraryAsync`
+  with base64 output, quality 0.8) and the system photo picker. The photo goes to
+  `POST /v1/labs/scan` only to read the text, then the draft values are shown for
+  checking and never saved. Manual entry stays below for hand entry on any
+  screen where no picker is available. The app blocks camera, microphone and
+  external storage permissions; iOS gets only `NSPhotoLibraryUsageDescription`
+  (`cameraPermission: false`, `microphonePermission: false` in `app.json`).
 
 ## Device import bridge
 
@@ -125,6 +133,10 @@ flow passes. Development and demo builds turn all flags on.
 
 - Real Health Connect and HealthKit reads on a phone or emulator, the permission
   dialog, the rationale screen and the 7-day device import result.
+- The lab scan photo picker on a real Android or iOS phone (system picker,
+  permission text and a scan with a real report photo). Only the web picker is
+  covered by the browser test; the phone picker is covered by unit tests and
+  typecheck.
 - iOS build: no Mac, Xcode or CocoaPods here, so the Swift code and podspec were
   not compiled.
 - The `healthImport` flag remains off in release builds.

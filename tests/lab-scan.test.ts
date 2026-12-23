@@ -1,8 +1,14 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { describe, expect, it, vi } from 'vitest';
 
 import {
   MAX_LAB_IMAGE_BYTES,
+  base64ByteLength,
   checkLabImageFile,
+  labMimeFromBase64,
+  labMimeFromFileName,
   sanitizeLabScanResponse,
   scanLabReport,
   type LabScanDraft,
@@ -30,6 +36,22 @@ describe('lab scan logic', () => {
     expect(checkLabImageFile({ type: 'image/gif', size: 1024 })).toBe('type');
     expect(checkLabImageFile({ type: 'image/png', size: 0 })).toBe('size');
     expect(checkLabImageFile({ type: 'image/png', size: MAX_LAB_IMAGE_BYTES + 1 })).toBe('size');
+  });
+
+  it('reads the photo type and size from the picked photo data', () => {
+    expect(labMimeFromBase64('iVBORw0KGgoAAA')).toBe('image/png');
+    expect(labMimeFromBase64('/9j/4AAQSkZJRg')).toBe('image/jpeg');
+    expect(labMimeFromBase64('UklGRhIAAABXRUJQ')).toBe('image/webp');
+    expect(labMimeFromBase64('R0lGODlh')).toBeNull();
+    expect(labMimeFromFileName('report.PNG')).toBe('image/png');
+    expect(labMimeFromFileName('scan.jpeg')).toBe('image/jpeg');
+    expect(labMimeFromFileName('scan.webp')).toBe('image/webp');
+    expect(labMimeFromFileName('scan.gif')).toBeNull();
+    expect(labMimeFromFileName(null)).toBeNull();
+    expect(base64ByteLength('')).toBe(0);
+    expect(base64ByteLength('AAAA')).toBe(3);
+    expect(base64ByteLength('AAA=')).toBe(2);
+    expect(base64ByteLength('AA==')).toBe(1);
   });
 
   it('keeps only clean draft values and always asks for confirmation', () => {
@@ -133,5 +155,44 @@ describe('lab scan logic', () => {
       expect(draft.values).toEqual([]);
       expect(draft.requiresConfirmation).toBe(true);
     }
+  });
+});
+
+describe('lab scan phone photo picker wiring', () => {
+  const root = join(__dirname, '..');
+  const read = (path: string) => readFileSync(join(root, path), 'utf8');
+
+  it('uses expo-image-picker on the phone and keeps the web picker', () => {
+    const pkg = JSON.parse(read('package.json')) as { dependencies: Record<string, string> };
+    expect(pkg.dependencies['expo-image-picker']).toBeTruthy();
+    const source = read('src/features/lab-scan/pick-image.ts');
+    expect(source).toContain("import * as ImagePicker from 'expo-image-picker'");
+    expect(source).toContain('ImagePicker.launchImageLibraryAsync');
+    expect(source).toContain('base64: true');
+    expect(source).toContain("input.type = 'file'");
+    expect(source).toContain("Platform.OS === 'web'");
+  });
+
+  it('adds the photo picker plugin and blocks camera and storage permissions', () => {
+    const expo = JSON.parse(read('app.json')).expo as {
+      android: { blockedPermissions: string[] };
+      plugins: Array<string | [string, Record<string, unknown>]>;
+    };
+    const picker = expo.plugins.find(
+      (plugin): plugin is [string, Record<string, unknown>] =>
+        Array.isArray(plugin) && plugin[0] === 'expo-image-picker',
+    );
+    expect(picker).toBeTruthy();
+    expect(picker?.[1].photosPermission).toEqual(expect.stringContaining('not saved'));
+    expect(picker?.[1].cameraPermission).toBe(false);
+    expect(picker?.[1].microphonePermission).toBe(false);
+    expect(expo.android.blockedPermissions).toEqual(
+      expect.arrayContaining([
+        'android.permission.CAMERA',
+        'android.permission.RECORD_AUDIO',
+        'android.permission.READ_EXTERNAL_STORAGE',
+        'android.permission.WRITE_EXTERNAL_STORAGE',
+      ]),
+    );
   });
 });

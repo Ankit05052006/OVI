@@ -44,6 +44,33 @@ export function isLabMimeType(value: unknown): value is LabMimeType {
   return typeof value === 'string' && (LAB_MIME_TYPES as ReadonlyArray<string>).includes(value);
 }
 
+/** Reads the photo type from the first bytes of the base64 data, when known. */
+export function labMimeFromBase64(base64: string): LabMimeType | null {
+  const data = base64.trim();
+  if (data.startsWith('iVBORw0KGgo')) return 'image/png';
+  if (data.startsWith('/9j/')) return 'image/jpeg';
+  if (data.startsWith('UklGR')) return 'image/webp';
+  return null;
+}
+
+/** Reads the photo type from a file name. */
+export function labMimeFromFileName(fileName: string | null | undefined): LabMimeType | null {
+  if (typeof fileName !== 'string') return null;
+  const lower = fileName.trim().toLowerCase();
+  if (lower.endsWith('.png')) return 'image/png';
+  if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
+  if (lower.endsWith('.webp')) return 'image/webp';
+  return null;
+}
+
+/** Estimates the decoded size of base64 data in bytes. */
+export function base64ByteLength(base64: string): number {
+  const data = base64.trim();
+  if (!data) return 0;
+  const padding = data.endsWith('==') ? 2 : data.endsWith('=') ? 1 : 0;
+  return Math.max(0, Math.floor((data.length * 3) / 4) - padding);
+}
+
 /** Checks a chosen photo before it is read or sent. */
 export function checkLabImageFile(file: { type: string; size: number }): 'ok' | 'type' | 'size' {
   if (!isLabMimeType(file.type)) return 'type';
