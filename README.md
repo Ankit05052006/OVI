@@ -278,4 +278,34 @@ Not verified: Health Connect/HealthKit import, Wear OS/watchOS apps, PaddleOCR l
 - Optional LlamaIndex + ChromaDB retriever for `/v1/ai/ask` (`backend/app/ai_retriever.py`, env `AI_RETRIEVER=keyword|llamaindex`): reviewed cards are indexed in an in-memory ChromaDB collection through LlamaIndex with a local hashed word embedding (no external model, API key or network call). Emergency and refusal checks always run first; keyword matches still win; the retriever returns a reviewed card id only, and answer text always comes from the reviewed library. If the packages are missing or fail, `/v1/ai/ask` falls back to keyword only.
 - Optional packages are in separate files so the base image stays small: `backend/requirements-ai.txt` (LlamaIndex core 0.14, ChromaDB 1.5) and `backend/requirements-ocr.txt` (PaddleOCR). New env vars in `backend/.env.example`: `AI_RETRIEVER`, `AI_RATE_LIMIT`, `LAB_SCAN_RATE_LIMIT`.
 - Verified: backend `pytest` passes (109 tests with the optional AI packages installed; the real-retriever test skips without them), including `tests/test_lab_scanner.py` (15 tests with a fake OCR engine) and `tests/test_ai_retriever.py` (including a real LlamaIndex 0.14.26 + ChromaDB 1.5.9 retrieval run with the safety rules). With PaddleOCR 3.8.0 installed, `POST /v1/labs/scan` on two sample lab report images (clean PNG and a slightly tilted JPG) parsed all 15 values correctly in both. PaddleOCR 3.x needs a different API from the 2.x call the engine started with, so the engine was rewritten for 3.x (only the text-line orientation model; MKLDNN off because PaddlePaddle 3.3 crashed with it on CPU).
-- Not verified: the lab scan flow in the app (no screen yet; endpoint only), and the deployed Render backend.
+- Not verified: the lab scan flow in the app (no screen yet; endpoint only), a real paper lab report photo (see below), and the deployed Render backend.
+
+### Lab scan OCR quality check
+
+No real lab report photo was available here. This check used the two synthetic sample images made for the test (`clean_report.png`, and `photo_report.jpg`, a tilted, blurred grey-paper JPEG). It shows how PaddleOCR 3.8.0 and the parser work on clean print, but it does **not** show real-photo quality (folds, stamps, handwriting, camera glare, regional report layouts). A real photo test is still open.
+
+Both images gave 19 OCR lines, all with confidence 0.96 or higher. The parser returned the 15 lab values and skipped the 4 non-value lines. No value was missing or wrong, and no line got the low-confidence flag.
+
+| OCR line | Result | Value (PNG / JPG) |
+|---|---|---|
+| Hemoglobin (Hb): 9.8 g/dL (12.0-15.0) | parsed: hemoglobin | 9.8, unit g/dL, range 12.0-15.0 |
+| HbA1c: 6.4 % (4.0-5.6) | parsed: hba1c | 6.4, unit %, range 4.0-5.6 |
+| TSH: 2.1 mIU/L (0.4-4.0) | parsed: tsh | 2.1, unit mIU/L, range 0.4-4.0 |
+| Vitamin D: 18 ng/mL (30-100) | parsed: vitamin-d | 18, unit ng/mL, range 30-100 |
+| Fasting Blood Sugar: 98 mg/dL | parsed: fasting-glucose | 98, unit mg/dL |
+| Total Cholesterol: 185 mg/dL | parsed: total-cholesterol | 185, unit mg/dL |
+| LDL Cholesterol: 110 mg/dL | parsed: ldl | 110, unit mg/dL |
+| HDL Cholesterol: 45 mg/dL | parsed: hdl | 45, unit mg/dL |
+| Triglycerides: 120 mg/dL | parsed: triglycerides | 120, unit mg/dL |
+| S. Creatinine: 0.9 mg/dL | parsed: creatinine | 0.9, unit mg/dL |
+| Platelets: 250 x10^3/uL | parsed: platelets | 250, unit x10^3/uL |
+| Vitamin B12: 210 pg/mL | parsed: vitamin-b12 | 210, unit pg/mL |
+| Ferritin: 12 ng/mL | parsed: ferritin | 12, unit ng/mL |
+| WBC: 7200 /uL | parsed: wbc | 7200, unit /uL |
+| ESR: 22 mm/1hr | parsed: esr | 22, unit mm/1hr |
+| CITY DIAGNOSTICS | skipped (header) | - |
+| Complete Blood Count & Metabolic Panel | skipped (header) | - |
+| Patient Name: Asha Devi Date: 20-12-2026 | skipped (patient line) | - |
+| Sample collected on 20-12-2026 | skipped (footer) | - |
+
+Only the four lines that show a reference range in the image got `referenceRange`; the others are `null`. Draft warnings were only the standard draft message. The 4 skipped lines are expected: they are not lab tests. A real report may have lines the parser misses: values on the same line as another test, ranges on a separate line, units with odd symbols, decimals written with a comma, or test names outside the 17-test table (`backend/app/lab_scanner.py`).
