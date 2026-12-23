@@ -47,7 +47,7 @@ test('M1: Explore hub, garden, Ovi, daily loop cards and reminder budget', async
 
   // Wellness Garden screen: water, stretch, rest, no wilting, plants unlock through use.
   await page.getByTestId('explore-garden').click();
-  await expect(page.getByText('Wellness Garden')).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText('Wellness Garden').filter({ visible: true })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByTestId('garden-next-plant')).toBeVisible();
   await expect(page.getByTestId('garden-plant-sprout')).toBeVisible();
   await page.getByTestId('garden-screen-water').click();

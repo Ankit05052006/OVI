@@ -114,7 +114,19 @@ test('localization: key routes render in Bengali and Hindi without overflow', as
 
     for (const path of keyRoutes) {
       await page.goto(path);
-      await expect.poll(() => page.locator('body').innerText().then((text) => text.trim().length), path).toBeGreaterThan(20);
+      await expect
+        .poll(
+          () =>
+            page
+              .locator('body')
+              .innerText()
+              .then((text) => {
+                const trimmed = text.trim();
+                return !trimmed.includes('Bundling...') && trimmed.length > 20;
+              }),
+          path,
+        )
+        .toBe(true);
       await expectNoSidewaysScroll(page);
     }
 
