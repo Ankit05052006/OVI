@@ -9542,6 +9542,420 @@
         "reviewed_by": null,
         "reviewed_on": null
       }
+    },
+    "healthImport.scanTitle": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanBody": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanPrivacy": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanChoose": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanNativeNote": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanReading": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanDraftTitle": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanDraftNote": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanNoValues": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanLowConfidence": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanRange": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanClear": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanError.noServer": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanError.offline": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanError.rateLimited": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanError.ocrMissing": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanError.tooLarge": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanError.badImage": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanError.server": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "healthImport.scanError.read": {
+      "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "games.pickOfDay": {
+      "surface": "games",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "games.listen": {
+      "surface": "games",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "games.stop": {
+      "surface": "games",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
     }
   }
 }

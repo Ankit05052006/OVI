@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppButton } from '@/components/app-button';
 import { AppText } from '@/components/app-text';
+import { ListenButton } from '@/components/listen-button';
 import { useT } from '@/i18n/use-t';
 import { useGarden } from '@/state/garden';
 import { radius, spacing } from '@/theme/tokens';
@@ -92,6 +93,10 @@ export function DailyLoopQuiz({ todayISO, onDone }: Props) {
       <AppText variant="bodyStrong" testID="today-quiz-question">
         {question.question[language]}
       </AppText>
+      <ListenButton
+        testID="today-quiz-listen"
+        text={`${question.question[language]}. ${question.options.map((option) => option[language]).join('. ')}`}
+      />
       {question.options.map((option, i) => {
         const isAnswer = i === question.answer;
         const chosen = selected === i;

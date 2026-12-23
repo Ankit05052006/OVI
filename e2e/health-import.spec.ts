@@ -24,7 +24,10 @@ test('M9: health import screen — manual entry, encrypted save, reload, invalid
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
   page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+    if (message.type() !== 'error') return;
+    // The scan-off check below asks for a 503 on purpose; the browser logs every failed request.
+    if (message.text().includes('503 (Service Unavailable)')) return;
+    errors.push(`console: ${message.text()}`);
   });
 
   await onboard(page);
@@ -40,6 +43,48 @@ test('M9: health import screen — manual entry, encrypted save, reload, invalid
   // In the web preview the device button shows an honest note.
   await page.getByTestId('health-import-connect').click();
   await expect(page.getByTestId('health-import-result')).toContainText('not available in the web preview');
+
+  // Lab scan: the photo goes to the scan endpoint and the draft values are shown for checking.
+  const scanReply = {
+    engine: 'fake-ocr',
+    requiresConfirmation: true,
+    warnings: ['Draft only.'],
+    values: [
+      { testId: 'hemoglobin', name: 'Hemoglobin', value: 9.8, unit: 'g/dL', referenceRange: '12.0-15.0', lowConfidence: false, confidence: 0.96 },
+      { testId: 'platelets', name: 'Platelet count', value: 250, unit: 'x10^3/uL', referenceRange: null, lowConfidence: true, confidence: 0.58 },
+    ],
+  };
+  let scanStatus = 200;
+  let scanBody: unknown = null;
+  await page.route('**/v1/labs/scan', async (route) => {
+    scanBody = route.request().postDataJSON();
+    await route.fulfill({ status: scanStatus, contentType: 'application/json', body: JSON.stringify(scanReply) });
+  });
+  const png = Buffer.from('89504e470d0a1a0a' + '30'.repeat(32), 'hex');
+  const [chooser] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    page.getByTestId('lab-scan-choose').click(),
+  ]);
+  await chooser.setFiles({ name: 'report.png', mimeType: 'image/png', buffer: png });
+  await expect(page.getByTestId('lab-scan-result')).toBeVisible();
+  await expect(page.getByTestId('lab-scan-value-hemoglobin')).toContainText('Hemoglobin: 9.8 g/dL');
+  await expect(page.getByTestId('lab-scan-value-hemoglobin')).toContainText('Reference: 12.0-15.0');
+  await expect(page.getByTestId('lab-scan-value-platelets')).toContainText('Check carefully (low confidence)');
+  await expect(page.getByTestId('lab-scan-draft-note')).toContainText('not saved');
+  expect(scanBody).toEqual({ imageBase64: expect.any(String), mimeType: 'image/png' });
+  expect(JSON.stringify(scanBody)).not.toContain('report.png');
+  await page.screenshot({ path: 'docs/screenshots/41-lab-scan.png' });
+
+  // When OCR is off at the server, the screen says so and drops the old draft.
+  scanStatus = 503;
+  const [chooser2] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    page.getByTestId('lab-scan-choose').click(),
+  ]);
+  await chooser2.setFiles({ name: 'report.png', mimeType: 'image/png', buffer: png });
+  await expect(page.getByTestId('lab-scan-error')).toContainText('not switched on at the server');
+  await expect(page.getByTestId('lab-scan-result')).toHaveCount(0);
+  await page.unroute('**/v1/labs/scan');
 
   // Add steps by hand.
   await page.getByTestId('health-metric-steps').click();

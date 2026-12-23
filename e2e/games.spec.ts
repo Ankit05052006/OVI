@@ -28,6 +28,10 @@ test('games: one for each age group, daily quiz and garden reward', async ({ pag
   await page.getByTestId('open-games').click();
   await expect(page.getByText('Games for you')).toBeVisible({ timeout: 60_000 });
 
+  // Ovi's pick for today is shown above the list.
+  await expect(page.getByTestId('game-of-the-day')).toBeVisible();
+  await expect(page.getByTestId('game-of-the-day')).toContainText("Ovi's pick for today");
+
   // All five games are visible for the picked stages.
   for (const id of ['daily-quiz', 'myth-buster', 'focus-sprint', 'alpona', 'memory-match']) {
     await expect(page.getByTestId(`game-${id}`)).toBeVisible();
@@ -35,6 +39,7 @@ test('games: one for each age group, daily quiz and garden reward', async ({ pag
 
   // Daily quiz: 3 questions with Ovi, then a new set appears.
   await page.getByTestId('game-daily-quiz').click();
+  await expect(page.getByTestId('quiz-listen')).toBeVisible();
   const firstSet = await page.getByTestId('quiz-question').innerText();
   for (let i = 0; i < 3; i += 1) {
     await page.getByTestId('quiz-option-0').click();
@@ -56,6 +61,7 @@ test('games: one for each age group, daily quiz and garden reward', async ({ pag
 
   // Myth Buster (Girls / women): 5 statements per set.
   await page.getByTestId('game-myth-buster').click();
+  await expect(page.getByTestId('myth-listen')).toBeVisible();
   for (let i = 0; i < 5; i += 1) {
     await page.getByTestId('myth-choice-fact').click();
     await expect(page.getByTestId('myth-why')).toBeVisible();

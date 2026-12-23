@@ -11,6 +11,7 @@ import {
   gamesForLifeStage,
   paintAlpona,
   pickDailyQuestions,
+  pickGameOfTheDay,
   scoreQuiz,
 } from '../src/features/games/framework';
 import {
@@ -152,5 +153,21 @@ describe('games framework', () => {
       sanitizeGameProgress({ date: '2026-12-23', sets: { 'daily-quiz': -2, bad: 'x', ok: 2 } }, '2026-12-23').sets,
     ).toEqual({ ok: 2 });
     expect(sanitizeGameProgress(null, '2026-12-23').sets).toEqual({});
+  });
+
+  it('picks one game of the day from the list the player can see', () => {
+    const games = gamesForLifeStage([]);
+    const pick = pickGameOfTheDay(games, '2026-12-23');
+    expect(pick).toBeDefined();
+    expect(games.map((game) => game.id)).toContain(pick?.id);
+    expect(pickGameOfTheDay(games, '2026-12-23')?.id).toBe(pick?.id);
+    const seen = new Set<string>();
+    for (let day = 1; day <= 10; day += 1) {
+      const daily = pickGameOfTheDay(games, `2026-12-${String(day).padStart(2, '0')}`);
+      expect(daily).toBeDefined();
+      seen.add(daily?.id ?? '');
+    }
+    expect(seen.size).toBeGreaterThan(1);
+    expect(pickGameOfTheDay([], '2026-12-23')).toBeUndefined();
   });
 });

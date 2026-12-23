@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useT } from '@/i18n/use-t';
 import type { TranslationKey } from '@/i18n';
+import { canSpeak, speakText } from '@/lib/speech';
 import { spacing, radius } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 import { AppText } from './app-text';
@@ -14,24 +15,7 @@ type Props = {
   testID?: string;
 };
 
-function speechSynth(): SpeechSynthesis | null {
-  if (typeof globalThis === 'undefined') return null;
-  return (globalThis as { speechSynthesis?: SpeechSynthesis }).speechSynthesis ?? null;
-}
-
-/** True when this device has a text-to-speech engine (web browsers on web). */
-export function canSpeak(): boolean {
-  return Boolean(speechSynth()) && typeof SpeechSynthesisUtterance !== 'undefined';
-}
-
-function speak(text: string, language: string) {
-  const synth = speechSynth();
-  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return;
-  synth.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = language === 'bn' ? 'bn-IN' : language === 'hi' ? 'hi-IN' : 'en-IN';
-  synth.speak(utterance);
-}
+export { canSpeak } from '@/lib/speech';
 
 /** Ovi, the gentle guide. Hidden completely when quiet mode is on. */
 export function OviGuide({ messageKey, quiet = false, testID = 'ovi-guide' }: Props) {
@@ -51,7 +35,7 @@ export function OviGuide({ messageKey, quiet = false, testID = 'ovi-guide' }: Pr
             accessibilityRole="button"
             accessibilityLabel={t('ovi.listen')}
             testID={`${testID}-listen`}
-            onPress={() => speak(text, language)}
+            onPress={() => speakText(text, language)}
             style={[styles.listen, { minHeight: minTap, borderColor: colors.border }]}>
             <Volume2 size={18} color={colors.onAccentSoft} />
             <AppText variant="smallStrong" color="onAccentSoft">

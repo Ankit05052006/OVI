@@ -196,6 +196,11 @@ export function pickDailyQuestions<T>(
   return order.slice(within * size, within * size + size);
 }
 
+/** One game picked for the day, from the same daily shuffle. */
+export function pickGameOfTheDay<T>(games: ReadonlyArray<T>, dateISO: string): T | undefined {
+  return pickDailyQuestions(games, dateISO, 1, 0)[0];
+}
+
 export type MemoryCard = { id: string; icon: string; pair: number; matched: boolean };
 
 /** Build a shuffled deck. Pass a deterministic rng in tests. */

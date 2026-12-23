@@ -11,6 +11,8 @@ import { withFeatureGate } from '@/components/feature-gate';
 import type { TranslationKey } from '@/i18n';
 import { useT } from '@/i18n/use-t';
 import { requestDeviceImport } from '@/features/health-import/health-adapter';
+import { scanLabReport, type LabScanDraft, type LabScanErrorCode } from '@/features/lab-scan/lab-scan';
+import { canPickLabImage, pickLabImage } from '@/features/lab-scan/pick-image';
 import {
   HEALTH_IMPORT_KEY,
   HEALTH_METRICS,
@@ -39,6 +41,16 @@ const METRIC_ICON: Record<HealthMetric, string> = {
   exercise: '🤸',
 };
 
+const SCAN_ERROR_KEYS: Record<LabScanErrorCode, TranslationKey> = {
+  NO_SERVER: 'healthImport.scanError.noServer',
+  OFFLINE: 'healthImport.scanError.offline',
+  RATE_LIMITED: 'healthImport.scanError.rateLimited',
+  OCR_NOT_CONFIGURED: 'healthImport.scanError.ocrMissing',
+  TOO_LARGE: 'healthImport.scanError.tooLarge',
+  BAD_IMAGE: 'healthImport.scanError.badImage',
+  SERVER: 'healthImport.scanError.server',
+};
+
 function HealthImportScreen() {
   const t = useT();
   const { colors } = useTheme();
@@ -48,6 +60,9 @@ function HealthImportScreen() {
   const [input, setInput] = useState('');
   const [notice, setNotice] = useState<Notice | null>(null);
   const [busy, setBusy] = useState(false);
+  const [scanning, setScanning] = useState(false);
+  const [scan, setScan] = useState<LabScanDraft | null>(null);
+  const [scanError, setScanError] = useState<TranslationKey | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -116,6 +131,35 @@ function HealthImportScreen() {
     setNotice({ key: 'healthImport.cleared' });
   };
 
+  const scanReport = async () => {
+    if (scanning) return;
+    const picked = await pickLabImage();
+    if (!picked.ok) {
+      if (picked.reason === 'cancelled') return;
+      setScanError(
+        picked.reason === 'size'
+          ? 'healthImport.scanError.tooLarge'
+          : picked.reason === 'type'
+            ? 'healthImport.scanError.badImage'
+            : 'healthImport.scanError.read',
+      );
+      return;
+    }
+    setScanning(true);
+    setScanError(null);
+    try {
+      const result = await scanLabReport(picked.imageBase64, picked.mimeType);
+      if (!result.ok) {
+        setScan(null);
+        setScanError(SCAN_ERROR_KEYS[result.code]);
+        return;
+      }
+      setScan(result.draft);
+    } finally {
+      setScanning(false);
+    }
+  };
+
   const state = data ?? createEmptyHealthImport();
   const summary = summarizeHealth(state);
   const recent = [...state.readings].reverse().slice(0, 20);
@@ -147,6 +191,78 @@ function HealthImportScreen() {
           onPress={() => void connect()}
         />
       </Card>
+
+      <Card style={styles.card} testID="health-import-scan">
+        <AppText variant="heading">{t('healthImport.scanTitle')}</AppText>
+        <AppText variant="small" color="textMuted">
+          {t('healthImport.scanBody')}
+        </AppText>
+        <AppText variant="small" color="textMuted">
+          {t('healthImport.scanPrivacy')}
+        </AppText>
+        {canPickLabImage() ? (
+          <AppButton
+            testID="lab-scan-choose"
+            label={scanning ? t('healthImport.scanReading') : t('healthImport.scanChoose')}
+            variant="secondary"
+            disabled={scanning}
+            onPress={() => void scanReport()}
+          />
+        ) : (
+          <AppText variant="small" color="textMuted" testID="lab-scan-native-note">
+            {t('healthImport.scanNativeNote')}
+          </AppText>
+        )}
+        {scanError ? (
+          <AppText variant="bodyStrong" color="primary" testID="lab-scan-error">
+            {t(scanError)}
+          </AppText>
+        ) : null}
+      </Card>
+
+      {scan ? (
+        <Card style={styles.card} testID="lab-scan-result">
+          {scan.values.length === 0 ? (
+            <AppText variant="body" color="textMuted">
+              {t('healthImport.scanNoValues')}
+            </AppText>
+          ) : (
+            <>
+              <AppText variant="heading">{t('healthImport.scanDraftTitle')}</AppText>
+              {scan.values.map((value) => (
+                <View key={value.testId} testID={`lab-scan-value-${value.testId}`} style={styles.labRow}>
+                  <AppText variant="bodyStrong">
+                    {value.name}: {value.value}
+                    {value.unit ? ` ${value.unit}` : ''}
+                  </AppText>
+                  {value.referenceRange ? (
+                    <AppText variant="small" color="textMuted">
+                      {t('healthImport.scanRange', { range: value.referenceRange })}
+                    </AppText>
+                  ) : null}
+                  {value.lowConfidence ? (
+                    <AppText variant="smallStrong" color="primary">
+                      {t('healthImport.scanLowConfidence')}
+                    </AppText>
+                  ) : null}
+                </View>
+              ))}
+            </>
+          )}
+          <AppText variant="small" color="textMuted" testID="lab-scan-draft-note">
+            {t('healthImport.scanDraftNote')}
+          </AppText>
+          <AppButton
+            testID="lab-scan-clear"
+            label={t('healthImport.scanClear')}
+            variant="ghost"
+            onPress={() => {
+              setScan(null);
+              setScanError(null);
+            }}
+          />
+        </Card>
+      ) : null}
 
       <Card style={styles.card} testID="health-import-manual">
         <AppText variant="heading">{t('healthImport.manualTitle')}</AppText>
@@ -285,4 +401,5 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   section: { marginBottom: spacing.sm },
   reading: { padding: spacing.md, marginBottom: spacing.sm, gap: 2 },
+  labRow: { paddingVertical: spacing.xs, gap: 2 },
 });

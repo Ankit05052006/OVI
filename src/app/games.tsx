@@ -21,7 +21,7 @@ import {
   ThaliBuilder,
 } from '@/features/games/game-views';
 import { SPICE_QUESTIONS, WORD_POOLS } from '@/features/games/content-extra';
-import { findGame, gamesForLifeStage, type GameId } from '@/features/games/framework';
+import { findGame, gamesForLifeStage, pickGameOfTheDay, type GameId } from '@/features/games/framework';
 import { toISODate } from '@/lib/dates';
 import { useSettings } from '@/state/settings';
 import { radius, spacing } from '@/theme/tokens';
@@ -46,6 +46,7 @@ function GamesScreen() {
   const [selected, setSelected] = useState<GameId | null>(null);
   const todayISO = toISODate(new Date());
   const games = gamesForLifeStage(settings.lifeStage);
+  const pickOfDay = pickGameOfTheDay(games, todayISO);
   const game = selected ? findGame(selected) : undefined;
 
   const exit = () => setSelected(null);
@@ -85,6 +86,24 @@ function GamesScreen() {
         </>
       ) : (
         <>
+          {pickOfDay ? (
+            <Pressable
+              testID="game-of-the-day"
+              accessibilityRole="button"
+              accessibilityLabel={`${t('games.pickOfDay')}: ${t(pickOfDay.titleKey as TranslationKey)}`}
+              onPress={() => setSelected(pickOfDay.id)}
+              style={({ pressed }) => [{ opacity: pressed ? 0.8 : 1 }]}>
+              <Card tone="accent" style={styles.pickCard}>
+                <AppText variant="smallStrong" color="primary">
+                  ✨ {t('games.pickOfDay')}
+                </AppText>
+                <AppText variant="bodyStrong">{t(pickOfDay.titleKey as TranslationKey)}</AppText>
+                <AppText variant="small" color="textMuted">
+                  {t(pickOfDay.bodyKey as TranslationKey)}
+                </AppText>
+              </Card>
+            </Pressable>
+          ) : null}
           <AppText variant="smallStrong" color="primary" style={styles.section}>
             {t('games.forYou')}
           </AppText>
@@ -129,6 +148,7 @@ const styles = StyleSheet.create({
   subtitle: { marginBottom: spacing.md },
   notice: { marginBottom: spacing.md },
   section: { marginBottom: spacing.sm },
+  pickCard: { padding: spacing.lg, marginBottom: spacing.md, gap: 2 },
   gameCard: { padding: spacing.lg, marginBottom: spacing.sm },
   gameRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   iconBox: { width: 44, height: 44, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center' },
