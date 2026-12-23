@@ -427,7 +427,6 @@
   "games.thanksForPlaying": "Thank you for playing.",
   "games.score": "{correct} of {total} right",
   "games.gardenReward": "Your garden got {count} points.",
-  "games.playAgain": "Play again",
   "games.nextSet": "Next set",
   "games.backToGames": "Back to games",
   "games.start": "Start",

@@ -23,6 +23,8 @@ export function useGameSet(gameId: string, todayISO: string) {
 
   useEffect(() => {
     let alive = true;
+    touchedRef.current = false;
+    progressRef.current = createGameProgress(todayISO);
     secureGetJson<unknown>(GAME_PROGRESS_KEY)
       .then((stored) => {
         if (!alive) return;

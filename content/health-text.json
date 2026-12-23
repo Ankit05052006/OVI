@@ -1803,24 +1803,6 @@
         "reviewed_on": null
       }
     },
-    "games.playAgain": {
-      "surface": "games",
-      "en": {
-        "needs_review": true,
-        "reviewed_by": null,
-        "reviewed_on": null
-      },
-      "bn": {
-        "needs_review": true,
-        "reviewed_by": null,
-        "reviewed_on": null
-      },
-      "hi": {
-        "needs_review": true,
-        "reviewed_by": null,
-        "reviewed_on": null
-      }
-    },
     "games.proverb": {
       "surface": "games",
       "en": {

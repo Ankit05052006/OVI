@@ -313,7 +313,7 @@ Only the four lines that show a reference range in the image got `referenceRange
 ## Update: 23 December 2026 (fresh game sets each day and after each set)
 
 - Every quiz game now gives a fresh set each day and a new set after a set finishes (`Next set`): Daily quiz (3 questions), Myth Buster (5 statements), Word Play (5), Proverb Completion (5) and Name That Spice (5). The set number is saved for the day (`ovisphere.games.progress.v1`), so leaving and opening the game again gives the next set, not a repeat. A new day starts from set 0 with a new shuffle.
-- The same date and set number always give the same set. Sets move through the pool in blocks with no repeats; after the whole pool is used, a new shuffle starts. The start also moves by one set each day, so two days do not open with the same block.
+- The same date and set number always give the same set. Each day has its own seeded shuffle, so the next day brings a new set. Sets move through the pool in blocks with no repeats; after the whole pool is used, a new shuffle starts.
 - Question pools grew to 12 each in English, Bengali and Hindi: quiz 8 to 12, myths 6 to 12, word play 5 to 12, proverbs 4 to 12, spices 8 to 12.
 - Memory Match now picks 6 pairs from 12 icons each day, and the board changes after each finished set (`Next set`). Thali Builder keeps all 12 foods but shows them in a new order each day. The garden reward note is cleared on a later set when no new points are given.
 - The Today loop quiz uses the same `daily-quiz` set number, so today's quiz on Today and in Games are the same set and do not repeat each other.

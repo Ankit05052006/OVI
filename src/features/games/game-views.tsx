@@ -148,11 +148,10 @@ export function PoolQuiz({
   todayISO,
   onExit,
   testID = 'pool-quiz',
-  gameId,
-}: GameProps & { pool: ReadonlyArray<QuizQuestion>; testID?: string; gameId?: string }) {
+}: GameProps & { pool: ReadonlyArray<QuizQuestion>; testID?: string }) {
   const t = useT();
   const { language, colors } = useTheme();
-  const { setNumber, nextSet } = useGameSet(gameId ?? testID, todayISO);
+  const { setNumber, nextSet } = useGameSet(testID, todayISO);
   const questions = useMemo(
     () => pickDailyQuestions(pool, todayISO, 5, setNumber),
     [pool, todayISO, setNumber],
@@ -751,7 +750,7 @@ export function ThaliBuilder({ todayISO, onExit }: GameProps) {
   const { language, colors } = useTheme();
   // The same foods in a new order each day.
   const items = useMemo(
-    () => pickDailyQuestions(THALI_ITEMS, todayISO, THALI_ITEMS.length, 0),
+    () => pickDailyQuestions(THALI_ITEMS, todayISO, THALI_ITEMS.length),
     [todayISO],
   );
   const [picked, setPicked] = useState<string[]>([]);
