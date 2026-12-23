@@ -1,6 +1,6 @@
 {
   "schema": "ovisphere.health-text-review.v1",
-  "updated_on": "2026-12-22",
+  "updated_on": "2026-12-23",
   "policy": "Every health string starts as needs_review=true. A doctor or native speaker must set reviewed_by, reviewed_on and needs_review=false before the draft label and feature flags are removed.",
   "strings": {
     "checkin.cramps": {
@@ -9527,6 +9527,24 @@
     },
     "healthImport.notMedical": {
       "surface": "healthImport",
+      "en": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "bn": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "hi": {
+        "needs_review": true,
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    "games.nextSet": {
+      "surface": "games",
       "en": {
         "needs_review": true,
         "reviewed_by": null,

@@ -1,15 +1,15 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppButton } from '@/components/app-button';
 import { AppText } from '@/components/app-text';
-import { Card } from '@/components/card';
 import { useT } from '@/i18n/use-t';
 import { useGarden } from '@/state/garden';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 import { QUIZ_QUESTIONS } from '@/features/games/content';
 import { pickDailyQuestions, scoreQuiz } from '@/features/games/framework';
+import { useGameSet } from '@/features/games/use-game-set';
 
 type Props = {
   todayISO: string;
@@ -21,22 +21,17 @@ export function DailyLoopQuiz({ todayISO, onDone }: Props) {
   const t = useT();
   const { language, colors } = useTheme();
   const { addAction } = useGarden();
-  const questions = useMemo(() => pickDailyQuestions(QUIZ_QUESTIONS, todayISO, 3), [todayISO]);
+  const { setNumber, nextSet } = useGameSet('daily-quiz', todayISO);
+  const questions = useMemo(
+    () => pickDailyQuestions(QUIZ_QUESTIONS, todayISO, 3, setNumber),
+    [todayISO, setNumber],
+  );
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [correct, setCorrect] = useState(0);
   const [finished, setFinished] = useState(false);
   const [rewardMessage, setRewardMessage] = useState<string | null>(null);
   const question = questions[index];
-
-  useEffect(() => {
-    if (!finished) return;
-    const reward = addAction('game', todayISO);
-    if (reward.awarded > 0) setRewardMessage(t('games.gardenReward', { count: reward.awarded }));
-    onDone();
-    // Award once when the quiz finishes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [finished]);
 
   const choose = (option: number) => {
     if (selected !== null || !question) return;
@@ -46,7 +41,10 @@ export function DailyLoopQuiz({ todayISO, onDone }: Props) {
 
   const next = () => {
     if (index + 1 >= questions.length) {
+      const reward = addAction('game', todayISO);
+      setRewardMessage(reward.awarded > 0 ? t('games.gardenReward', { count: reward.awarded }) : null);
       setFinished(true);
+      onDone();
       return;
     }
     setIndex(index + 1);
@@ -54,9 +52,11 @@ export function DailyLoopQuiz({ todayISO, onDone }: Props) {
   };
 
   const restart = () => {
+    nextSet();
     setIndex(0);
     setSelected(null);
     setCorrect(0);
+    setRewardMessage(null);
     setFinished(false);
   };
 
@@ -75,7 +75,7 @@ export function DailyLoopQuiz({ todayISO, onDone }: Props) {
         <View style={styles.row}>
           <AppButton
             testID="today-quiz-again"
-            label={t('games.playAgain')}
+            label={t('games.nextSet')}
             variant="secondary"
             onPress={restart}
           />

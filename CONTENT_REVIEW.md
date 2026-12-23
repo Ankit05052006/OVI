@@ -168,6 +168,7 @@ Status values: `NEEDS REVIEW` (draft, not checked), `REVIEWED` (reviewer and dat
 | `games.mythBuster` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `games.mythBusterBody` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `games.next` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
+| `games.nextSet` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `games.open` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `games.openBody` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `games.pause` | games | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
@@ -568,4 +569,4 @@ Status values: `NEEDS REVIEW` (draft, not checked), `REVIEWED` (reviewer and dat
 | `warning.signsTitle` | warning | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 | `warning.title` | warning | yes | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) | NEEDS REVIEW (draft label) |
 
-Total health strings: 530.
+Total health strings: 531.

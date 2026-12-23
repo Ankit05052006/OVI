@@ -22,6 +22,7 @@ import {
   type MemoryCard,
   type ThaliGroup,
 } from './framework';
+import { useGameSet } from './use-game-set';
 
 type GameProps = { todayISO: string; onExit: () => void };
 
@@ -31,7 +32,7 @@ function useGameReward(todayISO: string) {
   const [message, setMessage] = useState<string | null>(null);
   const award = () => {
     const result = addAction('game', todayISO);
-    if (result.awarded > 0) setMessage(t('games.gardenReward', { count: result.awarded }));
+    setMessage(result.awarded > 0 ? t('games.gardenReward', { count: result.awarded }) : null);
   };
   return { message, award };
 }
@@ -39,7 +40,11 @@ function useGameReward(todayISO: string) {
 export function DailyQuiz({ todayISO, onExit }: GameProps) {
   const t = useT();
   const { language, colors } = useTheme();
-  const questions = useMemo(() => pickDailyQuestions(QUIZ_QUESTIONS, todayISO, 3), [todayISO]);
+  const { setNumber, nextSet } = useGameSet('daily-quiz', todayISO);
+  const questions = useMemo(
+    () => pickDailyQuestions(QUIZ_QUESTIONS, todayISO, 3, setNumber),
+    [todayISO, setNumber],
+  );
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [correct, setCorrect] = useState(0);
@@ -63,7 +68,7 @@ export function DailyQuiz({ todayISO, onExit }: GameProps) {
     }
   };
 
-  if (done) {
+  if (done || !question) {
     const result = scoreQuiz(correct, questions.length);
     return (
       <Card style={styles.card} testID="quiz-result">
@@ -81,8 +86,9 @@ export function DailyQuiz({ todayISO, onExit }: GameProps) {
         ) : null}
         <AppButton
           testID="quiz-again"
-          label={t('games.playAgain')}
+          label={t('games.nextSet')}
           onPress={() => {
+            nextSet();
             setIndex(0);
             setSelected(null);
             setCorrect(0);
@@ -99,7 +105,9 @@ export function DailyQuiz({ todayISO, onExit }: GameProps) {
       <AppText variant="smallStrong" color="primary">
         {t('games.question', { current: index + 1, total: questions.length })}
       </AppText>
-      <AppText variant="heading">{question.question[language]}</AppText>
+      <AppText variant="heading" testID="quiz-question">
+        {question.question[language]}
+      </AppText>
       {question.options.map((option, i) => {
         const isAnswer = i === question.answer;
         const chosen = selected === i;
@@ -140,10 +148,15 @@ export function PoolQuiz({
   todayISO,
   onExit,
   testID = 'pool-quiz',
-}: GameProps & { pool: ReadonlyArray<QuizQuestion>; testID?: string }) {
+  gameId,
+}: GameProps & { pool: ReadonlyArray<QuizQuestion>; testID?: string; gameId?: string }) {
   const t = useT();
   const { language, colors } = useTheme();
-  const questions = useMemo(() => pickDailyQuestions(pool, todayISO, 5), [pool, todayISO]);
+  const { setNumber, nextSet } = useGameSet(gameId ?? testID, todayISO);
+  const questions = useMemo(
+    () => pickDailyQuestions(pool, todayISO, 5, setNumber),
+    [pool, todayISO, setNumber],
+  );
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [correct, setCorrect] = useState(0);
@@ -168,8 +181,9 @@ export function PoolQuiz({
           </AppText>
         ) : null}
         <AppButton
-          label={t('games.playAgain')}
+          label={t('games.nextSet')}
           onPress={() => {
+            nextSet();
             setIndex(0);
             setSelected(null);
             setCorrect(0);
@@ -201,7 +215,9 @@ export function PoolQuiz({
       <AppText variant="smallStrong" color="primary">
         {t('games.question', { current: index + 1, total: questions.length })}
       </AppText>
-      <AppText variant="heading">{question.question[language]}</AppText>
+      <AppText variant="heading" testID={`${testID}-question`}>
+        {question.question[language]}
+      </AppText>
       {question.options.map((option, i) => {
         const isAnswer = i === question.answer;
         const background =
@@ -239,12 +255,17 @@ export function PoolQuiz({
 export function MythBuster({ todayISO, onExit }: GameProps) {
   const t = useT();
   const { language, colors } = useTheme();
+  const { setNumber, nextSet } = useGameSet('myth-buster', todayISO);
+  const questions = useMemo(
+    () => pickDailyQuestions(MYTH_ITEMS, todayISO, 5, setNumber),
+    [todayISO, setNumber],
+  );
   const [index, setIndex] = useState(0);
   const [choice, setChoice] = useState<'myth' | 'fact' | null>(null);
   const [done, setDone] = useState(false);
   const [right, setRight] = useState(0);
   const reward = useGameReward(todayISO);
-  const item = MYTH_ITEMS[index];
+  const item = questions[index];
 
   const pick = (value: 'myth' | 'fact') => {
     if (choice !== null) return;
@@ -253,7 +274,7 @@ export function MythBuster({ todayISO, onExit }: GameProps) {
   };
 
   const next = () => {
-    if (index + 1 >= MYTH_ITEMS.length) {
+    if (index + 1 >= questions.length) {
       setDone(true);
       reward.award();
     } else {
@@ -262,12 +283,12 @@ export function MythBuster({ todayISO, onExit }: GameProps) {
     }
   };
 
-  if (done) {
+  if (done || !item) {
     return (
       <Card style={styles.card} testID="myth-result">
         <AppText variant="heading">{t('games.wellDone')}</AppText>
         <AppText variant="body">
-          {t('games.score', { correct: right, total: MYTH_ITEMS.length })}
+          {t('games.score', { correct: right, total: questions.length })}
         </AppText>
         {reward.message ? (
           <AppText variant="small" color="textMuted">
@@ -275,8 +296,9 @@ export function MythBuster({ todayISO, onExit }: GameProps) {
           </AppText>
         ) : null}
         <AppButton
-          label={t('games.playAgain')}
+          label={t('games.nextSet')}
           onPress={() => {
+            nextSet();
             setIndex(0);
             setChoice(null);
             setRight(0);
@@ -291,7 +313,7 @@ export function MythBuster({ todayISO, onExit }: GameProps) {
   return (
     <Card style={styles.card} testID="myth-buster">
       <AppText variant="smallStrong" color="primary">
-        {t('games.question', { current: index + 1, total: MYTH_ITEMS.length })}
+        {t('games.question', { current: index + 1, total: questions.length })}
       </AppText>
       <AppText variant="heading" testID="myth-statement">
         {item.statement[language]}
@@ -315,7 +337,7 @@ export function MythBuster({ todayISO, onExit }: GameProps) {
           <AppText variant="body" color={choice === item.truth ? 'primary' : 'textMuted'} testID="myth-why">
             {item.why[language]}
           </AppText>
-          <AppButton testID="myth-next" label={index + 1 >= MYTH_ITEMS.length ? t('games.finish') : t('games.next')} onPress={next} />
+          <AppButton testID="myth-next" label={index + 1 >= questions.length ? t('games.finish') : t('games.next')} onPress={next} />
         </>
       ) : null}
       <AppText variant="small" color="textMuted">
@@ -489,19 +511,43 @@ export function Alpona({ onExit }: GameProps) {
   );
 }
 
-const MEMORY_ICONS = ['🌸', '🥭', '🪔', '🌙', '🐟', '🌿'];
+const MEMORY_ICON_POOL = ['🌸', '🥭', '🪔', '🌙', '🐟', '🌿', '🪷', '🍋', '🦋', '🥥', '🌾', '🫖'];
+const MEMORY_PAIRS = 6;
 
 export function MemoryMatch({ todayISO, onExit }: GameProps) {
+  const { setNumber, nextSet } = useGameSet('memory-match', todayISO);
+  // A new key for each set gives a fresh board with the day's new pairs.
+  return (
+    <MemoryBoard
+      key={`${todayISO}-${setNumber}`}
+      todayISO={todayISO}
+      onExit={onExit}
+      setNumber={setNumber}
+      onNext={nextSet}
+    />
+  );
+}
+
+function MemoryBoard({
+  todayISO,
+  onExit,
+  setNumber,
+  onNext,
+}: GameProps & { setNumber: number; onNext: () => void }) {
   const t = useT();
   const { colors, easyMode } = useTheme();
-  const [deck, setDeck] = useState<MemoryCard[]>(() => buildMemoryDeck(MEMORY_ICONS));
+  const icons = useMemo(
+    () => pickDailyQuestions(MEMORY_ICON_POOL, todayISO, MEMORY_PAIRS, setNumber),
+    [todayISO, setNumber],
+  );
+  const [deck, setDeck] = useState<MemoryCard[]>(() => buildMemoryDeck(icons));
   const [open, setOpen] = useState<string[]>([]);
   const [moves, setMoves] = useState(0);
   const [pairs, setPairs] = useState(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reward = useGameReward(todayISO);
-  const totalPairs = MEMORY_ICONS.length;
-  const done = pairs === totalPairs;
+  const totalPairs = icons.length;
+  const done = pairs === totalPairs && totalPairs > 0;
 
   useEffect(() => {
     if (done) reward.award();
@@ -534,10 +580,7 @@ export function MemoryMatch({ todayISO, onExit }: GameProps) {
 
   const restart = () => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    setDeck(buildMemoryDeck(MEMORY_ICONS));
-    setOpen([]);
-    setMoves(0);
-    setPairs(0);
+    onNext();
   };
 
   return (
@@ -578,7 +621,7 @@ export function MemoryMatch({ todayISO, onExit }: GameProps) {
               {reward.message}
             </AppText>
           ) : null}
-          <AppButton testID="memory-again" label={t('games.playAgain')} onPress={restart} />
+          <AppButton testID="memory-again" label={t('games.nextSet')} onPress={restart} />
         </>
       ) : null}
       <AppButton label={t('games.backToGames')} variant="ghost" onPress={onExit} />
@@ -706,6 +749,11 @@ export const gameViewStyles = StyleSheet.create({
 export function ThaliBuilder({ todayISO, onExit }: GameProps) {
   const t = useT();
   const { language, colors } = useTheme();
+  // The same foods in a new order each day.
+  const items = useMemo(
+    () => pickDailyQuestions(THALI_ITEMS, todayISO, THALI_ITEMS.length, 0),
+    [todayISO],
+  );
   const [picked, setPicked] = useState<string[]>([]);
   const [result, setResult] = useState<ReturnType<typeof scoreThali> | null>(null);
   const reward = useGameReward(todayISO);
@@ -730,7 +778,7 @@ export function ThaliBuilder({ todayISO, onExit }: GameProps) {
         {t('games.thaliHint')}
       </AppText>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-        {THALI_ITEMS.map((item) => {
+        {items.map((item) => {
           const on = picked.includes(item.id);
           return (
             <Pressable

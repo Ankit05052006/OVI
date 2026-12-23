@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { MYTH_ITEMS, QUIZ_QUESTIONS } from '../src/features/games/content';
+import { PROVERB_QUESTIONS, SPICE_QUESTIONS, WORD_QUESTIONS } from '../src/features/games/content-extra';
 import {
   ALPONA_SIZE,
   alponaTargets,
@@ -12,6 +13,12 @@ import {
   pickDailyQuestions,
   scoreQuiz,
 } from '../src/features/games/framework';
+import {
+  advanceSet,
+  createGameProgress,
+  sanitizeGameProgress,
+  setNumberFor,
+} from '../src/features/games/progress';
 
 describe('games framework', () => {
   it('shows games that fit the life stage and hides others', () => {
@@ -85,5 +92,65 @@ describe('games framework', () => {
     expect(truths).toContain('myth');
     expect(truths).toContain('fact');
     for (const myth of MYTH_ITEMS) expect(myth.why.bn.length).toBeGreaterThan(0);
+  });
+
+  it('gives a new set after each set and new questions each day', () => {
+    const ids = (list: ReadonlyArray<{ id: string }>) => list.map((item) => item.id);
+    const first = pickDailyQuestions(QUIZ_QUESTIONS, '2026-12-23', 3, 0);
+    const second = pickDailyQuestions(QUIZ_QUESTIONS, '2026-12-23', 3, 1);
+    expect(ids(first)).not.toEqual(ids(second));
+    expect(first.filter((q) => ids(second).includes(q.id))).toEqual([]);
+    // The same day and set number always give the same set.
+    expect(ids(pickDailyQuestions(QUIZ_QUESTIONS, '2026-12-23', 3, 2))).toEqual(
+      ids(pickDailyQuestions(QUIZ_QUESTIONS, '2026-12-23', 3, 2)),
+    );
+    // Four sets of 3 use the whole 12-question pool without a repeat.
+    const seen = new Set<string>();
+    for (let set = 0; set < 4; set += 1) {
+      for (const q of pickDailyQuestions(QUIZ_QUESTIONS, '2026-12-23', 3, set)) seen.add(q.id);
+    }
+    expect(seen.size).toBe(QUIZ_QUESTIONS.length);
+    // After the whole pool is used, a fresh shuffle starts.
+    expect(ids(pickDailyQuestions(QUIZ_QUESTIONS, '2026-12-23', 3, 4))).not.toEqual(ids(first));
+
+    // Every quiz game opens with a different set on each of the next days.
+    const days = ['2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28'];
+    const pools: ReadonlyArray<{ pool: ReadonlyArray<{ id: string }>; count: number }> = [
+      { pool: QUIZ_QUESTIONS, count: 3 },
+      { pool: MYTH_ITEMS, count: 5 },
+      { pool: WORD_QUESTIONS, count: 5 },
+      { pool: PROVERB_QUESTIONS, count: 5 },
+      { pool: SPICE_QUESTIONS, count: 5 },
+    ];
+    for (const { pool, count } of pools) {
+      for (let day = 1; day < days.length; day += 1) {
+        expect(ids(pickDailyQuestions(pool, days[day], count, 0))).not.toEqual(
+          ids(pickDailyQuestions(pool, days[day - 1], count, 0)),
+        );
+      }
+    }
+  });
+
+  it('has at least 12 questions in every quiz pool', () => {
+    for (const pool of [QUIZ_QUESTIONS, MYTH_ITEMS, WORD_QUESTIONS, PROVERB_QUESTIONS, SPICE_QUESTIONS]) {
+      expect(pool.length).toBeGreaterThanOrEqual(12);
+      expect(new Set(pool.map((item) => item.id)).size).toBe(pool.length);
+    }
+  });
+
+  it('remembers the set number for today only', () => {
+    const start = createGameProgress('2026-12-23');
+    expect(setNumberFor(start, 'daily-quiz')).toBe(0);
+    const next = advanceSet(start, 'daily-quiz');
+    expect(setNumberFor(next, 'daily-quiz')).toBe(1);
+    expect(setNumberFor(next, 'myth-buster')).toBe(0);
+    expect(sanitizeGameProgress(next, '2026-12-23').sets).toEqual({ 'daily-quiz': 1 });
+    // A new day starts from set 0.
+    expect(sanitizeGameProgress(next, '2026-12-24').sets).toEqual({});
+    // Bad stored data is dropped.
+    expect(
+      sanitizeGameProgress({ date: '2026-12-23', sets: { 'daily-quiz': -2, bad: 'x', ok: 2 } }, '2026-12-23').sets,
+    ).toEqual({ ok: 2 });
+    expect(sanitizeGameProgress(null, '2026-12-23').sets).toEqual({});
   });
 });

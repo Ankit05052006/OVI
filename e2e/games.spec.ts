@@ -33,8 +33,9 @@ test('games: one for each age group, daily quiz and garden reward', async ({ pag
     await expect(page.getByTestId(`game-${id}`)).toBeVisible();
   }
 
-  // Daily quiz: 3 questions with Ovi.
+  // Daily quiz: 3 questions with Ovi, then a new set appears.
   await page.getByTestId('game-daily-quiz').click();
+  const firstSet = await page.getByTestId('quiz-question').innerText();
   for (let i = 0; i < 3; i += 1) {
     await page.getByTestId('quiz-option-0').click();
     await expect(page.getByTestId('quiz-why')).toBeVisible();
@@ -42,11 +43,20 @@ test('games: one for each age group, daily quiz and garden reward', async ({ pag
   }
   await expect(page.getByTestId('quiz-result')).toBeVisible();
   await page.screenshot({ path: 'docs/screenshots/28-daily-quiz.png' });
+  await page.getByTestId('quiz-again').click();
+  await expect(page.getByTestId('daily-quiz')).toBeVisible();
+  await expect(page.getByTestId('quiz-question')).not.toHaveText(firstSet);
+  // Finish the new set too, then go back to the game list.
+  for (let i = 0; i < 3; i += 1) {
+    await page.getByTestId('quiz-option-0').click();
+    await page.getByTestId('quiz-next').click();
+  }
+  await expect(page.getByTestId('quiz-result')).toBeVisible();
   await backToGames(page);
 
-  // Myth Buster (Girls / women).
+  // Myth Buster (Girls / women): 5 statements per set.
   await page.getByTestId('game-myth-buster').click();
-  for (let i = 0; i < 6; i += 1) {
+  for (let i = 0; i < 5; i += 1) {
     await page.getByTestId('myth-choice-fact').click();
     await expect(page.getByTestId('myth-why')).toBeVisible();
     await page.getByTestId('myth-next').click();

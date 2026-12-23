@@ -309,3 +309,14 @@ Both images gave 19 OCR lines, all with confidence 0.96 or higher. The parser re
 | Sample collected on 20-12-2026 | skipped (footer) | - |
 
 Only the four lines that show a reference range in the image got `referenceRange`; the others are `null`. Draft warnings were only the standard draft message. The 4 skipped lines are expected: they are not lab tests. A real report may have lines the parser misses: values on the same line as another test, ranges on a separate line, units with odd symbols, decimals written with a comma, or test names outside the 17-test table (`backend/app/lab_scanner.py`).
+
+## Update: 23 December 2026 (fresh game sets each day and after each set)
+
+- Every quiz game now gives a fresh set each day and a new set after a set finishes (`Next set`): Daily quiz (3 questions), Myth Buster (5 statements), Word Play (5), Proverb Completion (5) and Name That Spice (5). The set number is saved for the day (`ovisphere.games.progress.v1`), so leaving and opening the game again gives the next set, not a repeat. A new day starts from set 0 with a new shuffle.
+- The same date and set number always give the same set. Sets move through the pool in blocks with no repeats; after the whole pool is used, a new shuffle starts. The start also moves by one set each day, so two days do not open with the same block.
+- Question pools grew to 12 each in English, Bengali and Hindi: quiz 8 to 12, myths 6 to 12, word play 5 to 12, proverbs 4 to 12, spices 8 to 12.
+- Memory Match now picks 6 pairs from 12 icons each day, and the board changes after each finished set (`Next set`). Thali Builder keeps all 12 foods but shows them in a new order each day. The garden reward note is cleared on a later set when no new points are given.
+- The Today loop quiz uses the same `daily-quiz` set number, so today's quiz on Today and in Games are the same set and do not repeat each other.
+- Cleaned up the `setState` in effect lint errors (`src/app/garden.tsx`, `src/features/games/game-views.tsx`, `src/features/games/use-game-set.ts`, `src/features/daily-loop/daily-quiz-card.tsx`). `pnpm lint` now has 0 errors (104 warnings from older files remain).
+- Verified: `pnpm typecheck`, `pnpm lint` (0 errors), `pnpm test` (30 files, 217 tests), `pnpm check:release`, `pnpm export:web`, backend `pytest` (109 tests). Playwright: all 28 dev/preview tests passed (24 in the full run before a disconnect interrupted it at 24/28, then the remaining `qa-smoke` and `tools` tests passed in reruns: 2 passed and 3 passed). `e2e/production-flags.spec.ts` passed (1 passed) on the production static export served by `scripts/serve-dist.mjs`. The broken first browser run was a test-script problem (it tried to press "Back to games" while the new quiz set was open); the test was fixed and passed.
+- Not verified: opening the app on a real day change (the rotation is covered by unit tests with fixed dates); a physical phone test.

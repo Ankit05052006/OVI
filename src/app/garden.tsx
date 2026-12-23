@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppButton } from '@/components/app-button';
@@ -27,16 +27,15 @@ export default function GardenScreen() {
   const { colors } = useTheme();
   const { garden, addAction, addWater } = useGarden();
   const todayISO = toISODate(new Date());
-  const [message, setMessage] = useState<string | null>(null);
+  const [message, setMessage] = useState<{ date: string; text: string } | null>(null);
   const next = nextPlant(garden);
   const waterToday = garden.water[todayISO] ?? 0;
 
-  useEffect(() => {
-    setMessage(null);
-  }, [todayISO]);
-
   const announce = (awarded: number) => {
-    setMessage(awarded > 0 ? t('garden.reward', { count: awarded }) : t('garden.done'));
+    setMessage({
+      date: todayISO,
+      text: awarded > 0 ? t('garden.reward', { count: awarded }) : t('garden.done'),
+    });
   };
 
   return (
@@ -125,9 +124,9 @@ export default function GardenScreen() {
           onPress={() => announce(addAction('rest', todayISO).awarded)}
         />
       </View>
-      {message ? (
+      {message && message.date === todayISO ? (
         <AppText variant="smallStrong" color="primary" testID="garden-message" style={styles.note}>
-          {message}
+          {message.text}
         </AppText>
       ) : null}
     </Screen>

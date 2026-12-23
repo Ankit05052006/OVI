@@ -152,13 +152,54 @@ function hashString(text: string): number {
   return hash;
 }
 
-/** Same date gives the same 3 questions. Rotates the pool over days. */
-export function pickDailyQuestions<T>(pool: ReadonlyArray<T>, dateISO: string, count = 3): T[] {
+/** Small seeded random generator so a day and set number always give the same order. */
+function seededRandom(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function seededShuffle<T>(pool: ReadonlyArray<T>, seedText: string): T[] {
+  const copy = [...pool];
+  const rng = seededRandom(hashString(seedText) || 1);
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/**
+ * One set of questions. The same date and set number give the same set.
+ * Each day starts a new shuffle, so new questions come each day. Each set
+ * number moves through the day's pool without repeats; when the pool is used
+ * up, a fresh shuffle starts.
+ */
+export function pickDailyQuestions<T>(
+  pool: ReadonlyArray<T>,
+  dateISO: string,
+  count = 3,
+  setNumber = 0,
+): T[] {
   if (pool.length === 0) return [];
-  const start = hashString(dateISO) % pool.length;
+  const size = Math.max(1, Math.min(count, pool.length));
+  const setsPerCycle = Math.max(1, Math.floor(pool.length / size));
+  const safeSet = Math.max(0, Math.floor(setNumber));
+  const cycle = Math.floor(safeSet / setsPerCycle);
+  const within = safeSet % setsPerCycle;
+  const order = seededShuffle(pool, `${dateISO}#${cycle}`);
+  // Move the start by one set each day so the next day never opens with the
+  // same block, even when the shuffle order happens to look alike.
+  const parsed = Date.parse(`${dateISO}T00:00:00Z`);
+  const dayNumber = Number.isFinite(parsed) ? Math.floor(parsed / 86_400_000) : 0;
+  const start = (((dayNumber * size) % pool.length) + pool.length) % pool.length;
   const picked: T[] = [];
-  const limit = Math.min(count, pool.length);
-  for (let i = 0; i < limit; i += 1) picked.push(pool[(start + i) % pool.length]);
+  for (let i = 0; i < size; i += 1) picked.push(order[(start + within * size + i) % pool.length]);
   return picked;
 }
 

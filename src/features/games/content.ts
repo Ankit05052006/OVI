@@ -163,6 +163,82 @@ export const QUIZ_QUESTIONS: ReadonlyArray<QuizQuestion> = [
       hi: 'हर 4 से 6 घंटे में बदलने से सफ़ाई और आराम रहता है।',
     },
   },
+  {
+    id: 'q-tobacco',
+    question: {
+      en: 'Which habit is most harmful to your lungs?',
+      bn: 'কোন অভ্যাস ফুসফুসের জন্য সবচেয়ে ক্ষতিকর?',
+      hi: 'कौन सी आदत फेफड़ों के लिए सबसे नुकसानदेह है?',
+    },
+    options: [
+      { en: 'Smoking tobacco', bn: 'ধূমপান বা তামাক', hi: 'तंबाकू या धूम्रपान' },
+      { en: 'Drinking water', bn: 'জল খাওয়া', hi: 'पानी पीना' },
+      { en: 'Sleeping early', bn: 'তাড়াতাড়ি ঘুমানো', hi: 'जल्दी सोना' },
+    ],
+    answer: 0,
+    why: {
+      en: 'Smoking hurts the lungs. Quitting helps at any age.',
+      bn: 'ধূমপান ফুসফুসের ক্ষতি করে। যেকোনো বয়সে ছাড়লে উপকার হয়।',
+      hi: 'धूम्रपान फेफड़ों को नुकसान पहुँचाता है। किसी भी उम्र में छोड़ने से फ़ायदा होता है।',
+    },
+  },
+  {
+    id: 'q-checkup',
+    question: {
+      en: 'How often should adults get a routine blood pressure check?',
+      bn: 'প্রাপ্তবয়স্কদের নিয়মিত রক্তচাপ মাপা কত ঘন ঘন উচিত?',
+      hi: 'वयस्कों को नियमित रूप से रक्तचाप कितनी बार जँचवाना चाहिए?',
+    },
+    options: [
+      { en: 'At least once a year', bn: 'অন্তত বছরে একবার', hi: 'साल में कम से कम एक बार' },
+      { en: 'Once in a lifetime', bn: 'জীবনে একবার', hi: 'जीवन में एक बार' },
+      { en: 'Never', bn: 'কখনো না', hi: 'कभी नहीं' },
+    ],
+    answer: 0,
+    why: {
+      en: 'A yearly check helps find high blood pressure early.',
+      bn: 'বছরে একবার মাপলে উচ্চ রক্তচাপ আগেই ধরা পড়ে।',
+      hi: 'साल में एक बार जाँच से उच्च रक्तचाप जल्दी पता चलता है।',
+    },
+  },
+  {
+    id: 'q-protein',
+    question: {
+      en: 'Which food is a good source of protein for muscles?',
+      bn: 'পেশির জন্য প্রোটিনের ভালো উৎস কোন খাবার?',
+      hi: 'मांसपेशियों के लिए प्रोटीन का अच्छा स्रोत कौन सा खाना है?',
+    },
+    options: [
+      { en: 'Dal and eggs', bn: 'ডাল ও ডিম', hi: 'दाल और अंडे' },
+      { en: 'Sugar', bn: 'চিনি', hi: 'चीनी' },
+      { en: 'Tea only', bn: 'শুধু চা', hi: 'सिर्फ़ चाय' },
+    ],
+    answer: 0,
+    why: {
+      en: 'Dal, eggs, curd and nuts help keep muscles strong.',
+      bn: 'ডাল, ডিম, দই ও বাদাম পেশি মজবুত রাখতে সাহায্য করে।',
+      hi: 'दाल, अंडे, दही और मेवे मांसपेशियाँ मज़बूत रखने में मदद करते हैं।',
+    },
+  },
+  {
+    id: 'q-sugary-drink',
+    question: {
+      en: 'Which drink is best for thirst without added sugar?',
+      bn: 'চিনি ছাড়া তেষ্টা মেটানোর জন্য কোন পানীয় সবচেয়ে ভালো?',
+      hi: 'बिना चीनी की प्यास बुझाने के लिए कौन सा पेय सबसे अच्छा है?',
+    },
+    options: [
+      { en: 'Plain water', bn: 'সাধারণ জল', hi: 'सादा पानी' },
+      { en: 'Cold drink', bn: 'ঠান্ডা পানীয়', hi: 'कोल्ड ड्रिंक' },
+      { en: 'Sweet tea', bn: 'মিষ্টি চা', hi: 'मीठी चाय' },
+    ],
+    answer: 0,
+    why: {
+      en: 'Water quenches thirst without added sugar. Sweet drinks add sugar.',
+      bn: 'জল চিনি ছাড়াই তেষ্টা মেটায়। মিষ্টি পানীয়ে বাড়তি চিনি থাকে।',
+      hi: 'पानी बिना चीनी की प्यास बुझाता है। मीठे पेय में अतिरिक्त चीनी होती है।',
+    },
+  },
 ];
 
 export type MythItem = {
@@ -255,6 +331,90 @@ export const MYTH_ITEMS: ReadonlyArray<MythItem> = [
       en: 'Rest is part of care. It is never a failure.',
       bn: 'বিশ্রাম যত্নের অংশ। এটি কখনো ব্যর্থতা নয়।',
       hi: 'आराम देखभाल का हिस्सा है। यह कभी असफलता नहीं है।',
+    },
+  },
+  {
+    id: 'm-tea',
+    statement: {
+      en: 'Drinking strong tea with meals helps iron absorption.',
+      bn: 'খাবারের সঙ্গে কড়া চা খেলে আয়রন শোষণ ভালো হয়।',
+      hi: 'खाने के साथ कड़ी चाय पीने से आयरन अच्छे से सोखता है।',
+    },
+    truth: 'myth',
+    why: {
+      en: 'Tea with meals can make it harder for the body to take in iron. Wait about an hour after food.',
+      bn: 'খাবারের সঙ্গে চা আয়রন নেওয়া কঠিন করে। খাবারের একটু পর চা খান।',
+      hi: 'खाने के साथ चाय आयरन सोखने में रुकावट डाल सकती है। खाने के लगभग एक घंटे बाद चाय पिएँ।',
+    },
+  },
+  {
+    id: 'm-heavy',
+    statement: {
+      en: 'It is normal to soak a pad every hour on your period.',
+      bn: 'মাসিকে প্রতি ঘণ্টায় প্যাড ভিজে যাওয়া স্বাভাবিক।',
+      hi: 'पीरियड में हर घंटे पैड भर जाना सामान्य है।',
+    },
+    truth: 'myth',
+    why: {
+      en: 'A very heavy flow is not usual. Consider talking to a doctor.',
+      bn: 'অনেক বেশি রক্তস্রাব সাধারণ নয়। ডাক্তারের সঙ্গে কথা ভাবুন।',
+      hi: 'बहुत ज़्यादा रक्तस्राव सामान्य नहीं है। डॉक्टर से बात करने पर विचार करें।',
+    },
+  },
+  {
+    id: 'm-salt',
+    statement: {
+      en: 'Eating too much salt can raise blood pressure.',
+      bn: 'বেশি নুন খেলে রক্তচাপ বাড়তে পারে।',
+      hi: 'ज़्यादा नमक खाने से रक्तचाप बढ़ सकता है।',
+    },
+    truth: 'fact',
+    why: {
+      en: 'Less salt helps keep blood pressure healthy.',
+      bn: 'কম নুন রক্তচাপ ভালো রাখতে সাহায্য করে।',
+      hi: 'कम नमक रक्तचाप को ठीक रखने में मदद करता है।',
+    },
+  },
+  {
+    id: 'm-move',
+    statement: {
+      en: 'You should not move at all on days when you feel tired.',
+      bn: 'ক্লান্ত লাগলে সেদিন একদম নড়াচড়া করা উচিত নয়।',
+      hi: 'थकान लगे तो उस दिन बिल्कुल हिलना-डुलना नहीं चाहिए।',
+    },
+    truth: 'myth',
+    why: {
+      en: 'Gentle movement and rest both help. Rest when your body asks for it.',
+      bn: 'হালকা নড়াচড়া ও বিশ্রাম দুটোই ভালো। শরীর চাইলে বিশ্রাম নিন।',
+      hi: 'हल्की गतिविधि और आराम दोनों अच्छे हैं। शरीर जब कहे तब आराम करें।',
+    },
+  },
+  {
+    id: 'm-hands',
+    statement: {
+      en: 'You only need to wash your hands when they look dirty.',
+      bn: 'হাত দেখতে নোংরা লাগলেই কেবল ধোয়া দরকার।',
+      hi: 'हाथ सिर्फ़ तब धोने चाहिए जब वे गंदे दिखें।',
+    },
+    truth: 'myth',
+    why: {
+      en: 'Germs are too small to see. Wash with soap and water before eating and after the toilet.',
+      bn: 'জীবাণু চোখে দেখা যায় না। খাওয়ার আগে ও টয়লেটের পর সাবান-জলে হাত ধুয়ে নিন।',
+      hi: 'कीटाणु दिखते नहीं। खाने से पहले और शौच के बाद साबुन-पानी से हाथ धोइए।',
+    },
+  },
+  {
+    id: 'm-loud',
+    statement: {
+      en: 'Listening to loud music on earphones for hours can harm hearing.',
+      bn: 'ঘণ্টার পর ঘণ্টা ইয়ারফোনে জোরে গান শুনলে শ্রবণশক্তির ক্ষতি হতে পারে।',
+      hi: 'घंटों ईयरफ़ोन पर तेज़ संगीत सुनने से सुनने की क्षमता को नुकसान हो सकता है।',
+    },
+    truth: 'fact',
+    why: {
+      en: 'Keep the volume low and take breaks from earphones.',
+      bn: 'আওয়াজ কম রাখুন ও মাঝে মাঝে ইয়ারফোন খুলে রাখুন।',
+      hi: 'आवाज़ कम रखें और बीच-बीच में ईयरफ़ोन हटाएँ।',
     },
   },
 ];
