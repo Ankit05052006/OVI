@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import binascii
 import importlib.util
+import os
 import re
 from typing import Any, Protocol
 
@@ -220,26 +221,31 @@ class PaddleOcrEngine:
             if image is None:
                 raise InvalidImage("INVALID_IMAGE", "The image could not be read.")
             if self._ocr is None:
-                # Angle classifier helps with rotated phone photos. English model only.
-                self._ocr = PaddleOCR(use_angle_cls=True, lang="en", show_log=False)
-            raw = self._ocr.ocr(image, cls=True)
+                # Skip the connectivity check. Lab reports are already upright, so
+                # only the text-line orientation model is used (helps slight tilts).
+                # MKLDNN is off because PaddlePaddle 3.3 crashed with it here.
+                os.environ.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")
+                self._ocr = PaddleOCR(
+                    lang="en",
+                    use_doc_orientation_classify=False,
+                    use_doc_unwarping=False,
+                    use_textline_orientation=True,
+                    enable_mkldnn=False,
+                )
+            pages = self._ocr.predict(image)
         except InvalidImage:
             raise
         except Exception as exc:
             raise OcrFailed("The OCR engine could not read the image.") from exc
         lines: list[dict[str, Any]] = []
-        for page in raw or []:
-            for item in page or []:
-                if not isinstance(item, (list, tuple)) or len(item) < 2:
+        for page in pages or []:
+            texts = page.get("rec_texts") if hasattr(page, "get") else None
+            scores = page.get("rec_scores") if hasattr(page, "get") else None
+            for text, score in zip(texts or [], scores or []):
+                try:
+                    lines.append({"text": str(text), "confidence": float(score)})
+                except (TypeError, ValueError):
                     continue
-                payload = item[1]
-                if isinstance(payload, (list, tuple)) and len(payload) >= 2:
-                    try:
-                        lines.append({"text": str(payload[0]), "confidence": float(payload[1])})
-                    except (TypeError, ValueError):
-                        continue
-                elif isinstance(payload, str):
-                    lines.append({"text": payload, "confidence": 0.5})
         return lines
 
 

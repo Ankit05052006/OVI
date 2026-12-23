@@ -2,5 +2,6 @@
 # Optional PaddleOCR engine for /v1/labs/scan. The API runs without it and the
 # endpoint returns 503 OCR_NOT_CONFIGURED. Pick the paddlepaddle wheel for your
 # OS and Python version; see the PaddlePaddle install guide.
-paddleocr>=2.7
-paddlepaddle>=2.6
+# Tested with paddleocr 3.8.0 and paddlepaddle 3.3.1 on Windows (CPU).
+paddleocr>=3,<4
+paddlepaddle>=3,<4
